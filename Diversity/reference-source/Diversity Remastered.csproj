@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Diversity Remastered</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx" />
+    <Reference Include="UnityEngine" />
+    <Reference Include="DunGen" />
+    <Reference Include="UnityEngine.AssetBundleModule" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.AudioModule" />
+    <Reference Include="Unity.Netcode.Runtime" Publicize="true" />
+    <Reference Include="Assembly-CSharp" Publicize="true" />
+    <Reference Include="UnityEngine.AnimationModule" />
+    <Reference Include="Unity.TextMeshPro" />
+    <Reference Include="UnityEngine.UI" />
+    <Reference Include="Unity.RenderPipelines.Core.Runtime" />
+    <Reference Include="Unity.RenderPipelines.HighDefinition.Runtime" />
+    <Reference Include="DiversityDungeonGen" />
+    <Reference Include="GraphicsAPI" />
+    <Reference Include="0Harmony" />
+    <Reference Include="UnityEngine.PhysicsModule" />
+    <Reference Include="LCCutscene" />
+    <Reference Include="UnityEngine.AIModule" />
+    <Reference Include="UnityEngine.VFXModule" />
+    <Reference Include="UnityEngine.VideoModule" />
+    <Reference Include="System.Core" />
+    <Reference Include="Assembly-CSharp-firstpass" />
+    <Reference Include="UnityEngine.UIModule" />
+    <Reference Include="Unity.InputSystem" />
+    <Reference Include="ClientNetworkTransform" />
+    <Reference Include="Unity.Collections" />
+    
+  </ItemGroup>
+</Project>

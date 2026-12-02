@@ -1,0 +1,5 @@
+dist/
+bin/
+obj/
+*.user
+Diversity/reference-source/DiversityRemastered.Properties.Resources.resx

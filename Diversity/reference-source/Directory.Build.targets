@@ -1,0 +1,9 @@
+<Project>
+  <!-- Diversity v81 Fork: where the build finds the game's and other mods' DLLs. Nothing here is shipped.
+       GameDir: the Lethal Company install. ModsDir: any profile's BepInEx folder that has Diversity's dependencies. -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+    <ModsDir Condition="'$(ModsDir)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-Solo-Diversity\BepInEx</ModsDir>
+    <AssemblySearchPaths>$(AssemblySearchPaths);$(GameDir)\Lethal Company_Data\Managed;$(ModsDir)\core;$(ModsDir)\plugins\IntegrityChaos-Diversity;$(ModsDir)\plugins\IntegrityChaos-GraphicsAPI\GraphicsAPI;$(ModsDir)\plugins\IntegrityChaos-LCCutscene\LCCutscene</AssemblySearchPaths>
+  </PropertyGroup>
+</Project>
