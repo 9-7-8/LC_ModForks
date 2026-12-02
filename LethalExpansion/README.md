@@ -43,7 +43,7 @@ This fork is a **GitHub release only**; it is not on Thunderstore. Download `Let
 This fork keeps the original's plugin ID (`LethalExpansion`) and file names, with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working. The mod manager will still install the original as a dependency of those mods from Thunderstore; that's fine, it stays switched off.
 
 ## Our automated checks
-**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LethalExpansion/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 TESTS_GO_HERE
 

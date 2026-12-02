@@ -16,7 +16,7 @@ LCSoundTool 1.5.1, rebuilt for Lethal Company **v81**. The original is marked de
 This fork keeps the original's plugin ID (`LCSoundTool`) and file name (`LC_SoundTool.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working.
 
 ## Testing
-**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LCSoundTool/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), together with the CustomSounds fork and three sound packs: the same sounds load and get replaced as with the originals (13 of 13), a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the forks instead of the originals when both are installed. Nobody has played it or listened to it by hand yet, and **multiplayer (including LCSoundTool's optional networking) hasn't been tested yet**.
 
