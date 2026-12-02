@@ -75,6 +75,13 @@ namespace LethalExpansion.Utils
         }
         public void LoadBundle(string file)
         {
+            // v81 fork: other copies of LethalExpansion's own bundle are expected (the original LethalExpansion and
+            // LethalExpansionCore packages, which Thunderstore installs next to this fork). They were never loaded from
+            // here, so skip them without the "illegal usage" warning.
+            if (Path.GetFileName(file) == "lethalexpansion.lem")
+            {
+                return;
+            }
             if (forcedNative.Contains(Path.GetFileNameWithoutExtension(file)) && !file.Contains(modDirectory.FullName))
             {
                 LethalExpansion.Log.LogWarning($"Illegal usage of reserved Asset Bundle name: {Path.GetFileNameWithoutExtension(file)} at: {file}.");

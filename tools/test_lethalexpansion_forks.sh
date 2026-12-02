@@ -19,7 +19,8 @@ DL="${LE_DL:?set LE_DL to the folder with the unzipped packages}"
 OUTDIR="$HERE/../modpack-builder/tests/runs/lethalexpansion-forks"; mkdir -p "$OUTDIR"
 
 fresh() {   # fresh <profile>: BepInExPack only
-  rm -rf "$ROOT/$1"; mkdir -p "$ROOT/$1/BepInEx/plugins" "$ROOT/$1/BepInEx/config"
+  rm -rf "$ROOT/$1" || { echo "profile $1 is in use: skipped"; return 1; }
+  mkdir -p "$ROOT/$1/BepInEx/plugins" "$ROOT/$1/BepInEx/config"
   cp -r "$BASE/BepInEx/core" "$BASE/BepInEx/patchers" "$ROOT/$1/BepInEx/" 2>/dev/null
   cp "$BASE/BepInEx/config/BepInEx.cfg" "$ROOT/$1/BepInEx/config/"
   cp "$BASE/doorstop_config.ini" "$BASE/winhttp.dll" "$ROOT/$1/"
@@ -50,13 +51,16 @@ running() { tasklist //FI "IMAGENAME eq Lethal Company.exe" //NH | grep -qi "let
 run() {     # another session may be running its own game tests: wait for the game to close, retry if it wins the race
   for attempt in $(seq 1 40); do
     for i in $(seq 1 360); do running || break; sleep 5; done
-    if MB_MIN_FREE=4500 sh "$RUN" "$@" 2>&1 | grep -q "already running"; then sleep 3; continue; fi
+    OUT="$(MB_MIN_FREE=4500 sh "$RUN" "$@" 2>&1)"
+    if echo "$OUT" | grep -q "already running\|Not enough memory"; then echo "  (waiting: $(echo "$OUT" | grep -m1 "already running\|Not enough memory"))" >&2; sleep 20; continue; fi
+    # run.sh gives up if the game takes over 3 minutes to start; it may still start later: let it finish
+    for i in $(seq 1 120); do running || break; sleep 5; done
     return
   done
 }
 
 for T in "$@"; do
-  P="MB-LE-$T"; fresh "$P"; EXTRA=""
+  P="MB-LE-$T"; fresh "$P" || continue; EXTRA=""
   case "$T" in
     le-orig)    add_pkg "$P" HolographicWings-LethalExpansion ;;
     le-both)    add_pkg "$P" HolographicWings-LethalExpansion; add_fork "$P" "$LE" ;;
