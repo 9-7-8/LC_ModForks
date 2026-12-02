@@ -28,7 +28,8 @@ Tested on Lethal Company **v81**, on one Windows PC, with **one player** (the ho
 |---|---|---|---|
 | 2026-12-01 | 81.0.0 | With and without LethalLevelLoader, and with the LETHALRESONANCE sound pack | 6/6 steps; LETHALRESONANCE's 961 sounds loaded and its conditions registered |
 | 2026-12-01 | 81.1.0 | The fork **and** the original 1.0.2, no LethalLevelLoader | BepInEx skipped the original and loaded the fork; 6/6; 0 errors, 0 exceptions |
-| 2026-12-01 | 81.1.0 | A 70-mod test pack (LethalLevelLoader 1.7.13, LETHALRESONANCE, the original 1.0.2 and more) | **Failed** at landing. The cause was an early build of our Diversity v81 Patch in the same pack (two copies of Diversity), fixed before the next run |
+| 2026-12-01 | 81.1.0 | A 70-mod test pack (LethalLevelLoader 1.7.13, LETHALRESONANCE, the original 1.0.2 and more) | **Failed** at landing. The cause was an early build of our Diversity v81 Patch in the same pack (two copies of Diversity), fixed later |
+| 2026-12-02 | 81.1.0 | The same pack with a different Diversity patch build (dropped, never released) | **Failed** at landing, again caused by that Diversity build |
 | 2026-12-02 | 81.1.0 | The same 70-mod pack | BepInEx skipped the original and loaded the fork; 961 audio files loaded; 6/6; no errors from this fork (the other errors in that run come from other mods, including two LETHALRESONANCE sounds for FacilityMeltdown, which isn't in the pack) |
 
 ### Not tested
@@ -72,3 +73,17 @@ Lethal Company bindings for SoundAPI.
 ### Updating from SoundAPI v1
 - BREAKING: Condition types changed from `LethalCompany:player_health` to `LethalCompany:player:health`
 - Make sure to list this package as an explicit dependency.
+
+<details>
+<summary>Every test run (6)</summary>
+
+| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | None: original 1.0.2 only (for comparison) | v81 | 1 | loaforcsSoundAPI 2.0.13 (no LethalLevelLoader) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6 steps, but a ReflectionTypeLoadException warning at start and a TypeLoadException in the sound-report patch at landing |
+| 2026-12-01 | 81.0.0 | v81 | 1 | loaforcsSoundAPI, with and without LethalLevelLoader, and with LETHALRESONANCE (several runs; the records don't list them one by one) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; LETHALRESONANCE's 961 sounds loaded and its conditions registered (from the README of the time; logs not kept) |
+| 2026-12-01 | 81.1.0 | v81 | 1 | loaforcsSoundAPI 2.0.13 and the original 1.0.2 (no LethalLevelLoader) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | BepInEx skipped the original and loaded the fork; 6/6; 0 exceptions, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | 70-mod test pack (LethalLevelLoader 1.7.13, LETHALRESONANCE, the original 1.0.2, an early build of our Diversity v81 Patch and more) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | **Failed** at landing, caused by the Diversity build (two copies of Diversity); 961 audio files had started loading |
+| 2026-12-02 | 81.1.0 | v81 | 1 | The same pack with a dropped Diversity patch build | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | **Failed** at landing, caused by that Diversity build |
+| 2026-12-02 | 81.1.0 | v81 | 1 | The same pack with Diversity v81 Patch 81.1.0 | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; original skipped, fork loaded, 961 audio files loaded; no errors from this fork |
+
+</details>

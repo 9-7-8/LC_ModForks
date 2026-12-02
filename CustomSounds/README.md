@@ -24,7 +24,7 @@ Tested on Lethal Company **v81**, on one Windows PC, with **one player** (the ho
 3. Afterwards it reads the BepInEx log: which versions loaded and which were skipped, how many sound files finished loading, how many sounds were replaced, and every error and exception.
 
 ### Runs
-Every run below passed all 6 steps.
+Every run below passed all 6 steps (the step file of the one rerun wasn't kept).
 
 | Date | Version | Mods installed | Result |
 |---|---|---|---|
@@ -115,3 +115,20 @@ You can utilize [LCSoundTool](https://thunderstore.io/c/lethal-company/p/no00ob/
 
 ### ```Tester```
 - Luukex (@luukex)
+
+<details>
+<summary>Every test run (9)</summary>
+
+| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | None: originals only (for comparison) | v81 | 1 | LCSoundTool 1.5.1, CustomSounds 2.3.2, DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 sound files loaded, 13 sounds replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | The originals and DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | Both originals skipped, forks loaded; 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced; 197 errors from a Manticoil "not on nav mesh" in the game's own AI |
+| 2026-12-01 | 81.0.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | The same run again (its step file wasn't kept) | 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | None | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; both forks load, 0 errors |
+| 2026-12-01 | None: originals only (for comparison) | v81 | 1 | LCSoundTool 1.5.1, CustomSounds 2.3.2, DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | The originals and DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | Both originals skipped, 81.1.0 loaded; 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | None | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; no errors from these mods; 1 NullReferenceException from the game's own settings loader (also seen in runs without them) |
+
+</details>

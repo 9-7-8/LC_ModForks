@@ -61,3 +61,21 @@ Tested on Lethal Company **v81**, on one Windows PC, with **one player** (the ho
 ## Licence
 - **This patch's code** (`patch/`, `patcher/`, `build.sh`) is **GPL-3.0** (see `../LICENSE`). It contains none of Diversity.
 - **Diversity is IntegrityChaos's**, under **CC BY-NC-SA 4.0** (`LICENSE-Diversity-CC-BY-NC-SA-4.0.txt`), and so are `reference-source/` (their code, decompiled) and this patch's icon (their icon with a "v81 PATCH" band). The patched copy is made on your own computer and never shared.
+
+<details>
+<summary>Every test run (10)</summary>
+
+| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | None: original Diversity 3.1.0 only (for comparison) | v81 | 1 | GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6 steps, but Diversity didn't set up: FileNotFoundException for `DiversityDungeonGen.dll`, no Walker added |
+| 2026-12-01 | 81.0.0 | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; Diversity set up fully, the Walker added to every moon (from the README of the time; the log wasn't kept) |
+| 2026-12-01 | 81.1.0, first build | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read, fresh cache | 6/6; 0 exceptions, 1 error (the Watcher network message) |
+| 2026-12-01 | 81.1.0, first build | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read, cached copy | 6/6; 0 exceptions, 1 error (the same) |
+| 2026-12-01 | 81.1.0, first build | v81 | 1 | 70-mod test pack (FixPluginTypesSerialization, LethalLevelLoader 1.7.13, LETHALRESONANCE, SoundAPI add-on fork 81.1.0 and more) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | **Failed:** the ship didn't land (interior not built after about 5 minutes); 15,398 exceptions, two copies of Diversity loaded |
+| 2026-12-02 | In-memory hook build (dropped, never released) | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | **Failed** at landing: MissingMethodException for the old `SpawnableEnemyWithRarity` constructor; 15,399 exceptions |
+| 2026-12-02 | In-memory hook build (dropped) | v81 | 1 | 70-mod test pack (FixPluginTypesSerialization, LethalLevelLoader 1.7.13, LETHALRESONANCE, SoundAPI add-on fork 81.1.0 and more) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | **Failed** at landing; 15,398 exceptions |
+| 2026-12-02 | 81.1.0 | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 0 exceptions, 1 error (the Watcher message); Diversity patched, the Walker added to every moon |
+| 2026-12-02 | 81.1.0 | v81 | 1 | The same plus FixPluginTypesSerialization | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 0 exceptions, 1 error (the same); FixPluginTypesSerialization pointed at the fixed copy |
+| 2026-12-02 | 81.1.0 | v81 | 1 | 70-mod test pack (FixPluginTypesSerialization, LethalLevelLoader 1.7.13, LETHALRESONANCE, SoundAPI add-on fork 81.1.0 and more) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 4 exceptions and 6 errors counted, none from Diversity apart from the Watcher message; no "Watcher must be" messages |
+
+</details>
