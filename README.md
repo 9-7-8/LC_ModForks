@@ -15,4 +15,4 @@ A full fork keeps the original's BepInEx plugin ID with a higher version (81.x):
 ## Licences
 - **The original creators' code and files stay under their own licences**, named in each folder (`LICENSE-…` files) and in the table above.
 - **Everything written for these forks** (patch tools, build scripts, fixes) is released under **GPL-3.0** (`LICENSE` in this folder), as far as each original's licence allows.
-- Where an original's licence requires changed versions to keep that licence, the changed mod keeps it. Diversity is CC BY-NC-SA 4.0, so the patched Diversity package stays CC BY-NC-SA 4.0. The Diversity patch itself ships none of Diversity, so it's GPL-3.0.
+- Where an original's licence requires changed versions to keep that licence, a changed copy keeps it. The Diversity patch ships none of Diversity (it changes a copy on the player's own computer), so the patch itself is GPL-3.0; Diversity stays CC BY-NC-SA 4.0.
