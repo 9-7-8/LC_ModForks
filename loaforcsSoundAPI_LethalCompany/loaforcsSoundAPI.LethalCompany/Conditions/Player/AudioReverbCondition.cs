@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using GameNetcodeStuff;
 using JetBrains.Annotations;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
@@ -7,10 +7,10 @@ namespace loaforcsSoundAPI.LethalCompany.Conditions.Player;
 
 [SoundAPICondition("LethalCompany:player:audio_reverb")]
 public class AudioReverbCondition : Condition {
-	public bool? HasEcho { get; private set; } = null;
+	public bool? HasEcho { get; private set; }
 
 	[CanBeNull]
-	public string Name { get; private set; } = null;
+	public string Name { get; private set; }
 	
 	public override bool Evaluate(IContext context) {
 		if (!GameNetworkManager.Instance) return false;
@@ -23,7 +23,7 @@ public class AudioReverbCondition : Condition {
 		}
 
 		if (Name != null) {
-			if (string.Equals(Name, player.reverbPreset.name, StringComparison.InvariantCultureIgnoreCase)) return true;
+			if (string.Equals(Name, player.reverbPreset.name, StringComparison.OrdinalIgnoreCase)) return true;
 		}
 
 		return false;

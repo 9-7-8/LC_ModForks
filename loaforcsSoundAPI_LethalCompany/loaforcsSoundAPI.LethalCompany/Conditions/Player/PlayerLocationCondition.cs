@@ -1,4 +1,4 @@
-﻿using GameNetcodeStuff;
+using GameNetcodeStuff;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
@@ -15,12 +15,13 @@ public class PlayerLocationCondition : Condition<PlayerContext> {
 	public LocationType Value { get; internal set; }
 
 	protected override bool EvaluateWithContext(PlayerContext context) {
-		if(!context.Player) return false;
+		if (context == null || !context.Player) return false;
 		if(context.Player.isPlayerDead) return false;
 		if(context.Player.isInsideFactory) {
 			return Value == LocationType.INSIDE;
 		}
-		if(StartOfRound.Instance.shipBounds.bounds.Contains(context.Player.transform.position)) {
+		// v81 fork: no ship bounds (main menu, scene change) used to throw on every evaluation
+		if(StartOfRound.Instance && StartOfRound.Instance.shipBounds && StartOfRound.Instance.shipBounds.bounds.Contains(context.Player.transform.position)) {
 			return Value == LocationType.ON_SHIP;
 		}
 		return Value == LocationType.OUTSIDE;

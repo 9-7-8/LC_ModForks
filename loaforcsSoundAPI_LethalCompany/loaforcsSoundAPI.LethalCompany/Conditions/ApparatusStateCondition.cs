@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using JetBrains.Annotations;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
@@ -10,7 +10,7 @@ public class ApparatusStateCondition : Condition {
 		PULLED,
 		PLUGGED_IN
 	}
-	internal static bool CurrentApparatusPulled = false;
+	internal static bool CurrentApparatusPulled;
 
 	public StateType? Value { get; internal set; }
 

@@ -9,11 +9,22 @@ namespace loaforcsSoundAPI.LethalCompany.Conditions.Moon;
 public class WeatherNameCondition : Condition
 {
     public string Value { get; internal set; }
+
+    // v81 fork: parse Value once and compare enums, so no string is built on every sound play.
+    // Weathers added by mods (outside the enum) still compare by name.
+    string _parsedFrom;
+    LevelWeatherType? _parsed;
+
     public override bool Evaluate(IContext context)
     {
         if (!StartOfRound.Instance) return false;
         if (!StartOfRound.Instance.currentLevel) return false;
-        string weatherName = StartOfRound.Instance.currentLevel.currentWeather.ToString();
-        return string.Equals(Value, weatherName, StringComparison.InvariantCultureIgnoreCase);
+        LevelWeatherType weather = StartOfRound.Instance.currentLevel.currentWeather;
+        if (!ReferenceEquals(_parsedFrom, Value)) {
+            _parsedFrom = Value;
+            _parsed = Enum.TryParse(Value, true, out LevelWeatherType w) && Enum.IsDefined(typeof(LevelWeatherType), w) ? w : null;
+        }
+        if (_parsed.HasValue && Enum.IsDefined(typeof(LevelWeatherType), weather)) return weather == _parsed.Value;
+        return string.Equals(Value, weather.ToString(), StringComparison.OrdinalIgnoreCase);
     }
 }

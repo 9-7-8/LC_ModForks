@@ -9,6 +9,7 @@ The [Lethal Company bindings for loaforcsSoundAPI](https://thunderstore.io/c/let
 ## What this fork changes (v81)
 - **Rebuilt against v81's game code and LethalLevelLoader 1.7.** 1.0.2 was built for older game code: on v81, its patch on `RoundManager.GenerateNewFloor` failed every landing with `TypeLoadException` (it feeds the sound report's dungeon and moon lists).
 - **No warning without LethalLevelLoader.** HarmonyX used to scan every type in the mod, including the LethalLevelLoader conditions, and logged `ReflectionTypeLoadException` when LethalLevelLoader wasn't installed. The fork patches its five patch classes by name instead.
+- **Polish (81.1.0):** no errors thrown while sounds play (footsteps, location, dungeon name), player contexts set as intended, apparatus state reset on a new save, faster weather and time-of-day checks. See CHANGELOG.md.
 - Nothing else: same conditions, same sound-report sections, same config (1.0.2 has no config options yet, and neither does this).
 
 ## If you have the original installed too

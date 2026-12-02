@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using loaforcsSoundAPI.LethalCompany.Conditions;
 using loaforcsSoundAPI.LethalCompany.Reporting;
 using loaforcsSoundAPI.Reporting;
@@ -10,19 +10,19 @@ namespace loaforcsSoundAPI.LethalCompany.Patches;
 [HarmonyPatch(typeof(RoundManager))]
 static class RoundManagerPatch {
 	[HarmonyPatch(nameof(RoundManager.GenerateNewFloor)), HarmonyPostfix, HarmonyWrapSafe]
-	static void Reporting() {
+	static void Reporting(RoundManager __instance) {
 		if(SoundReportHandler.CurrentReport == null) return;
-        
-		string dungeonName = RoundManager.Instance.dungeonGenerator.Generator.DungeonFlow.name;
-		string moonName = StartOfRound.Instance.currentLevel.name;
-		
-		LethalCompanySoundReport.foundDungeonTypes.AddUnique(dungeonName);
-		LethalCompanySoundReport.foundMoonNames.AddUnique(moonName);
+		// v81 fork: null-safe (the generator or the level can be missing)
+		var flow = __instance.dungeonGenerator ? __instance.dungeonGenerator.Generator?.DungeonFlow : null;
+		if (flow) LethalCompanySoundReport.foundDungeonTypes.AddUnique(flow.name);
+		if (StartOfRound.Instance && StartOfRound.Instance.currentLevel)
+			LethalCompanySoundReport.foundMoonNames.AddUnique(StartOfRound.Instance.currentLevel.name);
 	}
 
 	[HarmonyPatch(nameof(RoundManager.Awake)), HarmonyPostfix, HarmonyWrapSafe]
-	static void ListenForPowerChanges() {
-		RoundManager.Instance.onPowerSwitch.AddListener(power => {
+	static void ListenForPowerChanges(RoundManager __instance) {
+		if (__instance.onPowerSwitch == null) return;
+		__instance.onPowerSwitch.AddListener(power => {
 			DungeonPowerStateCondition.CurrentPowerState = power;
 		});
 	}

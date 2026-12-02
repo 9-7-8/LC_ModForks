@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Moon;
@@ -12,7 +12,7 @@ public class MoonNameCondition : Condition {
 		if(!StartOfRound.Instance.currentLevel) return false;
 		string moonName = StartOfRound.Instance.currentLevel.name;
 		
-		return string.Equals(Value, moonName, StringComparison.InvariantCultureIgnoreCase);
+		return string.Equals(Value, moonName, StringComparison.OrdinalIgnoreCase);
 	}
 	
 	// todo: validate

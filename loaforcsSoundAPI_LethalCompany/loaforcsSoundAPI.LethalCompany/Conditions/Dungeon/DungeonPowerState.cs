@@ -1,10 +1,10 @@
-﻿using loaforcsSoundAPI.SoundPacks.Data.Conditions;
+using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Dungeon;
 
 [SoundAPICondition("LethalCompany:dungeon:power_state")]
 public class DungeonPowerStateCondition : Condition {
-	internal static bool CurrentPowerState = false;
+	internal static bool CurrentPowerState;
 
 	public bool? Value { get; internal set; }
 

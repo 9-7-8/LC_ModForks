@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using loaforcsSoundAPI.LethalCompany.Conditions;
 using loaforcsSoundAPI.LethalCompany.Reporting;
 using loaforcsSoundAPI.Reporting;
@@ -14,10 +14,13 @@ static class StartOfRoundPatch {
 	}
 
 	[HarmonyPostfix, HarmonyPatch(nameof(StartOfRound.Awake)), HarmonyWrapSafe]
-	static void ReportFootstepSurfaces() {
+	static void ReportFootstepSurfaces(StartOfRound __instance) {
+		// v81 fork: a new save or lobby starts with the apparatus plugged in, even if the last round was quit mid-way
+		ApparatusStateCondition.CurrentApparatusPulled = false;
 		if(SoundReportHandler.CurrentReport == null) return;
+		if (__instance.footstepSurfaces == null) return;
 
-		foreach (FootstepSurface surface in StartOfRound.Instance.footstepSurfaces) {
+		foreach (FootstepSurface surface in __instance.footstepSurfaces) {
 			LethalCompanySoundReport.foundFootstepSurfaces.AddUnique(surface);
 		}
 	}

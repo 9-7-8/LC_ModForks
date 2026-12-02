@@ -1,4 +1,4 @@
-﻿using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
+using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Player;
@@ -8,7 +8,7 @@ public class PlayerAloneCondition : Condition<PlayerContext> {
 	public bool? Value { get; internal set; }
     
 	protected override bool EvaluateWithContext(PlayerContext context) {
-		if (!context.Player) return false;
+		if (context == null || !context.Player) return false;
 
 		return context.Player.isPlayerAlone == (Value ?? true);
 	}

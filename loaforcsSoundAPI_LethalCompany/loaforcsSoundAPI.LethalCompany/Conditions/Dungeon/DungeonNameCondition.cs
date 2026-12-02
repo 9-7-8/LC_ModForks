@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
 
 namespace loaforcsSoundAPI.LethalCompany.Conditions.Dungeon;
@@ -10,9 +10,10 @@ public class DungeonNameCondition : Condition {
 	public override bool Evaluate(IContext context) {
 		if (!RoundManager.Instance) return false;
 		if (!RoundManager.Instance.dungeonGenerator) return false;
-		if (!RoundManager.Instance.dungeonGenerator.Generator.DungeonFlow) return false;
-		string dungeonName = RoundManager.Instance.dungeonGenerator.Generator.DungeonFlow.name;
-		return string.Equals(Value, dungeonName, StringComparison.InvariantCultureIgnoreCase);
+		var flow = RoundManager.Instance.dungeonGenerator.Generator?.DungeonFlow;   // v81 fork: Generator can be null between rounds
+		if (!flow) return false;
+		string dungeonName = flow.name;
+		return string.Equals(Value, dungeonName, StringComparison.OrdinalIgnoreCase);
 	}
 	
 	// todo: validate

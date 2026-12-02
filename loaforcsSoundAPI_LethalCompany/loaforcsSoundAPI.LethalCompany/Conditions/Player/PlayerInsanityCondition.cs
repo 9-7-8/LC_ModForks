@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using loaforcsSoundAPI.Core.Data;
 using loaforcsSoundAPI.LethalCompany.Conditions.Contexts;
 using loaforcsSoundAPI.SoundPacks.Data.Conditions;
@@ -10,7 +10,7 @@ public class PlayerInsanityCondition : Condition<PlayerContext> {
 	public string Value { get; internal set; }
 	
 	protected override bool EvaluateWithContext(PlayerContext context) {
-		if(!context.Player) return false;
+		if (context == null || !context.Player) return false;
 		if(context.Player.isPlayerDead) return false;
 		
 		return EvaluateRangeOperator(context.Player.insanityLevel, Value);
