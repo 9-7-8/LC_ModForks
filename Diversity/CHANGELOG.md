@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (in the source, not in a release yet)
+- **Players can join a host that has Diversity.** Diversity's four ship posters carry a network object that is never spawned. On v81, when a player joins, the game also sends the unspawned objects below spawned ones, and these threw "Nullable object must have a value". The host then refused the player every time. Those objects are no longer sent; the posters are unchanged. Found by an automated two-client LAN check on 2026-12-02.
+
 ## 81.1.0
 - **Works in packs with FixPluginTypesSerialization.** 81.0.x loaded a fixed copy of Diversity from BepInEx/cache, but FixPluginTypesSerialization (a common library) also gave Unity the original's path, so two copies of Diversity ran side by side ("Watcher must be a DiversityAI!", 15,000+ errors from its HUD, the ship couldn't land). The fixed copy is now made before anything loads, and FixPluginTypesSerialization's list of plugin files is pointed at it too, so only one copy ever loads.
 - **The game's save on quit works again with Diversity.** Diversity's save hook threw when the game quit (the network manager is already gone by then), which skipped the game's own save on quit; that case is now skipped.
