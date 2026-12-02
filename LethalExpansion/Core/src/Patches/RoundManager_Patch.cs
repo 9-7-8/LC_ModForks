@@ -9,7 +9,7 @@ internal class RoundManager_Patch
     [HarmonyPrefix]
     public static bool SpawnMapObjects_Prefix(RoundManager __instance)
     {
-        return __instance.currentLevel.spawnableMapObjects != null;
+        return __instance.currentLevel.spawnableMapObjects != null && __instance.currentLevel.indoorMapHazards != null;
     }
 
     [HarmonyPatch(nameof(RoundManager.PlotOutEnemiesForNextHour))]

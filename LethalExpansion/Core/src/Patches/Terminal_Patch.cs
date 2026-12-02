@@ -529,6 +529,7 @@ internal class Terminal_Patch
         level.spawnableMapObjects = moon.SpawnableMapObjects()
             .Select(item => new SpawnableMapObject() { prefabToSpawn = AssetGather.Instance.mapObjects[item.ObjectName], spawnFacingAwayFromWall = item.SpawnFacingAwayFromWall, numberToSpawn = item.SpawnRate })
             .ToArray();
+        level.indoorMapHazards = LethalExpansionV81Fork.MapHazards.FromSpawnable(level.spawnableMapObjects);
 
         level.spawnableOutsideObjects = moon.SpawnableOutsideObjects()
             .Select(item => new SpawnableOutsideObjectWithRarity(null, null) { spawnableObject = AssetGather.Instance.outsideObjects[item.ObjectName], randomAmount = item.SpawnRate })

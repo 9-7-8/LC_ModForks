@@ -124,6 +124,7 @@ public static class VanillaAssetGatherer
         AssetGather.Instance.AddLevelAmbiances(level.levelAmbienceClips);
 
         level.spawnableMapObjects.ToList().ForEach(e => AssetGather.Instance.AddMapObjects(e.prefabToSpawn));
+        LethalExpansionV81Fork.MapHazards.Remember(level).ToList().ForEach(AssetGather.Instance.AddMapObjects);
         level.spawnableOutsideObjects.ToList().ForEach(e => AssetGather.Instance.AddOutsideObject(e.spawnableObject));
         level.spawnableScrap.ForEach(e => AssetGather.Instance.AddScrap(e.spawnableItem));
 

@@ -187,6 +187,7 @@ namespace LethalExpansion.Patches
                 {
                     AssetGather.Instance.AddPlanetPrefabs(level.planetPrefab);
                     level.spawnableMapObjects.ToList().ForEach(e => AssetGather.Instance.AddMapObjects(e.prefabToSpawn));
+                    LethalExpansionV81Fork.MapHazards.Remember(level).ToList().ForEach(AssetGather.Instance.AddMapObjects);
                     level.spawnableOutsideObjects.ToList().ForEach(e => AssetGather.Instance.AddOutsideObject(e.spawnableObject));
                     level.spawnableScrap.ForEach(e => AssetGather.Instance.AddScrap(e.spawnableItem));
                     AssetGather.Instance.AddLevelAmbiances(level.levelAmbienceClips);
@@ -811,6 +812,7 @@ namespace LethalExpansion.Patches
                                                     tmpSpawnableMapObjects2.Add(new SpawnableMapObject() { prefabToSpawn = AssetGather.Instance.mapObjects[item.ObjectName], spawnFacingAwayFromWall = item.SpawnFacingAwayFromWall, numberToSpawn = item.SpawnRate });
                                                 }
                                                 newLevel.spawnableMapObjects = tmpSpawnableMapObjects2.ToArray();
+                                                newLevel.indoorMapHazards = LethalExpansionV81Fork.MapHazards.FromSpawnable(newLevel.spawnableMapObjects);
 
                                                 SpawnableOutsideObjectPair[] tmpSpawnableOutsideObjects1 = newMoon.SpawnableOutsideObjects();
                                                 List<SpawnableOutsideObjectWithRarity> tmpSpawnableOutsideObjects2 = new List<SpawnableOutsideObjectWithRarity>();

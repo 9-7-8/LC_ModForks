@@ -49,7 +49,7 @@ namespace LethalExpansion.Patches
         public static bool SpawnMapObjects_Prefix(RoundManager __instance)
         {
             //avoid an error when loading a moon with missing data
-            if (__instance.currentLevel.spawnableMapObjects == null)
+            if (__instance.currentLevel.spawnableMapObjects == null || __instance.currentLevel.indoorMapHazards == null)
             {
                 return false;
             }
