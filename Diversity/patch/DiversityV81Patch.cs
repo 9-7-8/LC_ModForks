@@ -23,7 +23,7 @@ namespace DiversityV81Patch
     public static class Patcher
     {
         // BepInEx 5 preloader patcher contract: nothing in the game folder is patched.
-        public static IEnumerable<string> TargetDLLs { get; } = new string[0];
+        public static IEnumerable<string> TargetDLLs { get; } = Array.Empty<string>();
         public static void Patch(AssemblyDefinition _) { }
 
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Diversity v81 Patch");
@@ -53,13 +53,16 @@ namespace DiversityV81Patch
                     OriginalFolder = Path.GetDirectoryName(Path.GetFullPath(__0));
                     __0 = PatchedCopy(__0);
                 }
-                else if (name.Equals("DiversityDungeonGen.dll", StringComparison.OrdinalIgnoreCase) && !File.Exists(__0) && OriginalFolder != null)
+                else if (name.Equals("DiversityDungeonGen.dll", StringComparison.OrdinalIgnoreCase) && !File.Exists(__0))
                 {
-                    foreach (var dir in new[] { OriginalFolder, Path.GetDirectoryName(OriginalFolder) })
-                    {
-                        string p = Path.Combine(dir, "DiversityDungeonGen.dll");
-                        if (File.Exists(p)) { __0 = p; Log.LogInfo("Found DiversityDungeonGen.dll for Diversity: " + Path.GetFileName(dir)); break; }
-                    }
+                    // Diversity asks next to itself (now the cache); 3.1.0 ships the file one folder above its DLL.
+                    string asked = Path.GetDirectoryName(Path.GetFullPath(__0));
+                    var dirs = OriginalFolder != null
+                        ? new[] { OriginalFolder, Path.GetDirectoryName(OriginalFolder) }
+                        : new[] { Path.GetDirectoryName(asked) };
+                    string found = dirs.Where(d => d != null).Select(d => Path.Combine(d, "DiversityDungeonGen.dll")).FirstOrDefault(File.Exists);
+                    if (found != null) { __0 = found; Log.LogInfo("Pointed Diversity at its DiversityDungeonGen.dll (" + found.Replace(Paths.PluginPath, "plugins") + ")."); }
+                    else Log.LogError("DiversityDungeonGen.dll is missing from the Diversity package; Diversity's generated rooms won't work. Reinstall Diversity 3.1.0.");
                 }
             }
             catch (Exception e) { Log.LogError("Couldn't fix Diversity, loading it as it is: " + e); }
@@ -68,29 +71,73 @@ namespace DiversityV81Patch
 
         static string CacheDir => Path.Combine(Paths.CachePath, "DiversityV81Patch");
 
+        const string PatchVersion = "81.1.0";
+        const string DoneMarker = "complete";
+
+        /// <summary>Returns the path to load: a fixed copy in BepInEx/cache, or the original if there's nothing to fix.
+        /// The cache key covers Diversity's DLL, this patch's version and the game's Assembly-CSharp, so an update to
+        /// any of them builds a fresh copy. A copy only counts once its marker file is written (a crash mid-write rebuilds it).</summary>
         static string PatchedCopy(string original)
         {
             byte[] bytes = File.ReadAllBytes(original);
-            string hash;
-            using (var sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").Substring(0, 16);
-            Directory.CreateDirectory(CacheDir);
-            string outPath = Path.Combine(CacheDir, hash, "Diversity Remastered.dll");
-            if (File.Exists(outPath)) { Log.LogInfo("Loading the fixed copy from cache."); return outPath; }
-            Directory.CreateDirectory(Path.GetDirectoryName(outPath));
-            var resolver = new DefaultAssemblyResolver();
-            resolver.AddSearchDirectory(Paths.ManagedPath);
-            resolver.AddSearchDirectory(Paths.BepInExAssemblyDirectory);
-            resolver.AddSearchDirectory(Path.GetDirectoryName(original));
-            resolver.AddSearchDirectory(Path.GetDirectoryName(Path.GetDirectoryName(original)));
-            foreach (var d in Directory.GetDirectories(Paths.PluginPath, "*", SearchOption.AllDirectories)) resolver.AddSearchDirectory(d);
-            using (var ms = new MemoryStream(bytes))
-            using (var asm = AssemblyDefinition.ReadAssembly(ms, new ReaderParameters { AssemblyResolver = resolver }))
+            string game = Path.Combine(Paths.ManagedPath, "Assembly-CSharp.dll");
+            var gameInfo = new FileInfo(game);
+            string key;
+            using (var sha = SHA256.Create())
             {
-                int n = Fixes.Apply(asm.MainModule, resolver, Log);
-                asm.Write(outPath);
-                Log.LogInfo($"Fixed Diversity for v81 ({n} changes); cached as {hash}.");
+                byte[] extra = System.Text.Encoding.UTF8.GetBytes($"|{PatchVersion}|{gameInfo.Length}|{gameInfo.LastWriteTimeUtc.Ticks}");
+                sha.TransformBlock(bytes, 0, bytes.Length, null, 0);
+                sha.TransformFinalBlock(extra, 0, extra.Length);
+                key = BitConverter.ToString(sha.Hash).Replace("-", "").Substring(0, 16);
             }
+            string dir = Path.Combine(CacheDir, key);
+            string outPath = Path.Combine(dir, "Diversity Remastered.dll");
+            string marker = Path.Combine(dir, DoneMarker);
+            if (File.Exists(outPath) && File.Exists(marker))
+            {
+                string kept = File.ReadAllText(marker).Trim();
+                if (kept == "original") { Log.LogInfo("Nothing to fix in this Diversity build (from cache); loading it as it is."); return original; }
+                Log.LogInfo("Loading the fixed copy of Diversity from cache.");
+                return outPath;
+            }
+
+            Directory.CreateDirectory(dir);
+            using (var resolver = new DefaultAssemblyResolver())
+            {
+                foreach (var d in new[] { Paths.ManagedPath, Paths.BepInExAssemblyDirectory, Path.GetDirectoryName(original), Path.GetDirectoryName(Path.GetDirectoryName(original)) }
+                             .Concat(Directory.GetDirectories(Paths.PluginPath, "*", SearchOption.AllDirectories)).Distinct(StringComparer.OrdinalIgnoreCase))
+                    resolver.AddSearchDirectory(d);
+                using (var ms = new MemoryStream(bytes))
+                using (var asm = AssemblyDefinition.ReadAssembly(ms, new ReaderParameters { AssemblyResolver = resolver }))
+                {
+                    var version = asm.Name.Version;
+                    int n = Fixes.Apply(asm.MainModule, resolver, Log);
+                    if (n == 0)
+                    {   // e.g. an official update already fixed it: don't make a copy at all
+                        File.WriteAllText(marker, "original");
+                        Log.LogInfo($"Diversity {version} needs none of the v81 fixes; loading it as it is.");
+                        return original;
+                    }
+                    string tmp = outPath + ".tmp";
+                    asm.Write(tmp);
+                    if (File.Exists(outPath)) File.Delete(outPath);
+                    File.Move(tmp, outPath);
+                    File.WriteAllText(marker, "fixed");
+                    Log.LogInfo($"Fixed Diversity {version} for v81 ({n} changes); cached as {key}.");
+                }
+            }
+            CleanOldCopies(key);
             return outPath;
+        }
+
+        /// <summary>Removes cached copies made for older Diversity/patch/game versions. Best effort: a locked folder is left for next time.</summary>
+        static void CleanOldCopies(string keep)
+        {
+            foreach (var d in Directory.GetDirectories(CacheDir))
+            {
+                if (string.Equals(Path.GetFileName(d), keep, StringComparison.OrdinalIgnoreCase)) continue;
+                try { Directory.Delete(d, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
         }
     }
 

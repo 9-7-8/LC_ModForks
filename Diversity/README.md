@@ -28,7 +28,7 @@ Everything else is Diversity exactly as released, with all **37 of its config op
 ## Tested
 One player, v81, with only Diversity 3.1.0, its two dependencies and this patch: main menu, new save, land on Experimentation, die, ship leaves, back in orbit. Diversity sets up fully (the Walker is added to every moon). Not tested yet: multiplayer, meeting each monster, the Floppy Reader and disks.
 
-**Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It didn't stop the run, but it may matter with other players.
+**Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity spawning the **Watcher**: its prefab has a second network object inside it, and Netcode only sends the outer one to other players. It doesn't stop anything with one player; with others, that inner part of the Watcher may not show up for them. Fixing it means changing Diversity's prefab, so it's left as is until it can be tested with more players.
 
 ## Building
 `sh build.sh` builds `patch/` and the Thunderstore zip into `dist/`. `patcher/` is a separate tool whose `check` mode lists every game method a DLL uses that the current game doesn't have; use it after the next game update. `reference-source/` is Diversity decompiled, for reading only.
