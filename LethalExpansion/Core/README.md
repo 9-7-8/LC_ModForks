@@ -30,6 +30,8 @@ This fork is a **GitHub release only**; it is not on Thunderstore. Download `Let
 This fork keeps the original's plugin ID (`com.github.lethalmods.lethalexpansioncore`) and file names, with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working. If the LethalExpansion (v81 Fork or original) is installed as well, Core switches it off, as the original did; set `UseOriginalLethalExpansion` to `true` to do it the other way round.
 
 ## Our automated checks
+**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+
 TESTS_GO_HERE
 
 ## Building

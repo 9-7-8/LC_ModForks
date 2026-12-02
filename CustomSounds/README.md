@@ -16,6 +16,8 @@ CustomSounds 2.3.2, rebuilt for Lethal Company **v81**. The original is marked d
 This fork keeps the original's plugin ID (`CustomSounds`) and file name (`CustomSounds.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every sound pack that depends on the original keeps working.
 
 ## Testing
+**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), together with the LCSoundTool fork and three sound packs: the same sounds load and get replaced as with the originals (13 of 13), a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the forks instead of the originals when both are installed. Nobody has played it or listened to it by hand yet, the terminal commands haven't been tried, and **multiplayer hasn't been tested yet**.
 
 The runs, how they work and what hasn't been checked: [TESTING.md on GitHub](https://github.com/9-7-8/LC_ModForks/blob/main/CustomSounds/TESTING.md).
