@@ -1,6 +1,6 @@
 {
     "name": "loaforcsSoundAPI_LethalCompany_v81_Fork",
-    "version_number": "81.0.0",
+    "version_number": "81.0.1",
     "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/loaforcsSoundAPI_LethalCompany",
     "description": "loaforc's Lethal Company bindings for SoundAPI, rebuilt for v81. Removed at once if the creator asks.",
     "dependencies": [

@@ -1,3 +1,5 @@
+> **Original mod: [Diversity: Remastered by IntegrityChaos](https://thunderstore.io/c/lethal-company/p/IntegrityChaos/Diversity/)**. Please support the creator there.
+>
 > **This fork will be taken down immediately if Diversity's creator asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for Diversity goes to its creator, IntegrityChaos ("Chaos"). If an official update for v81 comes out, use that instead.
 
 # Diversity v81 Fork

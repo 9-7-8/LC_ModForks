@@ -1,3 +1,5 @@
+> **Original mod: [loaforcsSoundAPI_LethalCompany by loaforc](https://thunderstore.io/c/lethal-company/p/loaforc/loaforcsSoundAPI_LethalCompany/)** ([source](https://github.com/loaforcsSoundAPI/loaforcsSoundAPI.LethalCompany)). Please support the creator there.
+>
 > **This fork will be taken down immediately if loaforc (SoundAPI's creator) asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for SoundAPI and these bindings goes to loaforc and its contributors. If an official update for v81 comes out, use that instead.
 
 # loaforcsSoundAPI LethalCompany v81 Fork
