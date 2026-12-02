@@ -97,11 +97,19 @@ internal class Terminal_Patch
             {
                 foreach (AudioClipInfoPair audioClip in manifest.assetBank.AudioClips())
                 {
+                    if (string.IsNullOrEmpty(audioClip.AudioClipPath))
+                    {
+                        continue;   // v81 fork: empty entry in the module's asset bank
+                    }
                     AssetGather.Instance.AddAudioClip(audioClip.AudioClipName, bundle.LoadAsset<AudioClip>(audioClip.AudioClipPath));
                 }
 
                 foreach (PlanetPrefabInfoPair planetPrefab in manifest.assetBank.PlanetPrefabs())
                 {
+                    if (string.IsNullOrEmpty(planetPrefab.PlanetPrefabPath))
+                    {
+                        continue;
+                    }
                     GameObject prefab = bundle.LoadAsset<GameObject>(planetPrefab.PlanetPrefabPath);
                     if (prefab == null)
                     {

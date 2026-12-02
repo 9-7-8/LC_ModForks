@@ -204,10 +204,18 @@ namespace LethalExpansion.Patches
                         {
                             foreach (var a in _tmp.Item2.assetBank.AudioClips())
                             {
+                                if (string.IsNullOrEmpty(a.AudioClipPath))
+                                {
+                                    continue;   // v81 fork: empty entry in the module's asset bank
+                                }
                                 AssetGather.Instance.AddAudioClip(a.AudioClipName, bundle.Value.Item1.LoadAsset<AudioClip>(a.AudioClipPath));
                             }
                             foreach (var p in _tmp.Item2.assetBank.PlanetPrefabs())
                             {
+                                if (string.IsNullOrEmpty(p.PlanetPrefabPath))
+                                {
+                                    continue;
+                                }
                                 var prefab = bundle.Value.Item1.LoadAsset<GameObject>(p.PlanetPrefabPath);
                                 if(prefab != null)
                                 {
