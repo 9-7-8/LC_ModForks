@@ -35,4 +35,4 @@ One player, v81, with only Diversity 3.1.0, its two dependencies and this patch:
 
 ## Licence
 - **This patch's code** (`patch/`, `patcher/`, `build.sh`) is **GPL-3.0** (see `../LICENSE`). It contains none of Diversity.
-- **Diversity is IntegrityChaos's**, under **CC BY-NC-SA 4.0** (`LICENSE-Diversity-CC-BY-NC-SA-4.0.txt`), and so is `reference-source/` (their code, decompiled). The patched copy is made on your own computer and never shared.
+- **Diversity is IntegrityChaos's**, under **CC BY-NC-SA 4.0** (`LICENSE-Diversity-CC-BY-NC-SA-4.0.txt`), and so are `reference-source/` (their code, decompiled) and this patch's icon (their icon with a "v81 PATCH" band). The patched copy is made on your own computer and never shared.
