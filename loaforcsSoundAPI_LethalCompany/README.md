@@ -18,6 +18,8 @@ This fork keeps the original's plugin ID (`me.loaforc.soundapi.lethalcompany`) a
 ## Testing
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/loaforcsSoundAPI_LethalCompany/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
+**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_ModForks/tree/main/loaforcsSoundAPI_LethalCompany/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), with loaforcsSoundAPI 2.0.13: the LETHALRESONANCE sound pack loads, a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the fork instead of the original when both are installed. Nobody has played it or listened to it by hand yet, and **multiplayer hasn't been tested yet**.
 
 The runs, how they work and what hasn't been checked: [TESTING.md on GitHub](https://github.com/9-7-8/LC_ModForks/blob/main/loaforcsSoundAPI_LethalCompany/TESTING.md).
