@@ -45,6 +45,12 @@ namespace LethalExpansion
     [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     public class LethalExpansion : BaseUnityPlugin
     {
+        // v81 fork: load our LethalSDK.dll before the original's can be picked (see SdkCheck)
+        static LethalExpansion()
+        {
+            SdkCheck.LoadOwnSdk();
+        }
+
         private const string PluginGUID = "LethalExpansion";
         private const string PluginName = "LethalExpansion";
         private const string VersionString = "81.0.0";  // v81 fork: above the original's 1.3.x so BepInEx skips the original

@@ -940,14 +940,17 @@ namespace LethalExpansion.Patches
 
                 foreach (CompatibleNoun noun in routeKeyword.compatibleNouns)
                 {
-                    if (!uniqueNames.Contains(noun.result.name) || noun.result.name == "Daily Moon" /* MoonOfTheDay 1.0.4 compatibility workaround*/)
+                    // v81 fork: a route is a duplicate only if both the typed word and the result are the same. The game
+                    // itself has two words leading to Dine's route node, and the original removed one of them.
+                    string key = (noun?.noun != null ? noun.noun.word : "") + "|" + (noun?.result != null ? noun.result.name : "");
+                    if (!uniqueNames.Contains(key) || (noun?.result != null && noun.result.name == "Daily Moon") /* MoonOfTheDay 1.0.4 compatibility workaround*/)
                     {
-                        uniqueNames.Add(noun.result.name);
+                        uniqueNames.Add(key);
                         uniqueNouns.Add(noun);
                     }
                     else
                     {
-                        LethalExpansion.Log.LogDebug($"{noun.result.name} duplicated route removed.");
+                        LethalExpansion.Log.LogDebug($"{key} duplicated route removed.");
                         duplicateCount++;
                     }
                 }

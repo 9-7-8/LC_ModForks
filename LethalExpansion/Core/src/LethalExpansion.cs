@@ -39,6 +39,12 @@ public static class PluginInformation
 [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
 public class LethalExpansion : BaseUnityPlugin
 {
+    // v81 fork: load our LethalSDK.dll before the original's can be picked (see SdkCheck)
+    static LethalExpansion()
+    {
+        SdkCheck.LoadOwnSdk();
+    }
+
     public static readonly Version ModVersion = new Version(PluginInformation.PLUGIN_VERSION);
 
     public static class Settings

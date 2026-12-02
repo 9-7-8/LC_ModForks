@@ -1,5 +1,5 @@
-"""python -I tools/package_fork.py <fork folder> <built dll> [<plugin subfolder name>]
-Makes <fork folder>/dist/<Name>-<version>.zip for Thunderstore: the DLL in BepInEx/plugins/<subfolder>/, plus manifest.json and
+"""python -I tools/package_fork.py <fork folder> <built dll> [<plugin subfolder name> [<extra file> ...]]
+Makes <fork folder>/dist/<Name>-<version>.zip for Thunderstore: the DLL (and any extra files) in BepInEx/plugins/<subfolder>/, plus manifest.json and
 icon.png from <fork folder>/thunderstore/, README.md, CHANGELOG.md and the licence file(s). Refuses if a private word is inside."""
 import json, os, re, sys, zipfile
 folder, dll = sys.argv[1], sys.argv[2]
@@ -10,6 +10,8 @@ files = {f"BepInEx/plugins/{sub}/{os.path.basename(dll)}": dll,
          "icon.png": os.path.join(folder, "thunderstore", "icon.png"),
          "README.md": os.path.join(folder, "README.md"),
          "CHANGELOG.md": os.path.join(folder, "CHANGELOG.md")}
+for extra in sys.argv[4:]:
+    files[f"BepInEx/plugins/{sub}/{os.path.basename(extra)}"] = extra
 for lic in os.listdir(folder):
     if lic.upper().startswith("LICENSE"): files[lic] = os.path.join(folder, lic)
 # private words to keep out of packages: the same list the pre-push hook uses (kept outside every repo)

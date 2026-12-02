@@ -1,0 +1,9 @@
+{
+    "name": "LethalExpansionCore_v81_Fork",
+    "version_number": "81.0.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/LethalExpansion/Core",
+    "description": "jockie's LethalExpansionCore, rebuilt for v81. Scrap and moons made with LethalSDK load again, without the rest of LethalExpansion. Removed at once if the creator asks.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100"
+    ]
+}

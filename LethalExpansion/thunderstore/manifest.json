@@ -1,0 +1,9 @@
+{
+    "name": "LethalExpansion_v81_Fork",
+    "version_number": "81.0.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/LethalExpansion",
+    "description": "HolographicWings' LethalExpansion, rebuilt for v81. Moons and scrap made with LethalSDK load again. Removed at once if the creator asks.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100"
+    ]
+}
