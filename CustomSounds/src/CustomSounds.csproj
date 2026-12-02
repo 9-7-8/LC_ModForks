@@ -2,13 +2,13 @@
     <Sdk Name="Evaisa.NetcodePatcher.MSBuild" Version="4.5.0" />
 
     <!-- CustomSounds v81 Fork: Clementinise's CustomSounds 2.3.2, rebuilt for v81. Same assembly name (CustomSounds) and plugin GUID
-         (CustomSounds) as the original, version 81.0.0, so BepInEx loads this and skips the original when both are installed.
+         (CustomSounds) as the original, version 81.x, so BepInEx loads this and skips the original when both are installed.
          The source is 2.3.2 recovered from the released DLL (the public repo stops at 2.2.0). -->
     <PropertyGroup>
         <TargetFramework>netstandard2.1</TargetFramework>
         <AssemblyName>CustomSounds</AssemblyName>
         <RootNamespace>CustomSounds</RootNamespace>
-        <Version>81.0.0</Version>
+        <Version>81.1.0</Version>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
         <LangVersion>latest</LangVersion>
         <DebugType>embedded</DebugType>
@@ -30,6 +30,7 @@
     <ItemGroup>
         <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
         <Reference Include="Unity.Netcode.Runtime"><HintPath>$(GameManaged)\Unity.Netcode.Runtime.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
         <Reference Include="Unity.TextMeshPro"><HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
         <Reference Include="Unity.Collections"><HintPath>$(GameManaged)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
         <Reference Include="LC_SoundTool"><HintPath>$(SoundToolDll)</HintPath><Private>false</Private></Reference>

@@ -9,9 +9,12 @@ namespace LCSoundTool.Utilities
     {
         public static bool ContainsThisRandomAudioClip(this List<RandomAudioClip> list, RandomAudioClip thisClip)
         {
+            if (thisClip == null || thisClip.clip == null)
+                return false;
+            string name = thisClip.clip.GetName();
             for (int i = 0; i < list.Count; i++)
             {
-                if (list[i].chance == thisClip.chance && list[i].clip.GetName() == thisClip.clip.GetName())
+                if (list[i] != null && list[i].clip != null && list[i].chance == thisClip.chance && list[i].clip.GetName() == name)
                 {
                     return true;
                 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -205,7 +205,7 @@ namespace LCSoundTool
 
             OnSceneLoadedNetworking();
 
-            if (scene.name.ToLower().Contains("level"))
+            if (scene.name.ToLowerInvariant().Contains("level"))
             {
                 StopAllCoroutines();
                 StartCoroutine(PatchPlayOnAwakeDelayed(scene, 1f));
@@ -596,9 +596,9 @@ namespace LCSoundTool
             //chance = Mathf.Clamp01(chance);
 
             // If the clipName already exists in the dictionary, add the new audio clip with its chance
-            if (replacedClips.ContainsKey(finalName))
+            if (replacedClips.TryGetValue(finalName, out ReplacementAudioClip existing))
             {
-                replacedClips[finalName].AddClip(newClip, chance);
+                existing.AddClip(newClip, chance);
             }
             // If the clipName doesn't exist, create a new entry in the dictionary
             else
@@ -615,8 +615,8 @@ namespace LCSoundTool
 
             int finalTotalChance = Mathf.RoundToInt(totalChance * 100f);
 
-                if (infoDebugging)
-                    Instance.logger.LogDebug($"The current total combined chance for replaced {replacedClips[finalName].clips.Count()} random audio clips for audio clip {finalName} does not equal 100%. Currently {finalTotalChance}% (at least yet?)");
+            if (infoDebugging && finalTotalChance != 100)
+                Instance.logger.LogDebug($"The combined chance of the {replacedClips[finalName].clips.Count} random clips for {finalName} is {finalTotalChance}% (not 100%, at least yet).");
 
             //if ((finalTotalChance < 100 || finalTotalChance > 100) && replacedClips[finalName].clips.Count() > 1)
             //{
@@ -846,19 +846,19 @@ namespace LCSoundTool
             AudioType audioType = AudioType.wav;
 
             string[] parts = soundName.Split('.');
-            if (parts[parts.Length - 1].ToLower().Contains("wav"))
+            if (parts[parts.Length - 1].ToLowerInvariant().Contains("wav"))
             {
                 audioType = AudioType.wav;
                 if (infoDebugging)
                     Instance.logger.LogDebug($"File detected as a PCM WAVE file!");
             }
-            else if (parts[parts.Length - 1].ToLower().Contains("ogg"))
+            else if (parts[parts.Length - 1].ToLowerInvariant().Contains("ogg"))
             {
                 audioType = AudioType.ogg;
                 if (infoDebugging)
                     Instance.logger.LogDebug($"File detected as an Ogg Vorbis file!");
             }
-            else if (parts[parts.Length - 1].ToLower().Contains("mp3"))
+            else if (parts[parts.Length - 1].ToLowerInvariant().Contains("mp3"))
             {
                 audioType = AudioType.mp3;
                 if (infoDebugging)
@@ -992,106 +992,31 @@ namespace LCSoundTool
                         break;
                 }
 
-                Instance.logger.LogDebug($"Finished loading AudioClip {soundName} with length of {result.length}!");
+                if (result != null)
+                    Instance.logger.LogDebug($"Finished loading AudioClip {soundName} with length of {result.length}!");
+                else
+                    Instance.logger.LogWarning($"Failed to load AudioClip {soundName} from{legacy}path: {path}");
             }
             else
             {
                 Instance.logger.LogWarning($"Failed to load AudioClip {soundName} from invalid{legacy}path at {path}!");
             }
 
+            if (result == null)
+                return null;   // v81 fork: callers get null for a missing or unreadable file, as documented, instead of an exception
+
             // Workaround to ensure the clip always gets named because for some reason Unity doesn't always get the name and leaves it blank sometimes???
             if (string.IsNullOrEmpty(result.GetName()))
             {
-                string finalName = string.Empty;
-                string[] nameParts = new string[0];
-
-                switch (audioType)
-                {
-                    case AudioType.wav:
-
-                        finalName = soundName.Replace(".wav", "");
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"soundName {soundName}, finalName {finalName}");
-
-                        nameParts = finalName.Split('/');
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"nameParts length {nameParts.Length}");
-
-                        if (nameParts.Length <= 1)
-                        {
-                            nameParts = finalName.Split('\\');
-                        }
-
-                        finalName = nameParts[nameParts.Length - 1];
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"finalName from nameParts array {finalName}");
-
-                        result.name = finalName;
-                        break;
-                    case AudioType.ogg:
-                        finalName = soundName.Replace(".ogg", "");
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"soundName {soundName}, finalName {finalName}");
-
-                        nameParts = finalName.Split('/');
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"nameParts length {nameParts.Length}");
-
-                        if (nameParts.Length <= 1)
-                        {
-                            nameParts = finalName.Split('\\');
-                        }
-
-                        finalName = nameParts[nameParts.Length - 1];
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"finalName from nameParts array {finalName}");
-
-                        result.name = finalName;
-                        break;
-                    case AudioType.mp3:
-                        finalName = soundName.Replace(".mp3", "");
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"soundName {soundName}, finalName {finalName}");
-
-                        nameParts = finalName.Split('/');
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"nameParts length {nameParts.Length}");
-
-                        if (nameParts.Length <= 1)
-                        {
-                            nameParts = finalName.Split('\\');
-                        }
-
-                        finalName = nameParts[nameParts.Length - 1];
-
-                        if (infoDebugging)
-                            Instance.logger.LogDebug($"finalName from nameParts array {finalName}");
-
-                        result.name = finalName;
-                        break;
-                }
-            }
-
-            if (result != null)
-            {
-                string clipName = result.GetName();
-
-                //if (clipTypes.ContainsKey(clipName))
-                //{
-                //    clipTypes[clipName] = audioType;
-                //}
-                //else
-                //{
-                //    clipTypes.Add(clipName, audioType);
-                //}
+                string extension = audioType == AudioType.ogg ? ".ogg" : audioType == AudioType.mp3 ? ".mp3" : ".wav";
+                string finalName = soundName.Replace(extension, "");
+                string[] nameParts = finalName.Split('/');
+                if (nameParts.Length <= 1)
+                    nameParts = finalName.Split('\\');
+                finalName = nameParts[nameParts.Length - 1];
+                if (infoDebugging)
+                    Instance.logger.LogDebug($"soundName {soundName} named {finalName}");
+                result.name = finalName;
             }
 
             // return the clip we got
@@ -1102,6 +1027,11 @@ namespace LCSoundTool
         #region AUDIO NETWORKING METHODS
         public static void SendNetworkedAudioClip(AudioClip audioClip)
         {
+            if (Instance == null)
+            {
+                UnityEngine.Debug.LogWarning("LCSoundTool is not loaded yet; networked call ignored.");
+                return;
+            }
             if (!Instance.configUseNetworking.Value)
             {
                 Instance.logger.LogWarning($"Networking disabled! Failed to send {audioClip}!");
@@ -1128,6 +1058,11 @@ namespace LCSoundTool
 
         public static void RemoveNetworkedAudioClip(string audioClip)
         {
+            if (Instance == null)
+            {
+                UnityEngine.Debug.LogWarning("LCSoundTool is not loaded yet; networked call ignored.");
+                return;
+            }
             if (!Instance.configUseNetworking.Value)
             {
                 Instance.logger.LogWarning($"Networking disabled! Failed to remove {audioClip}!");
@@ -1149,6 +1084,11 @@ namespace LCSoundTool
 
         public static void SyncNetworkedAudioClips()
         {
+            if (Instance == null)
+            {
+                UnityEngine.Debug.LogWarning("LCSoundTool is not loaded yet; networked call ignored.");
+                return;
+            }
             if (!Instance.configUseNetworking.Value)
             {
                 Instance.logger.LogWarning($"Networking disabled! Failed to sync audio clips!");
@@ -1165,6 +1105,11 @@ namespace LCSoundTool
 
         public static void SendUnityRandomSeed(int seed)
         {
+            if (Instance == null)
+            {
+                UnityEngine.Debug.LogWarning("LCSoundTool is not loaded yet; networked call ignored.");
+                return;
+            }
             if (!Instance.configUseNetworking.Value)
             {
                 Instance.logger.LogWarning($"Networking disabled! Failed to send Unity random seed!");

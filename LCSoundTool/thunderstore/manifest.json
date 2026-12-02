@@ -1,6 +1,6 @@
 {
     "name": "LCSoundTool_v81_Fork",
-    "version_number": "81.0.0",
+    "version_number": "81.1.0",
     "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/LCSoundTool",
     "description": "no00ob's LCSoundTool, rebuilt for v81. Sound mods that need LCSoundTool keep working. Removed at once if the creator asks.",
     "dependencies": [

@@ -1,5 +1,14 @@
 # Changelog (v81 fork)
 
+## 81.1.0
+A polish pass, since the original is no longer maintained. Same features, terminal commands, file naming rules and plugin ID (still no config options, like 2.3.2).
+- **Readable source:** the code recovered from 2.3.2 is now written out by hand with real names and comments; no decompiler leftovers.
+- **Fixed a decompiler bug:** folder paths were split with a stray control character as a second separator instead of skipping empty names, which could add an empty folder to the terminal listing.
+- **One bad file no longer stops the reload:** a sound LCSoundTool can't load is skipped with a warning; before, it stopped every sound after it from loading.
+- **Cleaner log:** messages go through BepInEx under "CustomSounds" (not Unity's log), and the per-file path lines are gone.
+- **Safer:** null checks on the network prefab, the main menu text and the terminal text; language-independent text handling; the network object's `Instance` is now actually set.
+- Built against the LCSoundTool v81 Fork 81.1.0.
+
 ## 81.0.0
 - First release: CustomSounds 2.3.2 by Clementinise, rebuilt for Lethal Company v81 against the LCSoundTool v81 Fork. Source recovered from the 2.3.2 release (the public repo stops at 2.2.0).
 - Same plugin ID (`CustomSounds`) and DLL name as the original with a higher version, so the original is skipped if both are installed.

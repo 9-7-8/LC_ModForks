@@ -1,5 +1,15 @@
 # Changelog (v81 fork)
 
+## 81.1.0
+A polish pass, since the original is no longer maintained. Same features, public functions, plugin ID and 4 config options.
+- **Fixed crashes:** a sound pack with a missing or unreadable file got an exception from `GetAudioClip` instead of `null`; `PlayClipAtPoint` with no clip threw inside the patch; with informational logging on (Ctrl+F5) two code paths read a clip right after removing it, and one read a sound's source before checking it existed; the networking helpers read the settings before checking the plugin had loaded.
+- **Faster on every sound played:** the replacement lookup no longer copies and splits every replaced sound's name each time a sound plays, and looks each name up once instead of up to four times.
+- **Sound files with special characters** in their folder path (`#`, `%`) now load: files are opened by a proper file URI.
+- **Language-independent:** file types and scene names are compared the same way on every PC (on Turkish-language Windows, `"WAV".ToLower()` isn't `"wav"`).
+- **Network audio:** converting a clip to bytes no longer allocates per sample, and loud samples are clipped instead of wrapping around into noise. A WAV under 44 bytes now gives a warning instead of an exception.
+- **Clips at a point** (`PlayClipAtPoint`) stay alive for the length of the clip that actually plays, so a longer replacement isn't cut off.
+- Tidier debug code (one method instead of four copies) and the loading wait yields the processor instead of spinning.
+
 ## 81.0.0
 - First release: LCSoundTool 1.5.1 by no00ob, rebuilt for Lethal Company v81 (DunGen now in its own assembly; network code patched with NetcodePatcher 4.5.0 for Netcode 1.12).
 - Same plugin ID (`LCSoundTool`) and DLL name as the original with a higher version, so the original is skipped if both are installed.

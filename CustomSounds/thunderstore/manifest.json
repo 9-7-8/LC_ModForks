@@ -1,10 +1,10 @@
 {
     "name": "CustomSounds_v81_Fork",
-    "version_number": "81.0.0",
+    "version_number": "81.1.0",
     "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/CustomSounds",
     "description": "Clementinise's CustomSounds 2.3.2, rebuilt for v81. Sound packs made for CustomSounds keep working. Removed at once if the creator asks.",
     "dependencies": [
         "BepInEx-BepInExPack-5.4.2100",
-        "9_7_8-LCSoundTool_v81_Fork-81.0.0"
+        "9_7_8-LCSoundTool_v81_Fork-81.1.0"
     ]
 }

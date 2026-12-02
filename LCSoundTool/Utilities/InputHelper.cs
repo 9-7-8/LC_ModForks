@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using BepInEx.Configuration;
 
 namespace LCSoundTool.Utilities
@@ -14,34 +13,26 @@ namespace LCSoundTool.Utilities
             keybinds = new Dictionary<string, Keybind>();
         }
 
+        // Runs every frame for each debug keybind: one lookup each (was up to six).
         public static bool CheckInput(string keybind)
         {
-            if (keybinds.ContainsKey(keybind))
-            {
-                if (keybinds[keybind].shortcut.IsDown() && !keybinds[keybind].wasPressed)
-                {
-                    keybinds[keybind].wasPressed = true;
-                }
-            }
-            return CheckInputResult(keybind);
-        }
+            if (keybinds == null || !keybinds.TryGetValue(keybind, out Keybind bind))
+                return false;
 
-        private static bool CheckInputResult(string keybind)
-        {
-            if (keybinds.ContainsKey(keybind))
+            if (bind.shortcut.IsDown() && !bind.wasPressed)
+                bind.wasPressed = true;
+
+            if (bind.shortcut.IsUp() && bind.wasPressed)
             {
-                if (keybinds[keybind].shortcut.IsUp() && keybinds[keybind].wasPressed)
-                {
-                    keybinds[keybind].wasPressed = false;
-                    keybinds[keybind].onPress.Invoke();
-                    return true;
-                }
+                bind.wasPressed = false;
+                bind.onPress?.Invoke();
+                return true;
             }
             return false;
         }
     }
 
-    [System.Serializable]
+    [Serializable]
     public class Keybind
     {
         public KeyboardShortcut shortcut;

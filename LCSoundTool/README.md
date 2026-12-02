@@ -9,10 +9,11 @@ LCSoundTool 1.5.1, rebuilt for Lethal Company **v81**. The original is marked de
 ## What this fork changes
 - **Built against v81's game code.** v80 moved the DunGen dungeon code out of the game's main assembly; the fork references it where it now lives.
 - **Network code patched with the current NetcodePatcher** (Unity 2022.3.62, Netcode 1.12) instead of the original's hand-run patcher: the same 9 network calls.
-- **Exactly the 1.5.1 release code** (tag `v.1.5.1`), so every public function sound mods call is still there. Nothing else is different: same features, same **4 config options** with the same names.
+- **The 1.5.1 release code** (tag `v.1.5.1`), so every public function sound mods call is still there, with the same features and the same **4 config options** with the same names.
+- **Polished in 81.1.0** (the original isn't maintained any more): crash fixes for missing sound files and debug logging, a faster replacement lookup on every sound played, file paths with special characters, language-independent text handling. Details in `CHANGELOG.md`.
 
 ## If you have the original installed too
-This fork keeps the original's plugin ID (`LCSoundTool`) and file name (`LC_SoundTool.dll`), with a higher version (81.0.0). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working.
+This fork keeps the original's plugin ID (`LCSoundTool`) and file name (`LC_SoundTool.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working.
 
 ## Tested
 One player, v81, on 2026-12-01, each run: main menu, new save, land on Experimentation, die, ship leaves, back in orbit (6/6 steps every time). The test packs were three sound mods that need these tools: DIO_Thumper and AAAAAGHH (CustomSounds packs) and JesterFree (LCSoundTool).

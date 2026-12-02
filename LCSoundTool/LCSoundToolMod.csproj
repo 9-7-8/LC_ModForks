@@ -9,7 +9,7 @@
         <RootNamespace>LCSoundToolMod</RootNamespace>
         <Product>LC Sound Tool v81 Fork</Product>
         <Description>LCSoundTool by no00ob, rebuilt for Lethal Company v81.</Description>
-        <Version>81.0.0</Version>
+        <Version>81.1.0</Version>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <DebugType>embedded</DebugType>
