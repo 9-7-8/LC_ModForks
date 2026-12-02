@@ -8,5 +8,6 @@
 - Duplicate-route cleanup only removes true duplicates (it removed one of the game's own words for Dine).
 - Moons get v81's new indoor hazard list (turrets, landmines, spike traps), built from their old one; without it, landing on a LethalSDK moon threw in the game's hazard spawning and never finished.
 - Empty entries in a module's asset bank are skipped; before, one empty entry (AllTheScrap has one) stopped the rest of that module's sounds and planet models from loading.
+- Drop ships on LethalSDK moons get the vehicle rope that v81's drop ship expects; without it they threw an exception every frame.
 - Every setting registered with LethalConfig (optional).
 - Less log spam: no "Item Grabbed." on every pickup, one line per known mod at start-up, no warning about the original packages' copies of lethalexpansion.lem.

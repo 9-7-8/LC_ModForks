@@ -32,7 +32,19 @@ This fork keeps the original's plugin ID (`com.github.lethalmods.lethalexpansion
 ## Our automated checks
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LethalExpansion/Core/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
-TESTS_GO_HERE
+These are our automated checks only: a scripted single-player run in a clean test profile (main menu, new save, land, die, ship takes off, alive again in orbit), with the whole BepInEx log read afterwards. **Nobody has played this fork by hand or in multiplayer yet.** If you do, please report what happens.
+
+All on 2026-12-02, Lethal Company v81. The Springfield runs used the final 81.0.0 build; the alone and with-original runs used the build just before its last two fixes (Core switching off the right LethalExpansion, and the drop ship's rope), which those runs don't reach.
+
+| Check | Result |
+|---|---|
+| Original LethalExpansionCore 1.3.15 alone (before the fork) | Fails: `TypeLoadException` for `DunGen.RuntimeDungeon` plus SoftMask errors, about 6,800 exceptions in one session |
+| Fork alone | 6/6 steps, no exceptions from the mod |
+| Fork and original installed together | Original skipped by BepInEx ("a newer version exists"), fork loads, 6/6 steps, no exceptions from the mod |
+| Fork with PlushiesPlus, AlltheScrapsMod and MikuScrap (originals installed too) | 98 of 98 scrap items registered and added, 6/6 steps, no errors |
+| Both forks and both originals, with Springfield and the LethalExpansion scrap mods (AllTheScrap, Druggie, Trophy) | Originals skipped; Core switches LethalExpansion off, as the original did, and loads every module; landed on Springfield, 7/7 steps, no exceptions from the mods |
+
+The one exception in every run is the game's own (`IngamePlayerSettings.waitToLoadSettings`, in vanilla too). Springfield's moon asks for 5 scrap items no installed mod provides (battery, cannedfood, matchbox, pills, tape); Core warns about each and leaves them out. The other warnings in the log appear without any mods too.
 
 ## Building
 From the folder above: `sh build.sh` builds both fork packages; this one goes to `Core/dist/`.

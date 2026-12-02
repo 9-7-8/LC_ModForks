@@ -337,6 +337,14 @@ namespace LethalSDK.Component
             ItemDropship ItemDropship = this.gameObject.AddComponent<ItemDropship>();
             ItemDropship.shipAnimator = ShipAnimator;
             ItemDropship.itemSpawnPositions = ItemSpawnPositions;
+            // v81 fork: v81's drop ship has vehicle ropes and reads ropes[0] every frame; modules made before v81 have
+            // none, which threw a NullReferenceException each frame. Give it one hidden, unused rope and a delivery point.
+            GameObject unusedRope = new GameObject("UnusedVehicleRope");
+            unusedRope.transform.SetParent(this.transform, false);
+            unusedRope.SetActive(false);
+            ItemDropship.ropes = new LineRenderer[] { unusedRope.AddComponent<LineRenderer>() };
+            ItemDropship.ropeDestinations = new Transform[] { unusedRope.transform };
+            ItemDropship.deliverVehiclePoint = this.transform;
 
             PlayAudioAnimationEvent _PlayAudioAnimationEvent = this.gameObject.AddComponent<PlayAudioAnimationEvent>();
             _PlayAudioAnimationEvent.audioToPlay = this.GetComponent<AudioSource>();
