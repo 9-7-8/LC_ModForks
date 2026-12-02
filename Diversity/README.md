@@ -13,8 +13,9 @@ On v81, Diversity 3.1.0 does nothing at all:
 
 ## What it does
 It's a BepInEx preloader patcher, so it's ready before any mod loads.
-- When BepInEx loads `Diversity Remastered.dll`, the patch makes the v81 fixes below to a copy in `BepInEx/cache/DiversityV81Patch/` and loads that copy instead. The copy is only rebuilt when Diversity's file changes. **Diversity's own folder is never written to.**
-- When Diversity looks for `DiversityDungeonGen.dll`, it's pointed at where the file really is.
+- When Diversity's DLL loads, the few methods that call game code v81 changed are fixed **in memory** (MonoMod IL hooks), so they call v81's replacements. Nothing is copied or written to disk, and Diversity's own folder is never touched. (81.0.x used a fixed copy in BepInEx/cache instead, which broke in packs with FixPluginTypesSerialization.)
+- `DiversityDungeonGen.dll` is loaded from where the package really put it.
+- Diversity's save hook no longer stops the game's own save when the game quits.
 
 | Where | v81 change | Fix |
 |---|---|---|
@@ -26,6 +27,8 @@ It's a BepInEx preloader patcher, so it's ready before any mod loads.
 Everything else is Diversity exactly as released, with all **37 of its config options** (`Chaos.Diversity.cfg`).
 
 ## Tested
+**81.1.0 hasn't been tested in game yet.** The results below are for 81.0.x.
+
 One player, v81, with only Diversity 3.1.0, its two dependencies and this patch: main menu, new save, land on Experimentation, die, ship leaves, back in orbit. Diversity sets up fully (the Walker is added to every moon). Not tested yet: multiplayer, meeting each monster, the Floppy Reader and disks.
 
 **Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity spawning the **Watcher**: its prefab has a second network object inside it, and Netcode only sends the outer one to other players. It doesn't stop anything with one player; with others, that inner part of the Watcher may not show up for them. Fixing it means changing Diversity's prefab, so it's left as is until it can be tested with more players.

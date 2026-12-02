@@ -1,11 +1,11 @@
 # Changelog
 
-## 81.1.0
-Polish pass on the patch itself (Diversity behaves exactly as before):
-- **Safer cache:** the cached copy is keyed on Diversity's DLL, this patch's version and the game's code, so an update to any of them builds a fresh copy instead of reusing a stale one. A copy only counts once it's fully written (a crash mid-write rebuilds it), and copies for older versions are cleaned up.
-- **Nothing to fix, nothing changed:** if a future Diversity no longer needs these fixes (for example an official v81 update), the original loads untouched.
-- **DiversityDungeonGen.dll:** also found when Diversity asks for it before its own DLL has been seen, and a clear error if it's missing from the package.
-- Clearer log lines (Diversity's version, cache use, where files were found). 0 compiler and analyzer warnings.
+## 81.1.0 (NOT YET TESTED IN GAME; don't release before it is)
+Rework plus polish (Diversity itself behaves exactly as before):
+- **No copy of Diversity any more.** 81.0.x loaded a fixed copy from BepInEx/cache. In a pack with FixPluginTypesSerialization, Unity also loaded the original by its path, so two copies of Diversity ran side by side ("Watcher must be a DiversityAI!", 15,000+ errors from its HUD, the ship couldn't land). The fixes are now made in memory to the one loaded copy, with MonoMod IL hooks on just the methods that need them. Nothing is written to disk.
+- **The game's save on quit works again with Diversity.** Diversity's save hook threw when the game quit (the network manager is already gone by then), which skipped the game's own save on quit; that case is now skipped.
+- `DiversityDungeonGen.dll` is loaded from wherever the package put it, before the fixes are built (Diversity's code needs its types), with a clear error if it's missing.
+- If a future Diversity needs none of these fixes, it's left as it is. Each fixed method is handled separately, so one failure can't stop the rest. Clearer log lines. 0 compiler and analyzer warnings.
 
 ## 81.0.1
 - Icon: Diversity's own icon with a "v81 PATCH" band, like our other single-mod fixes. No code changes.
