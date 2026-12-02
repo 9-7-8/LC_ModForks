@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Sdk Name="Evaisa.NetcodePatcher.MSBuild" Version="4.5.0" />
+
+    <!-- CustomSounds v81 Fork: Clementinise's CustomSounds 2.3.2, rebuilt for v81. Same assembly name (CustomSounds) and plugin GUID
+         (CustomSounds) as the original, version 81.0.0, so BepInEx loads this and skips the original when both are installed.
+         The source is 2.3.2 recovered from the released DLL (the public repo stops at 2.2.0). -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>CustomSounds</AssemblyName>
+        <RootNamespace>CustomSounds</RootNamespace>
+        <Version>81.0.0</Version>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <LangVersion>latest</LangVersion>
+        <DebugType>embedded</DebugType>
+        <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
+        <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+        <GameManaged>$(GameDir)\Lethal Company_Data\Managed</GameManaged>
+        <!-- our LCSoundTool v81 Fork build (same assembly name as the original) -->
+        <SoundToolDll Condition="'$(SoundToolDll)' == ''">$(MSBuildThisFileDirectory)..\..\LCSoundTool\bin\Release\netstandard2.1\LC_SoundTool.dll</SoundToolDll>
+        <NetcodePatcherUnityVersion>2022.3.62</NetcodePatcherUnityVersion>
+        <NetcodePatcherNetcodeVersion>1.12.0</NetcodePatcherNetcodeVersion>
+        <NetcodePatcherTransportVersion>1.0.0</NetcodePatcherTransportVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Core" Version="5.*" PrivateAssets="all" />
+        <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.Netcode.Runtime"><HintPath>$(GameManaged)\Unity.Netcode.Runtime.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.TextMeshPro"><HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.Collections"><HintPath>$(GameManaged)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="LC_SoundTool"><HintPath>$(SoundToolDll)</HintPath><Private>false</Private></Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <NetcodePatch Include="$(TargetPath)" />
+    </ItemGroup>
+</Project>

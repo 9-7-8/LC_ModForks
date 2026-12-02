@@ -1,0 +1,9 @@
+#!/bin/sh
+# Builds the CustomSounds v81 Fork (after the LCSoundTool v81 Fork, which it builds against) and its Thunderstore zip into dist/.
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+EXTRA=""; [ -n "$GameDir" ] && EXTRA="-p:GameDir=$GameDir"
+[ -f "$HERE/../LCSoundTool/bin/Release/netstandard2.1/LC_SoundTool.dll" ] || sh "$HERE/../LCSoundTool/build.sh"
+dotnet build "$HERE/src/CustomSounds.csproj" -c Release -v q $EXTRA
+W() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
+python -I "$(W "$HERE/../tools/package_fork.py")" "$(W "$HERE")" "$(W "$HERE/src/bin/Release/netstandard2.1/CustomSounds.dll")" CustomSounds_v81_Fork
