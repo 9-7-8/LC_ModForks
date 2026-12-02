@@ -1,8 +1,8 @@
 # Diversity v81 Patch: testing
 
-These are our own automated checks, plus hand play where the rows say so, all with one player. Nobody has played it in multiplayer yet.
+These are our own automated checks, plus hand play where the rows say so, all with one player. Since 2026-12-02 there are also automated two-client LAN checks (two copies of the game on one PC, driven by a test plugin; not human play): [test-logs](test-logs/). Nobody has played it in multiplayer yet.
 
-Run on Lethal Company **v81**, on one Windows PC, with **one player** (the host of a LAN game). **No human multiplayer play has been done yet.** The latest version, 81.1.0, was tested on 2026-12-02; the runs before it are listed too, including the ones that failed.
+Run on Lethal Company **v81**, on one Windows PC, with **one player** (the host of a LAN game). **No human multiplayer play has been done yet.** The latest version, 81.1.1 (GitHub pre-release), was checked on 2026-12-02; the runs before it are listed too, including the ones that failed.
 
 ## How a test run works
 1. A script copies the patch into a test profile of the Thunderstore Mod Manager, clears the patch's cache in `BepInEx/cache/DiversityV81Patch/`, and starts the game through Steam with BepInEx and a small test plugin (the smoke test from our Modpack Builder tools).
@@ -20,18 +20,20 @@ Run on Lethal Company **v81**, on one Windows PC, with **one player** (the host 
 | 2026-12-02 | **81.1.0** (released) | Diversity 3.1.0, its two dependencies and the patch | 6/6; 0 exceptions, 1 error (the Watcher message) |
 | 2026-12-02 | **81.1.0** | The same plus FixPluginTypesSerialization | 6/6; the log shows the patch pointed FixPluginTypesSerialization at the fixed copy; 0 exceptions, 1 error (the same message) |
 | 2026-12-02 | **81.1.0** | The 70-mod test pack | 6/6; no Diversity errors and no "Watcher must be" messages. The 4 exceptions and other errors in that run come from other mods in the pack |
+| 2026-12-02 | **81.1.0** | Diversity 3.1.0, its two dependencies and the patch; automated two-client LAN check | **Failed:** the host refused the joining client every time (Diversity's ship posters are network objects that are never spawned; Netcode threw while sending them). Fixed in 81.1.1 |
+| 2026-12-02 | **81.1.1** (join fix) | The same; automated two-client LAN check | The client joined, landed, died and was back in orbit. Open: the client saw 5 Floppy Disks on the moon against the host's 4, and logged 4 Floppy Reader errors while joining |
 
 ## Known
 At landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity spawning the **Watcher**: its prefab has a second network object inside it, and Netcode only sends the outer one to other players. It doesn't stop anything with one player; with others, that inner part of the Watcher may not show up for them. Fixing it means changing Diversity's prefab, so it's left as is until it can be tested with more players.
 
 ## Not tested
-- Multiplayer, including whether other players see the whole Watcher.
+- Human multiplayer play, including whether other players see the whole Watcher.
 - Meeting Diversity's monsters (Walker, Watcher, the changed Bracken), the Void, its kill zones, the Floppy Reader and disks. The runs only check that Diversity sets them up.
 - Moons other than Experimentation (the Walker is added to them, but the test doesn't land there).
 - Changing any of Diversity's 37 config options from their defaults.
 - Linux, Mac or Steam Deck.
 
-## Every test run (10)
+## Every test run (12)
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -45,3 +47,5 @@ At landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is 
 | 2026-12-02 | 81.1.0 | v81 | 1 | Diversity 3.1.0, GraphicsAPI, LCCutscene | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 0 exceptions, 1 error (the Watcher message); Diversity patched, the Walker added to every moon |
 | 2026-12-02 | 81.1.0 | v81 | 1 | The same plus FixPluginTypesSerialization | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 0 exceptions, 1 error (the same); FixPluginTypesSerialization pointed at the fixed copy |
 | 2026-12-02 | 81.1.0 | v81 | 1 | 70-mod test pack (FixPluginTypesSerialization, LethalLevelLoader 1.7.13, LETHALRESONANCE, SoundAPI add-on fork 81.1.0 and more) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 4 exceptions and 6 errors counted, none from Diversity apart from the Watcher message; no "Watcher must be" messages |
+| 2026-12-02 | 81.1.0 | v81 | 2 (automated, two copies on one PC) | Diversity 3.1.0, GraphicsAPI, LCCutscene | Automated two-client LAN check: host and client join, land, compare what each sees, client dies, ship leaves | **Failed:** the client was refused on every try ("Nullable object must have a value" from Netcode while sending Diversity's never-spawned ship posters) |
+| 2026-12-02 | 81.1.1 (join fix) | v81 | 2 (automated, two copies on one PC) | Diversity 3.1.0, GraphicsAPI, LCCutscene | Automated two-client LAN check, the same steps | Client joined and every step passed; client saw 5 Floppy Disks against the host's 4; 4 FloppyReader.Update errors on the client while joining; the Watcher message at landing |

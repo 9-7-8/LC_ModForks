@@ -1,6 +1,6 @@
 {
     "name": "Diversity_v81_Patch",
-    "version_number": "81.1.0",
+    "version_number": "81.1.1",
     "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/Diversity",
     "description": "Makes IntegrityChaos's Diversity 3.1.0 work on v81. A small patch on top of the original; needs Diversity installed.",
     "dependencies": [
