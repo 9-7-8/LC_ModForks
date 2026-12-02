@@ -18,6 +18,8 @@ This fork keeps the original's plugin ID (`LCSoundTool`) and file name (`LC_Soun
 ## Testing
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LCSoundTool/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
+**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_ModForks/tree/main/LCSoundTool/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), together with the CustomSounds fork and three sound packs: the same sounds load and get replaced as with the originals (13 of 13), a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the forks instead of the originals when both are installed. Nobody has played it or listened to it by hand yet, and **multiplayer (including LCSoundTool's optional networking) hasn't been tested yet**.
 
 The runs, how they work and what hasn't been checked: [TESTING.md on GitHub](https://github.com/9-7-8/LC_ModForks/blob/main/LCSoundTool/TESTING.md).
