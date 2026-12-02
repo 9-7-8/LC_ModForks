@@ -45,7 +45,27 @@ This fork keeps the original's plugin ID (`LethalExpansion`) and file names, wit
 ## Our automated checks
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LethalExpansion/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
-TESTS_GO_HERE
+These are our automated checks only: a scripted single-player run in a clean test profile (main menu, new save, land, die, ship takes off, alive again in orbit), with the whole BepInEx log read afterwards. **Nobody has played this fork by hand or in multiplayer yet.** If you do, please report what happens.
+
+All on 2026-12-02, Lethal Company v81. The Springfield runs used the final 81.0.0 build; the alone and with-original runs used the build just before its last two fixes (Core switching off the right LethalExpansion, and the drop ship's rope), which those runs don't reach.
+
+| Check | Result |
+|---|---|
+| Original LethalExpansion 1.3.45 alone (before the fork) | Fails: plugin can't load (`TypeLoadException` for `DunGen.RuntimeDungeon`), about 17,600 exceptions in one session |
+| Fork alone | 6/6 steps, no exceptions from the mod |
+| Fork and original installed together | Original skipped by BepInEx ("a newer version exists"), fork loads, 6/6 steps, no exceptions from the mod |
+| Fork with Springfield, AllTheScrap, Druggie and Trophy (originals installed too, as Thunderstore would) | All 4 modules load; 21 scrap items added; **landed on Springfield** with its interior, 7/7 steps |
+| Both forks and both originals, with Springfield and all the scrap mods above | Originals skipped; Core switches LethalExpansion off, as the original Core did, and loads every module itself; landed on Springfield, 7/7 steps, no exceptions from the mods |
+
+The one exception in every run is the game's own (`IngamePlayerSettings.waitToLoadSettings`, in vanilla too).
+
+<details><summary>Warnings still in the log, and why</summary>
+
+- `Module AllTheScrap have no version number, this is unsafe!`: AllTheScrap's module really has no version; LethalExpansion's own warning, left showing.
+- `The given key 'battery' (cannedfood, matchbox, pills, tape) was not present`: Springfield's moon lists 5 scrap items that no installed mod provides. Probably from LethalExpansion's old optional default-modules pack, not confirmed. Those 5 are left out of Springfield's loot; the rest of its loot is there.
+- `Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects` (twice, in one of the Springfield runs, right as scrap spawned): one of the modules' scrap models has a network object inside another. That's in the module's own files, not something the loader can fix.
+- Game warnings that appear without any mods too (negative BoxCollider scale, audio spatializer, `damageTrigger is disabled`).
+</details>
 
 ## Building
 `sh build.sh` builds LethalSDK, both loaders and both release zips (`dist/` and `Core/dist/`). Needs Lethal Company installed; set `GameDir` if it's not in the default Steam folder. LethalConfig is referenced from a test profile (set `LethalConfigDll` if yours is elsewhere); it isn't shipped.

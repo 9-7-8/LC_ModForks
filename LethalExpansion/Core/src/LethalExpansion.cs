@@ -18,6 +18,7 @@ using DunGen.Adapters;
 using LethalSDK.Utils;
 using System.IO;
 using System.Threading.Tasks;
+using System.Diagnostics;
 using LethalSDK.Component;
 
 using LethalExpansionV81Fork;
@@ -100,14 +101,44 @@ public class LethalExpansion : BaseUnityPlugin
 
     private static Assembly LoadLethalExpansion()
     {
+        // v81 fork: Thunderstore installs the original LethalExpansion next to the LethalExpansion v81 Fork, and loading
+        // "LethalExpansion" by name picked whichever came first (the original, which can't even be patched on v81).
+        // Load the newest LethalExpansion.dll instead: the one BepInEx is about to run.
         try
         {
-            Assembly assembly = AppDomain.CurrentDomain.Load("LethalExpansion");
-            LethalExpansion.Log.LogInfo($"Loaded LethalExpansion: {assembly}");
+            Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "LethalExpansion");
+            if (loaded != null)
+            {
+                LethalExpansion.Log.LogInfo($"LethalExpansion already loaded: {loaded.Location}");
+                return loaded;
+            }
+
+            string newest = null;
+            Version newestVersion = null;
+            foreach (string file in Directory.GetFiles(Paths.PluginPath, "LethalExpansion.dll", SearchOption.AllDirectories))
+            {
+                if (!Version.TryParse(FileVersionInfo.GetVersionInfo(file).FileVersion ?? "", out Version version))
+                {
+                    version = new Version(0, 0);
+                }
+                if (newest == null || version > newestVersion)
+                {
+                    newest = file;
+                    newestVersion = version;
+                }
+            }
+            if (newest == null)
+            {
+                return null;
+            }
+
+            Assembly assembly = Assembly.LoadFrom(newest);
+            LethalExpansion.Log.LogInfo($"Loaded LethalExpansion {newestVersion}: {newest}");
             return assembly;
         }
-        catch (FileNotFoundException)
+        catch (Exception e)
         {
+            LethalExpansion.Log.LogWarning($"Couldn't load LethalExpansion to switch it off: {e.Message}");
             return null;
         }
     }
@@ -125,8 +156,16 @@ public class LethalExpansion : BaseUnityPlugin
         MethodInfo awakeMethod = type.GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance);
         MethodInfo prefixMethod = typeof(LethalExpansion).GetMethod(nameof(LethalExpansion_Awake), BindingFlags.NonPublic | BindingFlags.Static);
 
-        harmony.Patch(awakeMethod, prefix: new HarmonyMethod(prefixMethod));
-        LethalExpansion.Log.LogInfo("Patched LethalExpansion#Awake");
+        try
+        {
+            harmony.Patch(awakeMethod, prefix: new HarmonyMethod(prefixMethod));
+            LethalExpansion.Log.LogInfo("Patched LethalExpansion#Awake");
+        }
+        catch (Exception e)
+        {
+            // v81 fork: an original (pre-v81) LethalExpansion can't be patched; it fails on its own anyway
+            LethalExpansion.Log.LogWarning($"Couldn't switch off LethalExpansion at {assembly.Location} (a pre-v81 build?): {e.Message}");
+        }
     }
 
     private void Awake()
