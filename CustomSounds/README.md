@@ -25,6 +25,8 @@ One player, v81, on 2026-12-01, each run: main menu, new save, land on Experimen
 | Forks only, with the three packs | 15 loaded, 13 replaced, 0 errors (the first try logged a Manticoil "not on nav mesh" error from the game's own AI; a rerun was clean) |
 | Forks alone | Both load; 0 errors |
 
+
+**81.1.0 (polished), same tests, 2026-12-02:** originals only 15 loaded, 0 errors; originals and forks: BepInEx skipped both originals and loaded 81.1.0, 0 errors; forks only with the three packs: 15 loaded, 0 errors; forks alone: 0 errors from these mods (one NullReferenceException from the game's own settings loader, which also happens without them).
 Not tested: multiplayer, LCSoundTool's optional networking (off by default), and every sound pack out there.
 
 ## Building
