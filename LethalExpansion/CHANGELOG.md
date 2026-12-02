@@ -6,5 +6,7 @@
 - The fork's LethalSDK.dll is loaded before the original's, which Thunderstore installs next to it.
 - Interior generation, end-of-round despawn and the clock now let the game's own v81 code run and add only LethalExpansion's part; the per-moon fire exit amount no longer stays on the interior for later moons.
 - Duplicate-route cleanup only removes true duplicates (it removed one of the game's own words for Dine).
+- Moons get v81's new indoor hazard list (turrets, landmines, spike traps), built from their old one; without it, landing on a LethalSDK moon threw in the game's hazard spawning and never finished.
+- Empty entries in a module's asset bank are skipped; before, one empty entry (AllTheScrap has one) stopped the rest of that module's sounds and planet models from loading.
 - Every setting registered with LethalConfig (optional).
 - Less log spam: no "Item Grabbed." on every pickup, one line per known mod at start-up, no warning about the original packages' copies of lethalexpansion.lem.

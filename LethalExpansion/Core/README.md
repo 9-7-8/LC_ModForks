@@ -9,6 +9,7 @@ LethalExpansionCore 1.3.15, rebuilt for Lethal Company **v81**. The original is 
 ## What was broken on v81
 - **The game moved DunGen** (its interior generator) out of its main assembly in v80. The plugin and LethalSDK still looked for it in the old place, so the plugin failed to load (`TypeLoadException: ... DunGen.RuntimeDungeon`).
 - **LethalSDK.dll contained its Unity editor tools**, and the game's menu code (SoftMask) scans every loaded assembly: that ended in about 6,800 `SoftMask.UpdateMaskParameters` NullReferenceExceptions per session, and broken menus.
+- **Moons couldn't be landed on**: v81 spawns indoor hazards from a new list that LethalSDK moons don't have, so the game's hazard spawning threw and the landing never finished.
 - A few game types it builds changed shape on v81 (interior types, constructors).
 
 ## What this fork changes
@@ -16,7 +17,8 @@ LethalExpansionCore 1.3.15, rebuilt for Lethal Company **v81**. The original is 
 - **LethalSDK without the editor tools**, shared with the [LethalExpansion v81 Fork](../): same assembly name and version, every runtime class, field and method modules use (checked against both original LethalSDK builds), and Core's `interfaceType` on `SI_NetworkPrefabInstancier` with Core's own way of spawning network prefabs.
 - **Source**: jockie's 1.3.15 source from GitHub, so nothing from a decompiler.
 - **All 7 settings kept**, same names, sections and defaults, and all of them in **LethalConfig's menu** if you have LethalConfig (optional; they apply on the next start, as before).
-- **Polish**: the fire exit fix for custom moons no longer throws on interiors without a fire exit prop, and is safe when no round is running; no compiler warnings.
+- **Moons get v81's indoor hazard list**, built from the moon's own list.
+- **Polish**: the fire exit fix for custom moons no longer throws on interiors without a fire exit prop, and is safe when no round is running; empty entries in a module's asset bank (AllTheScrap has one) no longer stop the rest of that module's sounds and planet models; no compiler warnings.
 - If an original LethalSDK.dll ever gets loaded instead of the fork's, the log says so plainly instead of failing later.
 
 Why this is a separate package from the LethalExpansion v81 Fork, built from the same folder: see [One fork, two packages](../README.md#one-fork-two-packages). In short, each package keeps its original's plugin ID, and Core keeps doing nothing beyond loading modules.

@@ -9,6 +9,7 @@ LethalExpansion, rebuilt for Lethal Company **v81**. The original is deprecated 
 ## What was broken on v81
 - **The game moved DunGen** (its interior generator) out of its main assembly in v80. LethalExpansion and LethalSDK still looked for it in the old place, so the plugin failed to load (`TypeLoadException: ... DunGen.RuntimeDungeon`), and then failed again over 5,000 times while the game ran.
 - **LethalSDK.dll contained its Unity editor tools.** The game's menu code (SoftMask) scans every loaded assembly; reading those editor types needs `UnityEditor`, which the game doesn't have, and it ended in more than 6,800 `SoftMask.UpdateMaskParameters` NullReferenceExceptions. Menus with soft masks broke too.
+- **Moons couldn't be landed on**: v81 spawns indoor hazards (turrets, landmines, spike traps) from a new list that LethalSDK moons don't have, so the game's hazard spawning threw and the landing never finished.
 - Several game functions it patched or called changed: interiors are now chosen through `IndoorMapType`, the clock no longer returns its text, the whoopie cushion's trigger became a general one, a few constructors gained parameters.
 
 ## What this fork changes
@@ -19,9 +20,10 @@ LethalExpansion, rebuilt for Lethal Company **v81**. The original is deprecated 
   - interior generation: the per-moon fire exit amount is set just before the interior is built, and put back afterwards (the original left it changed for the next moons)
   - end-of-round despawn: `PreventScrapWipeWhenAllPlayersDie` now tells the game's own cleanup that not everyone died
   - the 24-hour clock replaces the game's clock only when that option is on
+- **Moons get v81's indoor hazard list**, built from the moon's own list, using the game's hazard settings where the prefab matches.
 - **Source**: HolographicWings' newest source (1.3.46, the "Updated to V50" commit; Thunderstore stopped at 1.3.45), so nothing from a decompiler.
 - **All 48 settings kept**, same names, sections and defaults, and **all of them are in LethalConfig's menu** if you have LethalConfig (optional). LethalExpansion's own settings menu (main menu, or O) still works too.
-- **Polish**: no per-grab "Item Grabbed." log line, the mod list at start-up prints one line per mod LethalExpansion knows about instead of three for every mod, no compiler warnings, safer null checks.
+- **Polish**: no per-grab "Item Grabbed." log line, the mod list at start-up prints one line per mod LethalExpansion knows about instead of three for every mod, empty entries in a module's asset bank are skipped instead of stopping the rest of that module's sounds and planet models, no compiler warnings, safer null checks.
 - If an original LethalSDK.dll ever gets loaded instead of the fork's, the log says so plainly instead of failing later.
 
 ## One fork, two packages
