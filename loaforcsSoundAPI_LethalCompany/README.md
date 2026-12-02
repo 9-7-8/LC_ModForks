@@ -16,7 +16,7 @@ The [Lethal Company bindings for loaforcsSoundAPI](https://thunderstore.io/c/let
 This fork keeps the original's plugin ID (`me.loaforc.soundapi.lethalcompany`) and assembly name, with a higher version (81.0.0). BepInEx loads the fork and skips the original (`Skipping [loaforcsSoundAPI.LethalCompany 1.0.2] because a newer version exists`), and mods that depend on the original keep working.
 
 ## Testing
-**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/loaforcsSoundAPI_LethalCompany/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), with loaforcsSoundAPI 2.0.13: the LETHALRESONANCE sound pack loads, a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the fork instead of the original when both are installed. Nobody has played it or listened to it by hand yet, and **multiplayer hasn't been tested yet**.
 

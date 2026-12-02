@@ -27,7 +27,7 @@ It's a BepInEx preloader patcher, so it's ready before any mod loads.
 Everything else is Diversity exactly as released, with all **37 of its config options** (`Chaos.Diversity.cfg`).
 
 ## Testing
-**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/Diversity/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game): Diversity sets itself up fully, alone, with FixPluginTypesSerialization and in a 70-mod pack, and a scripted round on Experimentation (land, die, take off) works. Nobody has played it by hand yet, so Diversity's monsters, the Void and its other features haven't been met in game, and **multiplayer hasn't been tested yet**.
 
