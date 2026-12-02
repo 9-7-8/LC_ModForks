@@ -13,8 +13,8 @@ On v81, Diversity 3.1.0 does nothing at all:
 
 ## What it does
 It's a BepInEx preloader patcher, so it's ready before any mod loads.
-- When Diversity's DLL loads, the few methods that call game code v81 changed are fixed **in memory** (MonoMod IL hooks), so they call v81's replacements. Nothing is copied or written to disk, and Diversity's own folder is never touched. (81.0.x used a fixed copy in BepInEx/cache instead, which broke in packs with FixPluginTypesSerialization.)
-- `DiversityDungeonGen.dll` is loaded from where the package really put it.
+- Before anything loads Diversity, the patch makes the v81 fixes below to a copy in `BepInEx/cache/DiversityV81Patch/`, and everything that loads Diversity is pointed at that copy: BepInEx, and **FixPluginTypesSerialization** if it's installed (it hands Unity a list of plugin files; without this, Unity loaded the original as well and two copies of Diversity broke the game). The copy is only rebuilt when Diversity, this patch or the game changes. **Diversity's own folder is never written to.**
+- `DiversityDungeonGen.dll` is found where the package really put it.
 - Diversity's save hook no longer stops the game's own save when the game quits.
 
 | Where | v81 change | Fix |
@@ -27,9 +27,15 @@ It's a BepInEx preloader patcher, so it's ready before any mod loads.
 Everything else is Diversity exactly as released, with all **37 of its config options** (`Chaos.Diversity.cfg`).
 
 ## Tested
-**81.1.0 hasn't been tested in game yet.** The results below are for 81.0.x.
+81.1.0, one player, v81, 2026-12-02. Each run: main menu, new save, land on Experimentation, die, ship leaves, back in orbit (6/6 steps every time). Diversity set up fully every time ("Diversity is patched!", the Walker added to every moon), with no "Watcher must be a DiversityAI!" and no errors from its HUD.
 
-One player, v81, with only Diversity 3.1.0, its two dependencies and this patch: main menu, new save, land on Experimentation, die, ship leaves, back in orbit. Diversity sets up fully (the Walker is added to every moon). Not tested yet: multiplayer, meeting each monster, the Floppy Reader and disks.
+| Run | Result |
+|---|---|
+| Diversity 3.1.0, its two dependencies and this patch | 6/6 steps; 0 exceptions; 1 error (the Watcher network message below) |
+| The same plus FixPluginTypesSerialization | 6/6; the patch pointed FixPluginTypesSerialization at the fixed copy; 0 exceptions, 1 error (the same message) |
+| A 70-mod pack (with FixPluginTypesSerialization, LethalLevelLoader and more) | 6/6; no Diversity errors (the others in that run come from other mods already flagged on the Modpack Builder list) |
+
+Diversity's own save hook no longer errors when the game quits (it did in every 81.0.x run).
 
 **Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity spawning the **Watcher**: its prefab has a second network object inside it, and Netcode only sends the outer one to other players. It doesn't stop anything with one player; with others, that inner part of the Watcher may not show up for them. Fixing it means changing Diversity's prefab, so it's left as is until it can be tested with more players.
 

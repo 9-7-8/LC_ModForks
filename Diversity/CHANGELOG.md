@@ -1,11 +1,9 @@
 # Changelog
 
-## 81.1.0 (NOT YET TESTED IN GAME; don't release before it is)
-Rework plus polish (Diversity itself behaves exactly as before):
-- **No copy of Diversity any more.** 81.0.x loaded a fixed copy from BepInEx/cache. In a pack with FixPluginTypesSerialization, Unity also loaded the original by its path, so two copies of Diversity ran side by side ("Watcher must be a DiversityAI!", 15,000+ errors from its HUD, the ship couldn't land). The fixes are now made in memory to the one loaded copy, with MonoMod IL hooks on just the methods that need them. Nothing is written to disk.
+## 81.1.0
+- **Works in packs with FixPluginTypesSerialization.** 81.0.x loaded a fixed copy of Diversity from BepInEx/cache, but FixPluginTypesSerialization (a common library) also gave Unity the original's path, so two copies of Diversity ran side by side ("Watcher must be a DiversityAI!", 15,000+ errors from its HUD, the ship couldn't land). The fixed copy is now made before anything loads, and FixPluginTypesSerialization's list of plugin files is pointed at it too, so only one copy ever loads.
 - **The game's save on quit works again with Diversity.** Diversity's save hook threw when the game quit (the network manager is already gone by then), which skipped the game's own save on quit; that case is now skipped.
-- `DiversityDungeonGen.dll` is loaded from wherever the package put it, before the fixes are built (Diversity's code needs its types), with a clear error if it's missing.
-- If a future Diversity needs none of these fixes, it's left as it is. Each fixed method is handled separately, so one failure can't stop the rest. Clearer log lines. 0 compiler and analyzer warnings.
+- Polish: the cache is versioned (Diversity's DLL, this patch and the game's code) and crash-safe (a copy only counts once it's complete); old copies are cleaned up; if a future Diversity needs none of the fixes it loads untouched; `DiversityDungeonGen.dll` is found wherever the package put it, with a clear error if it's missing; clearer log lines; 0 compiler and analyzer warnings.
 
 ## 81.0.1
 - Icon: Diversity's own icon with a "v81 PATCH" band, like our other single-mod fixes. No code changes.

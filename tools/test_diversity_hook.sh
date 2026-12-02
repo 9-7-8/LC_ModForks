@@ -1,5 +1,5 @@
 #!/bin/sh
-# Diversity v81 Patch (in-memory IL hooks): original Diversity 3.1.0 + patch, alone and in the 70-mod MB-PreV81 pack.
+# OLD: tested the abandoned in-memory IL-hook rework (81.1.0 uses tools/test_diversity_fpts.sh). Diversity v81 Patch: original Diversity 3.1.0 + patch, alone and in the 70-mod MB-PreV81 pack.
 HERE="$(cd "$(dirname "$0")" && pwd)"; FORKS="$(cd "$HERE/.." && pwd)"; MB="$FORKS/../modpack-builder"
 P="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles"
 OUT="$MB/tests/runs/diversity-hook"; mkdir -p "$OUT"
