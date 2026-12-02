@@ -26,18 +26,34 @@ It's a BepInEx preloader patcher, so it's ready before any mod loads.
 
 Everything else is Diversity exactly as released, with all **37 of its config options** (`Chaos.Diversity.cfg`).
 
-## Tested
-81.1.0, one player, v81, 2026-12-02. Each run: main menu, new save, land on Experimentation, die, ship leaves, back in orbit (6/6 steps every time). Diversity set up fully every time ("Diversity is patched!", the Walker added to every moon), with no "Watcher must be a DiversityAI!" and no errors from its HUD.
+## Testing
+Tested on Lethal Company **v81**, on one Windows PC, with **one player** (the host of a LAN game). **Multiplayer hasn't been tested.** The latest version, 81.1.0, was tested on 2026-12-02; the runs before it are listed too, including the ones that failed.
 
-| Run | Result |
-|---|---|
-| Diversity 3.1.0, its two dependencies and this patch | 6/6 steps; 0 exceptions; 1 error (the Watcher network message below) |
-| The same plus FixPluginTypesSerialization | 6/6; the patch pointed FixPluginTypesSerialization at the fixed copy; 0 exceptions, 1 error (the same message) |
-| A 70-mod pack (with FixPluginTypesSerialization, LethalLevelLoader and more) | 6/6; no Diversity errors (the others in that run come from other mods already flagged on the Modpack Builder list) |
+### How a test run works
+1. A script copies the patch into a test profile of the Thunderstore Mod Manager, clears the patch's cache in `BepInEx/cache/DiversityV81Patch/`, and starts the game through Steam with BepInEx and a small test plugin (the smoke test from our Modpack Builder tools).
+2. The test plugin plays by itself, with no one at the keyboard: main menu, host a LAN game on a throwaway save, in the ship, land on 41 Experimentation (it waits until the interior is built), kill the player, wait for the ship to take off, alive again in orbit, then quit and delete the save. Each of these 6 steps is logged as OK or FAIL with its time.
+3. Afterwards the script reads the BepInEx log: it counts and lists every error and exception, checks that Diversity logged "Diversity is patched!" and "Added Walker to ..." for every moon, and counts "Watcher must be a DiversityAI!" messages and errors from Diversity's HUD (signs that two copies of Diversity loaded). Both counts must be 0.
+4. Quitting at the end also checks the game's save on quit (Diversity's save hook used to throw there).
 
-Diversity's own save hook no longer errors when the game quits (it did in every 81.0.x run).
+### Runs
+| Date | Version | Mods installed | Result |
+|---|---|---|---|
+| 2026-12-01 | 81.0.0 | Diversity 3.1.0, its two dependencies (GraphicsAPI, LCCutscene) and the patch | 6/6 steps; Diversity set up fully (the Walker added to every moon) |
+| 2026-12-01 | 81.1.0, first build | The same, run twice (fresh cache, then the cached copy) | 6/6 both times; 0 exceptions, 1 error (the Watcher network message below) |
+| 2026-12-01 | 81.1.0, first build | A 70-mod test pack with FixPluginTypesSerialization, LethalLevelLoader and LETHALRESONANCE | **Failed:** the ship couldn't land. Two copies of Diversity loaded, with 15,000+ errors from its HUD. This is the FixPluginTypesSerialization problem that 81.1.0 fixes |
+| 2026-12-02 | A different approach (fixing Diversity in memory) | Alone, and the 70-mod pack | **Failed** both times (the ship couldn't land). Dropped; never released |
+| 2026-12-02 | **81.1.0** (released) | Diversity 3.1.0, its two dependencies and the patch | 6/6; 0 exceptions, 1 error (the Watcher message) |
+| 2026-12-02 | **81.1.0** | The same plus FixPluginTypesSerialization | 6/6; the log shows the patch pointed FixPluginTypesSerialization at the fixed copy; 0 exceptions, 1 error (the same message) |
+| 2026-12-02 | **81.1.0** | The 70-mod test pack | 6/6; no Diversity errors and no "Watcher must be" messages. The 4 exceptions and other errors in that run come from other mods in the pack |
 
 **Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity spawning the **Watcher**: its prefab has a second network object inside it, and Netcode only sends the outer one to other players. It doesn't stop anything with one player; with others, that inner part of the Watcher may not show up for them. Fixing it means changing Diversity's prefab, so it's left as is until it can be tested with more players.
+
+### Not tested
+- Multiplayer, including whether other players see the whole Watcher.
+- Meeting Diversity's monsters (Walker, Watcher, the changed Bracken), the Void, its kill zones, the Floppy Reader and disks. The runs only check that Diversity sets them up.
+- Moons other than Experimentation (the Walker is added to them, but the test doesn't land there).
+- Changing any of Diversity's 37 config options from their defaults.
+- Linux, Mac or Steam Deck.
 
 ## Building
 `sh build.sh` builds `patch/` and the Thunderstore zip into `dist/`. `patcher/` is a separate tool whose `check` mode lists every game method a DLL uses that the current game doesn't have; use it after the next game update. `reference-source/` is Diversity decompiled, for reading only.

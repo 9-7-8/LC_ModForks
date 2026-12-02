@@ -15,8 +15,27 @@ The [Lethal Company bindings for loaforcsSoundAPI](https://thunderstore.io/c/let
 ## If you have the original installed too
 This fork keeps the original's plugin ID (`me.loaforc.soundapi.lethalcompany`) and assembly name, with a higher version (81.0.0). BepInEx loads the fork and skips the original (`Skipping [loaforcsSoundAPI.LethalCompany 1.0.2] because a newer version exists`), and mods that depend on the original keep working.
 
-## Tested
-One player, v81: main menu, new save, land on Experimentation, die, ship leaves, back in orbit. Run with and without LethalLevelLoader, and alongside LETHALRESONANCE (961 sounds loaded, its conditions registered). Not tested: multiplayer.
+## Testing
+Tested on Lethal Company **v81**, on one Windows PC, with **one player** (the host of a LAN game). **Multiplayer hasn't been tested.** Versions 81.0.0 (2026-12-01) and 81.1.0 (2026-12-01 and 2026-12-02) were tested, always with loaforcsSoundAPI 2.0.13.
+
+### How a test run works
+1. The fork is copied into a test profile of the Thunderstore Mod Manager, and the game is started through Steam with BepInEx and a small test plugin (the smoke test from our Modpack Builder tools).
+2. The test plugin plays by itself, with no one at the keyboard: main menu, host a LAN game on a throwaway save, in the ship, land on 41 Experimentation (it waits until the interior is built), kill the player, wait for the ship to take off, alive again in orbit, then quit and delete the save. Each of these 6 steps is logged as OK or FAIL with its time. Landing is the step that failed on v81 before the fork (`TypeLoadException` in the `RoundManager.GenerateNewFloor` patch).
+3. Afterwards the BepInEx log is read: every error and exception is counted and listed, and the log shows which version BepInEx loaded and whether it skipped the original.
+
+### Runs
+| Date | Version | Mods installed | Result |
+|---|---|---|---|
+| 2026-12-01 | 81.0.0 | With and without LethalLevelLoader, and with the LETHALRESONANCE sound pack | 6/6 steps; LETHALRESONANCE's 961 sounds loaded and its conditions registered |
+| 2026-12-01 | 81.1.0 | The fork **and** the original 1.0.2, no LethalLevelLoader | BepInEx skipped the original and loaded the fork; 6/6; 0 errors, 0 exceptions |
+| 2026-12-01 | 81.1.0 | A 70-mod test pack (LethalLevelLoader 1.7.13, LETHALRESONANCE, the original 1.0.2 and more) | **Failed** at landing. The cause was an early build of our Diversity v81 Patch in the same pack (two copies of Diversity), fixed before the next run |
+| 2026-12-02 | 81.1.0 | The same 70-mod pack | BepInEx skipped the original and loaded the fork; 961 audio files loaded; 6/6; no errors from this fork (the other errors in that run come from other mods, including two LETHALRESONANCE sounds for FacilityMeltdown, which isn't in the pack) |
+
+### Not tested
+- Multiplayer.
+- Each condition one by one (apparatus state, facility power, footstep surface, time of day and so on). The runs show the conditions register and sound packs load, not that every replacement plays at the right moment.
+- Sound packs other than LETHALRESONANCE.
+- Linux, Mac or Steam Deck.
 
 ## Building
 `sh build.sh` builds the DLL and the Thunderstore zip into `dist/`. The build needs `me.loaforc.soundapi.dll` and `LethalLevelLoader.dll`; set `ModsDir` to a mod-manager profile's `BepInEx/plugins` folder that has both.
