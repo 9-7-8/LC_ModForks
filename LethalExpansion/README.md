@@ -45,6 +45,8 @@ This fork keeps the original's plugin ID (`LethalExpansion`) and file names, wit
 ## Our automated checks
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LethalExpansion/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
+**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_ModForks/tree/main/LethalExpansion/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+
 These are our automated checks only: a scripted single-player run in a clean test profile (main menu, new save, land, die, ship takes off, alive again in orbit), with the whole BepInEx log read afterwards. **Nobody has played this fork by hand or in multiplayer yet.** If you do, please report what happens.
 
 All on 2026-12-02, Lethal Company v81. The Springfield runs used the final 81.0.0 build; the alone and with-original runs used the build just before its last two fixes (Core switching off the right LethalExpansion, and the drop ship's rope), which those runs don't reach.
