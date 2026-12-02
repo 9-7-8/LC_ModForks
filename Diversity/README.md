@@ -33,6 +33,8 @@ Everything else is Diversity exactly as released, with all **37 of its config op
 
 Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game): Diversity sets itself up fully, alone, with FixPluginTypesSerialization and in a 70-mod pack, and a scripted round on Experimentation (land, die, take off) works. Nobody has played it by hand yet, so Diversity's monsters, the Void and its other features haven't been met in game, and **multiplayer hasn't been tested yet**.
 
+**81.1.1 (GitHub pre-release only):** in 81.1.0 and earlier, **nobody could join a host that had Diversity**. The host refused every joining player because of Diversity's ship posters. An automated two-client LAN check found this on 2026-12-02. With 81.1.1 the client joined, landed and left normally in the same check. Still open, and from Diversity itself: in that check the client saw one more Floppy Disk on the moon than the host did (5 against 4), and logged a few errors from the Floppy Reader while joining.
+
 **Known:** at landing, Netcode logs "Spawning NetworkObjects with nested NetworkObjects is only supported for scene objects". It comes from Diversity's **Watcher** prefab; with other players, part of the Watcher may not show up for them. It's left as is until it can be tested with more players.
 
 The runs, how they work and what hasn't been checked: [TESTING.md on GitHub](https://github.com/9-7-8/LC_ModForks/blob/main/Diversity/TESTING.md).
