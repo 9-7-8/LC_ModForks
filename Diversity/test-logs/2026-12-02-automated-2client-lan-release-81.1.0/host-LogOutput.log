@@ -1,0 +1,1140 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [DiversityV81Patch 81.1.0.0]
+[Info   :   BepInEx] 2 patcher plugins loaded
+[Info   :Diversity v81 Patch] Fixed Diversity 3.0.0.8964 for v81 (15 changes); cached as 721BCD763F0C0521.
+[Info   :Diversity v81 Patch] Ready: Diversity will load as its v81-fixed copy.
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 4 plugins to load
+[Info   :   BepInEx] Loading [GraphicsAPI 1.0.0]
+[Info   :GraphicsAPI] Loaded asset bundle!
+[Info   :GraphicsAPI] GraphicsAPI started.
+[Info   :   BepInEx] Loading [LCCutscene 2.0.1]
+[Info   :LCCutscene] Loaded asset bundle!
+[Info   :LCCutscene] LCCutscene started.
+[Info   :   BepInEx] Loading [Diversity Remastered 3.1.0]
+[Debug  :Diversity Remastered] Running build: 3.1.0-B.8964
+[Info   :Diversity v81 Patch] Pointed Diversity at its DiversityDungeonGen.dll (plugins\IntegrityChaos-Diversity\DiversityDungeonGen.dll).
+[Debug  :Diversity Remastered] Loading internal assets...
+[Debug  :Diversity Remastered] Internal assets loaded!
+[Debug  :Diversity Remastered] Setting up the enemies...
+[Debug  :Diversity Remastered] Watcher as been registered!
+[Debug  :Diversity Remastered] Enemies are setup!
+[Debug  :Diversity Remastered] Setting up the items...
+[Debug  :Diversity Remastered] Registered Ex-37!
+[Debug  :Diversity Remastered] Registered Ex-43!
+[Debug  :Diversity Remastered] Registered Ex-67!
+[Debug  :Diversity Remastered] Registered Ex-507!
+[Debug  :Diversity Remastered] Registered Sub-12!
+[Debug  :Diversity Remastered] Registered Sub-16!
+[Debug  :Diversity Remastered] Registered Sub-30!
+[Debug  :Diversity Remastered] Registered Sub-66!
+[Debug  :Diversity Remastered] Registered Sub-100!
+[Debug  :Diversity Remastered] Registered Sub-507!
+[Debug  :Diversity Remastered] Registered Never Stopping!
+[Debug  :Diversity Remastered] Items are setup!
+[Debug  :Diversity Remastered] Loading unlockables...
+[Debug  :Diversity Remastered] Registered Floppy Reader!
+[Debug  :Diversity Remastered] Unlockables loaded!
+[Debug  :Diversity Remastered] Patching Diversity...
+[Debug  :Diversity Remastered] Diversity is patched!
+[Info   :Diversity Remastered] Diversity started.
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Message:   BepInEx] Chainloader startup complete
+[Info   : Unity Log] Saving changed settings
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Warning: Unity Log] Failed to apply requested ExclusiveFullScreen resolution (800x600)...will try again
+[Info   : Unity Log] Facepunch transport is disabled.
+[Debug  :Diversity Remastered] Watcher Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Walker Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-37 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-43 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-67 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-12 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-16 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-30 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-66 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-100 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Never Stopping Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Floppy Reader Has been registered as a network prefab!
+[Warning: Unity Log] Unable to apply requested ExclusiveFullScreen resolution again (800x600)...reverting to current display resolution: 1920x1080
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Info   : Unity Log] Returning week num: 155
+[Info   : Unity Log] week num: 155
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Connection approval callback! Game version of client request: 
+[Info   : Unity Log] Joining client id: 0; Local/host client id: 0
+[Info   : Unity Log] Stopped connection approval callback, as the client in question was the host!
+[Warning: Unity Log] [Netcode] You cannot decline the host connection. The connection was automatically approved.
+[Info   : Unity Log] started host!
+[Info   : Unity Log] are we in a server?: True
+[Warning: Unity Log] [Dissonance:Recording] (21:35:11.806) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.1890704)
+[Debug  :Diversity Remastered] Added StartOfRoundRevamp to: PlayersManager / HUDManager
+[Debug  :Diversity Remastered] Added DiversityAIManager!
+[Warning: Unity Log] DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+[Warning: Unity Log] DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+[Debug  :Diversity Remastered] Isnt in StartOfRound.
+[Debug  :Diversity Remastered] Prefab isnt null.
+[Debug  :Diversity Remastered] PlaceableShipObject found.
+[Debug  :Diversity Remastered] Floppy Reader has been applied!
+[Info   : Unity Log] Enabling connection callbacks in StartOfRound
+[Info   : Unity Log] Began listening to SceneManager_OnLoadComplete1 on this client
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (1)
+[Debug  :LCCutscene] Player #1 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (3)
+[Debug  :LCCutscene] Player #3 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (2)
+[Debug  :LCCutscene] Player #2 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player
+[Debug  :LCCutscene] Player #0 is setup? : False
+[Debug  :Diversity Remastered] Added HUDManagerRevamp to: PlayersManager / HUDManager
+[Info   : Unity Log] item awake: LightSwitchContainer; id: 11
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Bunkbeds; id: 15
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: FileCabinet; id: 8
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: StorageCloset; id: 7
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Terminal; id: 16
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Warning: Unity Log] damageTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Debug  :Diversity Remastered] Checking if Ex-37 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-37 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-43 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-43 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-67 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-67 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-507 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-507 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-12 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-12 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-16 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-16 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-30 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-30 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-66 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-66 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-100 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-100 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-507 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-507 exist? : False
+[Debug  :Diversity Remastered] Checking if Never Stopping has saved data... (Load)
+[Debug  :Diversity Remastered] Never Stopping exist? : False
+[Info   :Diversity Remastered] Added Walker to 41 Experimentation with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 220 Assurance with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 56 Vow with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 71 Gordion with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 61 March with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 20 Adamance with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 85 Rend with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 7 Dine with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 21 Offense with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 8 Titan with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 68 Artifice with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 44 Liquidation with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 5 Embrion with chance of 10 (inside)
+[Debug  :Diversity Remastered] Watcher has been registered to 41 Experimentation with a weight of 30! Calculated spawn chance: 11.15242%
+[Debug  :Diversity Remastered] Watcher has been registered to 220 Assurance with a weight of 30! Calculated spawn chance: 7.692308%
+[Debug  :Diversity Remastered] Watcher has been registered to 56 Vow with a weight of 30! Calculated spawn chance: 7.159904%
+[Debug  :Diversity Remastered] Watcher has been registered to 71 Gordion with a weight of 30! Calculated spawn chance: 75%
+[Debug  :Diversity Remastered] Watcher has been registered to 61 March with a weight of 30! Calculated spawn chance: 7.444169%
+[Debug  :Diversity Remastered] Watcher has been registered to 20 Adamance with a weight of 30! Calculated spawn chance: 5.253941%
+[Debug  :Diversity Remastered] Watcher has been registered to 85 Rend with a weight of 30! Calculated spawn chance: 6.423983%
+[Debug  :Diversity Remastered] Watcher has been registered to 7 Dine with a weight of 30! Calculated spawn chance: 20.83333%
+[Debug  :Diversity Remastered] Watcher has been registered to 21 Offense with a weight of 30! Calculated spawn chance: 10.60071%
+[Debug  :Diversity Remastered] Watcher has been registered to 8 Titan with a weight of 30! Calculated spawn chance: 4.615385%
+[Debug  :Diversity Remastered] Watcher has been registered to 68 Artifice with a weight of 30! Calculated spawn chance: 2.307692%
+[Debug  :Diversity Remastered] Watcher has been registered to 44 Liquidation with a weight of 30! Calculated spawn chance: 5.226481%
+[Debug  :Diversity Remastered] Watcher has been registered to 5 Embrion with a weight of 30! Calculated spawn chance: 8.403361%
+[Debug  :Diversity Remastered] Checking for WiderShip!
+[Debug  :Diversity Remastered] Spawning the disks!
+[Debug  :Diversity Remastered] Never Stopping disk is spawned!
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] level id: 0
+[Info   : Unity Log] Changing level
+[Info   : Unity Log] Loading from data: for 41 Experimentation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 220 Assurance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 56 Vow: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 71 Gordion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 61 March: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 20 Adamance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 85 Rend: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 7 Dine: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 21 Offense: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 8 Titan: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 68 Artifice: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 44 Liquidation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 5 Embrion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Weather chance: 0.3604835; 1
+[Info   : Unity Log] Item sales percentages #0: 0
+[Info   : Unity Log] Item sales percentages #1: 0
+[Info   : Unity Log] Item sales percentages #2: 0
+[Info   : Unity Log] Item sales percentages #3: 0
+[Info   : Unity Log] Item sales percentages #4: 0
+[Info   : Unity Log] Item sales percentages #5: 0
+[Info   : Unity Log] Item sales percentages #6: 0
+[Info   : Unity Log] Item sales percentages #7: 0
+[Info   : Unity Log] Item sales percentages #8: 0
+[Info   : Unity Log] Item sales percentages #9: 0
+[Info   : Unity Log] Item sales percentages #10: 0
+[Info   : Unity Log] Item sales percentages #11: 0
+[Info   : Unity Log] Item sales percentages #12: 0
+[Info   : Unity Log] Item sales percentages #13: 0
+[Info   : Unity Log] Item sales percentages #14: 0
+[Info   : Unity Log] Item sales percentages #15: 0
+[Info   : Unity Log] unlockable index: 0; Orange suit
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] Suits: 1
+[Info   : Unity Log] Suit #0: 0
+[Info   : Unity Log] pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+[Info   : Unity Log] Key 'shipGrabbableItems' does not exist
+[Info   : Unity Log] Loaded vehicle ID: -1
+[Info   : Unity Log] april 1 date: Wednesday, April 1, 2026
+[Info   : Unity Log] DateTime.Today: Wednesday, December 2, 2026
+[Debug  :Diversity Remastered] Am I the host? : True
+[Debug  :Diversity Remastered] True
+[Debug  :Diversity Remastered] Is Floppy Reader already spawned? : False
+[Debug  :Diversity Remastered] Trying to spawn Floppy Reader.
+[Info   : Unity Log] item awake: Floppy Reader(Clone); id: -1
+[Debug  :Diversity Remastered] Floppy Reader has been spawned!
+[Debug  :Diversity Remastered] Floppy Reader main mesh state : True
+[Info   :LCCutscene] Cutscene Manager initialized!
+[Info   : Unity Log] Group credits: 60
+[Info   :GraphicsAPI] Custom Post Processing Manager initialized!
+[Info   : Unity Log] planet mold states length: 13
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/LightSwitchContainer/PlacementCollider"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/AnimatedShipDoor/HangarDoorLeft (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ControlDesk.001"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (3)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (7)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/StorageCloset/Cube.000/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (6)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (8)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (5)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (4)"
+[Info   : Unity Log] Current lobby is null. (Attempted to set lobby joinable True.)
+[Info   : Unity Log] Taking control of player Player and enabling camera!
+[Info   : Unity Log] Switch camera to 'MainCamera'
+[Info   : Unity Log] !!!! ENABLING CAMERA FOR PLAYER: Player
+[Info   : Unity Log] !!!! connectedPlayersAmount: 0
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Message:GraphicsAPI] Added 'GlitchPass' to the custom passes!
+[Message:GraphicsAPI] Added 'VignettePass' to the custom passes!
+[Message:GraphicsAPI] Added 'EyePass' to the custom passes!
+[Message:GraphicsAPI] Added 'CameraPass' to the custom passes!
+[Message:GraphicsAPI] Added 'WalkerPass' to the custom passes!
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Warning: Unity Log] [Dissonance:Recording] (21:35:16.781) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.1890649)
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 1; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 1
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 2; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 2
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 3; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 3
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 4; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 4
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 5; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 5
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Info   : Unity Log] Joining client id: 6; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 6
+[Info   : Unity Log] Joining client id: 7; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 7
+[Info   : Unity Log] Joining client id: 8; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 8
+[Info   : Unity Log] Joining client id: 9; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 9
+[Info   : Unity Log] Joining client id: 10; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:0)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 10
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: False
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 0
+[Info   : Unity Log] Disconnect callback called for local client; ignoring.
+[Info   : Unity Log] Disconnecting and setting networkobjects to destroy with owner
+[Info   : Unity Log] saved vehicle: -1
+[Info   : Unity Log] SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Info   : Unity Log] Got no ship grabbable items to save.
+[Info   : Unity Log] Server is not active; quitting to main menu
+[Info   : Unity Log] Resetting unlockables list!
+[Info   : Unity Log] DISABLING connection callbacks in round manager
+[Info   : Unity Log] Interact trigger destroying! name: ScreenFocus
+[Info   : Unity Log] Interact trigger destroying! name: FloppySlot
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Terminal disabled, disabling ESC key listener
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (1)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: TerminalScript
+[Info   : Unity Log] Interact trigger destroying! name: Poster3(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: StartGameLever
+[Info   : Unity Log] Interact trigger destroying! name: Trigger
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LightSwitch
+[Info   : Unity Log] Interact trigger destroying! name: KillTrigger
+[Info   : Unity Log] Interact trigger destroying! name: MagnetLever
+[Info   : Unity Log] Interact trigger destroying! name: Poster(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: Poster2(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: Poster4(Clone)
+[Error  : Unity Log] Releasing render texture that is set as Camera.targetTexture!
+
+
+=== trim_log.py: identical entries after the first 5 copies were removed to keep this file small ===
+24502 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+21293 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+18380 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+15749 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+13155 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+10643 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+8206 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+5900 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+3735 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+1638 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+15 more copies of: [Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+8 more copies of: [Debug  :Diversity Remastered] You are not going insane... Yet...
+6 more copies of: [Info   : Unity Log] Disconnect callback called
+5 more copies of: [Info   : Unity Log] Connection approval callback! Game version of client request: 81
+5 more copies of: [Info   : Unity Log] Approved connection?: True. Connected players #: 1
+5 more copies of: [Info   : Unity Log] Disapproval reason:
+5 more copies of: [Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+5 more copies of: [Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
