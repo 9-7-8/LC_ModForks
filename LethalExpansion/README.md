@@ -65,7 +65,7 @@ Defaults from the `ConfigItem` list in `src/LethalExpansion.cs` (`ConfigManager`
 | Compatibility Advanced | PatchGlobalTimeSpeedMultiplier, PatchNumberOfHours, PatchDeadlineDaysAmount, PatchStartingQuota, PatchStartingCredits, PatchBaseIncrease, PatchIncreaseSteepness, PatchScrapValueMultiplier, PatchScrapAmountMultiplier, PatchMapSizeMultiplier, PatchMaxShipItemCapacity (11 settings) | false | | yes | Each one turns off LethalExpansion's change to that value, for other mods |
 | Debug | SettingsDebug | false | | no | Print every setting to the console (an original player feature, not test code) |
 
-Every setting is also registered with **LethalConfig** when it is installed (soft dependency, `src/Utils/LethalConfigSupport.cs`); `LoadModules`, `HideModSettingsMenu` and `HideVersionNumberInMainMenu` are marked as needing a restart.
+Every setting is also registered with **LethalConfig** when it is installed (soft dependency, `shared/LethalConfigSupport.cs`); `LoadModules`, `HideModSettingsMenu` and `HideVersionNumberInMainMenu` are marked as needing a restart.
 
 ## What this fork changes for v81, and how
 Everything else is HolographicWings' 1.3.46 source as published (no decompiler). Changes are marked `v81 fork` in the source.
@@ -85,7 +85,7 @@ Everything else is HolographicWings' 1.3.46 source as published (no decompiler).
 | Empty asset-bank entries | One empty entry (AllTheScrap has one) stopped the rest of a module's sounds and planet models from loading | Empty entries are skipped | `Terminal_Patch.GatherAssets` |
 | Other copies of `lethalexpansion.lem` | The original packages ship their own copy next to the fork | Skipped quietly instead of warning | `Utils/AssetBundlesManager.cs` |
 | Version and plugin ID | | Plugin GUID `LethalExpansion` and assembly name unchanged, version 81.0.0, so BepInEx loads the fork and skips the original; `CompatibleGameVersions = { 81 }` | `src/LethalExpansion.cs`, `LethalExpansion.csproj` |
-| LethalConfig | | Every setting registered (soft dependency) | `src/Utils/LethalConfigSupport.cs` |
+| LethalConfig | | Every setting registered (soft dependency) | `shared/LethalConfigSupport.cs` |
 | Log polish | | One line per installed mod LethalExpansion has a compatibility note for (the original printed three, two blank, for every plugin); no "Item Grabbed." line on every pickup; no compiler warnings; safer null checks | `LethalExpansion.Awake` and others |
 
 ## How it works

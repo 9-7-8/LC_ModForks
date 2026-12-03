@@ -46,7 +46,7 @@ Everything else is jockie's 1.3.15 source from GitHub (no decompiler). Changes a
 | Drop ships on LethalSDK moons | v81's drop ship reads `ropes[0]` every frame | One hidden, unused rope | `../LethalSDK/Component/ScriptImporter.cs` |
 | Empty asset-bank entries | One empty entry stopped the rest of a module's sounds and planet models | Skipped | `Patches/Terminal_Patch.cs` |
 | Version and plugin ID | | GUID `com.github.lethalmods.lethalexpansioncore` unchanged, version 81.0.0, so BepInEx skips the original | `src/LethalExpansion.cs` |
-| LethalConfig, polish | | Every setting registered; no compiler warnings | `src/Utils/LethalConfigSupport.cs` |
+| LethalConfig, polish | | Every setting registered; no compiler warnings | `../shared/LethalConfigSupport.cs` (shared with the LethalExpansion fork) |
 
 ## How it works
 **Plugin:** `LethalExpansionCore.LethalExpansion` (`src/LethalExpansion.cs`). `Awake`: binds the settings, checks the LethalSDK build, finds LethalExpansion (if present) and either stops (with `UseOriginalLethalExpansion`) or patches LethalExpansion's `Awake` to do nothing, loads every `.lem` bundle (`Utils/AssetBundlesManager.cs`), hooks scene loading, applies the Harmony patch classes and turns on HDRP water support.
