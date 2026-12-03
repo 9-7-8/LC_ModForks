@@ -1,6 +1,10 @@
-> **Original mod: [LethalExpansionCore by jockie](https://thunderstore.io/c/lethal-company/p/jockie/LethalExpansionCore/)** ([source](https://github.com/LethalMods/LethalExpansionCore)), itself a fork of [LethalExpansion by HolographicWings](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/). Please support the creators there.
+> **This isn't our mod.** All credit goes to **jockie**, who made [LethalExpansionCore](https://thunderstore.io/c/lethal-company/p/jockie/LethalExpansionCore/). It is itself a fork of [LethalExpansion](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/) by HolographicWings.
 >
-> **This fork will be taken down immediately if jockie or HolographicWings asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for LethalExpansionCore goes to jockie, and for LethalExpansion and LethalSDK to HolographicWings. If an official update comes out, use that instead.
+> We only updated it for Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this fork down straight away if jockie asks.**
+>
+> **Original mod:** [LethalExpansionCore on Thunderstore](https://thunderstore.io/c/lethal-company/p/jockie/LethalExpansionCore/) · [source code](https://github.com/LethalMods/LethalExpansionCore)
+>
+> *What this fork changes:* rebuilt against v81's game code (it failed to load on v81), with LethalSDK without its editor tools, and moons can be landed on again. Like the original, it adds nothing on its own.
 
 # LethalExpansionCore v81 Fork
 

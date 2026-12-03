@@ -1,6 +1,10 @@
-> **Original mod: [CustomSounds by Clementinise](https://thunderstore.io/c/lethal-company/p/Clementinise/CustomSounds/)** ([source](https://github.com/clementinise/CustomSounds)). Please support the creator there.
+> **This isn't our mod.** All credit goes to **Clementinise**, who made [CustomSounds](https://thunderstore.io/c/lethal-company/p/Clementinise/CustomSounds/).
 >
-> **This fork will be taken down immediately if Clementinise asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for CustomSounds goes to Clementinise. If an official update comes out, use that instead.
+> We only updated it for Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this fork down straight away if Clementinise asks.**
+>
+> **Original mod:** [CustomSounds on Thunderstore](https://thunderstore.io/c/lethal-company/p/Clementinise/CustomSounds/) · [source code](https://github.com/clementinise/CustomSounds)
+>
+> *What this fork changes:* rebuilt against v81's game code and the LCSoundTool v81 Fork, with a few crash and logging fixes. Same features, commands and folders.
 
 # CustomSounds v81 Fork
 

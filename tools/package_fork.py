@@ -1,6 +1,6 @@
 """python -I tools/package_fork.py <fork folder> <built dll> [<plugin subfolder name> [<extra file> ...]]
 Makes <fork folder>/dist/<Name>-<version>.zip for Thunderstore: the DLL (and any extra files) in BepInEx/plugins/<subfolder>/, plus manifest.json and
-icon.png from <fork folder>/thunderstore/, README.md, CHANGELOG.md and the licence file(s). Refuses if a private word is inside, or if a DLL in it
+icon.png and the store README.md (disclaimer box, ---, the original README) from <fork folder>/thunderstore/, CHANGELOG.md and the licence file(s). Refuses if a private word is inside, or if a DLL in it
 has test code (Thunderstore's rule, 2026-12-02: none in release builds).
 
 python -I tools/package_fork.py --check <dll> [<dll> ...]
@@ -45,7 +45,7 @@ sub = sys.argv[3] if len(sys.argv) > 3 else man["name"]
 files = {f"BepInEx/plugins/{sub}/{os.path.basename(dll)}": dll,
          "manifest.json": os.path.join(folder, "thunderstore", "manifest.json"),
          "icon.png": os.path.join(folder, "thunderstore", "icon.png"),
-         "README.md": os.path.join(folder, "README.md"),
+         "README.md": os.path.join(folder, "thunderstore", "README.md"),
          "CHANGELOG.md": os.path.join(folder, "CHANGELOG.md")}
 for extra in sys.argv[4:]:
     files[f"BepInEx/plugins/{sub}/{os.path.basename(extra)}"] = extra

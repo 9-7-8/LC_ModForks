@@ -1,6 +1,10 @@
-> **Original mod: [loaforcsSoundAPI_LethalCompany by loaforc](https://thunderstore.io/c/lethal-company/p/loaforc/loaforcsSoundAPI_LethalCompany/)** ([source](https://github.com/loaforcsSoundAPI/loaforcsSoundAPI.LethalCompany)). Please support the creator there.
+> **This isn't our mod.** All credit goes to **loaforc**, who made [loaforcsSoundAPI_LethalCompany](https://thunderstore.io/c/lethal-company/p/loaforc/loaforcsSoundAPI_LethalCompany/).
 >
-> **This fork will be taken down immediately if loaforc (SoundAPI's creator) asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for SoundAPI and these bindings goes to loaforc and its contributors. If an official update for v81 comes out, use that instead.
+> We only updated it for Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this fork down straight away if loaforc asks.**
+>
+> **Original mod:** [loaforcsSoundAPI_LethalCompany on Thunderstore](https://thunderstore.io/c/lethal-company/p/loaforc/loaforcsSoundAPI_LethalCompany/) · [source code](https://github.com/loaforcsSoundAPI/loaforcsSoundAPI.LethalCompany)
+>
+> *What this fork changes:* rebuilt against v81's game code and LethalLevelLoader 1.7 (1.0.2 failed every landing on v81), with a few error fixes. Same conditions and sound report.
 
 # loaforcsSoundAPI LethalCompany v81 Fork
 
