@@ -1,6 +1,10 @@
-> **Original mod: [LCSoundTool by no00ob](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/)** ([source](https://github.com/no00ob/LCSoundTool)). Please support the creator there.
+> **This isn't our mod.** All credit goes to **no00ob**, who made [LCSoundTool](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/).
 >
-> **This fork will be taken down immediately if no00ob asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for LCSoundTool goes to no00ob. If an official update comes out, use that instead.
+> We only updated it for Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this fork down straight away if no00ob asks.**
+>
+> **Original mod:** [LCSoundTool on Thunderstore](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/) · [source code](https://github.com/no00ob/LCSoundTool)
+>
+> *What this fork changes:* rebuilt against v81's game code and the current NetcodePatcher, with a few crash and speed fixes. Same features and the same 4 settings.
 
 # LCSoundTool v81 Fork
 

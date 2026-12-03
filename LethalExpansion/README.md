@@ -1,6 +1,10 @@
-> **Original mod: [LethalExpansion by HolographicWings](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/)** ([source](https://github.com/HolographicWings/LethalExpansion), [LethalSDK source](https://github.com/HolographicWings/LethalSDK)). Please support the creator there.
+> **This isn't our mod.** All credit goes to **HolographicWings**, who made [LethalExpansion](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/).
 >
-> **This fork will be taken down immediately if HolographicWings asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for LethalExpansion and LethalSDK goes to HolographicWings. If an official update comes out, use that instead.
+> We only updated it for Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this fork down straight away if HolographicWings asks.**
+>
+> **Original mod:** [LethalExpansion on Thunderstore](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/) · [source code](https://github.com/HolographicWings/LethalExpansion)
+>
+> *What this fork changes:* rebuilt against v81's game code (it failed to load on v81), LethalSDK without its editor tools, and moons can be landed on again. All 48 settings kept.
 
 # LethalExpansion v81 Fork
 

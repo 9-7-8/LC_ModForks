@@ -1,6 +1,10 @@
-> **Original mod: [Diversity: Remastered by IntegrityChaos](https://thunderstore.io/c/lethal-company/p/IntegrityChaos/Diversity/)**. This patch needs it installed. Please support the creator there.
+> **This isn't our mod.** All credit goes to **IntegrityChaos**, who made [Diversity: Remastered](https://thunderstore.io/c/lethal-company/p/IntegrityChaos/Diversity/).
 >
-> **This patch will be taken down immediately if Diversity's creator asks.** It exists only so an amazing mod keeps working on newer versions of Lethal Company. All credit for Diversity goes to IntegrityChaos ("Chaos"). If an official update for v81 comes out, use that instead.
+> We only made this patch so Diversity: Remastered works on Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this patch down straight away if IntegrityChaos asks.**
+>
+> **Original mod:** [Diversity: Remastered on Thunderstore](https://thunderstore.io/c/lethal-company/p/IntegrityChaos/Diversity/)
+>
+> *What this patch changes:* a small patch on top of the original, which you need installed: it contains none of Diversity's files, and only fixes what v81 broke, in a copy of Diversity it makes as the game starts.
 
 # Diversity v81 Patch
 

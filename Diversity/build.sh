@@ -6,7 +6,7 @@ EXTRA=""; [ -n "$Core" ] && EXTRA="-p:Core=$Core"
 dotnet build "$HERE/patch/DiversityV81Patch.csproj" -c Release -v q $EXTRA
 OUT="$HERE/dist/pkg"; rm -rf "$HERE/dist"; mkdir -p "$OUT/BepInEx/patchers/DiversityV81Patch"
 cp "$HERE/patch/bin/Release/netstandard2.1/DiversityV81Patch.dll" "$OUT/BepInEx/patchers/DiversityV81Patch/"
-cp "$HERE/thunderstore/manifest.json" "$HERE/thunderstore/icon.png" "$HERE/README.md" "$HERE/CHANGELOG.md" "$OUT/"
+cp "$HERE/thunderstore/manifest.json" "$HERE/thunderstore/icon.png" "$HERE/thunderstore/README.md" "$HERE/CHANGELOG.md" "$OUT/"
 cp "$HERE/../LICENSE" "$OUT/LICENSE"
 W() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
 python -I "$(W "$HERE/../tools/package_fork.py")" --check "$(W "$HERE/patch/bin/Release/netstandard2.1/DiversityV81Patch.dll")"   # no test code in a release
