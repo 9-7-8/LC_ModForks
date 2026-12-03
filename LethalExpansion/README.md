@@ -6,54 +6,170 @@
 >
 > *What this fork changes:* rebuilt against v81's game code (it failed to load on v81), LethalSDK without its editor tools, and moons can be landed on again. All 48 settings kept.
 
-# LethalExpansion v81 Fork
+# LethalExpansion v81 Fork (developer README)
 
-LethalExpansion, rebuilt for Lethal Company **v81**. The original is deprecated on Thunderstore and fails to load on v81, so every moon and scrap mod made with LethalSDK stopped working with it (Springfield, AllTheScrap, Druggie, Trophy and others). This brings them back. Everything below the line is the original README.
+HolographicWings' LethalExpansion (newest source, 1.3.46), rebuilt for Lethal Company **v81**, so the moon and scrap mods made with LethalSDK (Springfield, AllTheScrap, Druggie, Trophy and others) load again. This page is for modders and reviewers: what the fork changes, how the mod works, every game method it patches and how it has been tested.
 
-## What was broken on v81
-- **The game moved DunGen** (its interior generator) out of its main assembly in v80. LethalExpansion and LethalSDK still looked for it in the old place, so the plugin failed to load (`TypeLoadException: ... DunGen.RuntimeDungeon`), and then failed again over 5,000 times while the game ran.
-- **LethalSDK.dll contained its Unity editor tools.** The game's menu code (SoftMask) scans every loaded assembly; reading those editor types needs `UnityEditor`, which the game doesn't have, and it ended in more than 6,800 `SoftMask.UpdateMaskParameters` NullReferenceExceptions. Menus with soft masks broke too.
-- **Moons couldn't be landed on**: v81 spawns indoor hazards (turrets, landmines, spike traps) from a new list that LethalSDK moons don't have, so the game's hazard spawning threw and the landing never finished.
-- Several game functions it patched or called changed: interiors are now chosen through `IndoorMapType`, the clock no longer returns its text, the whoopie cushion's trigger became a general one, a few constructors gained parameters.
+- **Store README** (the player page, the disclaimer box and the original README): [`thunderstore/README.md`](thunderstore/README.md); the original README on its own: [`thunderstore/ORIGINAL-README.md`](thunderstore/ORIGINAL-README.md), and collapsed at the end of this page.
+- **Original:** [HolographicWings/LethalExpansion](https://github.com/HolographicWings/LethalExpansion) (MIT) and its [Thunderstore page](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/); LethalSDK from [HolographicWings/LethalSDK-Unity-Project](https://github.com/HolographicWings/LethalSDK-Unity-Project) (MIT).
+- **Sister package:** the [LethalExpansionCore v81 Fork](Core/) (jockie's slimmed-down fork), built from this same folder.
+- **Distribution:** GitHub release only (`LethalExpansion_v81_Fork-81.0.0.zip`), not on Thunderstore.
+- **Licence:** the original code stays MIT (`LICENSE`); this fork's changes are GPL-3.0 (`LICENSE-GPL-3.0`).
 
-## What this fork changes
-- **Built against v81**: DunGen from its new place, the new interior and constructor shapes, `GrabbableObjectPhysicsTrigger` for whoopie-cushion scrap.
-- **LethalSDK without the editor tools.** Same assembly name and version (`LethalSDK` 1.0.0.0), and every runtime class, field and method that modules use is still there (checked against both original LethalSDK builds; only the Unity editor windows and inspectors are gone). `TerrainChecker` is kept, as a plain component.
-- **One LethalSDK for both loaders**: jockie's LethalExpansionCore shipped its own slightly different LethalSDK build. This fork's LethalSDK has both: the extra fields of HolographicWings' newest build (scrap cooldowns, planet lore, spawn blacklists) and Core's `interfaceType` on `SI_NetworkPrefabInstancier`.
-- **Patches that copied whole game functions now let the game's own function run** and add only LethalExpansion's part, so v81's newer code isn't skipped:
-  - interior generation: the per-moon fire exit amount is set just before the interior is built, and put back afterwards (the original left it changed for the next moons)
-  - end-of-round despawn: `PreventScrapWipeWhenAllPlayersDie` now tells the game's own cleanup that not everyone died
-  - the 24-hour clock replaces the game's clock only when that option is on
-- **Moons get v81's indoor hazard list**, built from the moon's own list, using the game's hazard settings where the prefab matches.
-- **Source**: HolographicWings' newest source (1.3.46, the "Updated to V50" commit; Thunderstore stopped at 1.3.45), so nothing from a decompiler.
-- **All 48 settings kept**, same names, sections and defaults, and **all of them are in LethalConfig's menu** if you have LethalConfig (optional). LethalExpansion's own settings menu (main menu, or O) still works too.
-- **Polish**: no per-grab "Item Grabbed." log line, the mod list at start-up prints one line per mod LethalExpansion knows about instead of three for every mod, empty entries in a module's asset bank are skipped instead of stopping the rest of that module's sounds and planet models, no compiler warnings, safer null checks.
-- If an original LethalSDK.dll ever gets loaded instead of the fork's, the log says so plainly instead of failing later.
+## What the mod does
+LethalExpansion is two things in one plugin:
+1. **A loader for LethalSDK modules** (`.lem` asset bundles): it adds their scrap to the game's item list and to every moon's loot table, adds their moons to the terminal (routes, Moon Catalogue, prices, weather) and builds each modded moon's scene, entrances, drop ship, water and network objects from LethalSDK components.
+2. **A set of game tweaks**: time speed and length of day, deadline, quota curve, starting credits and quota, scrap amount and value, interior size, route prices, ship item cap, a 24-hour clock, the clock inside the ship, weight in kilograms, landmines that ignore light dropped items, keeping scrap when everyone dies, an automatic deadline that grows with the quota, a light to see the orbited planet, and its own settings menu (main menu button, or **O**).
 
-## One fork, two packages
-LethalExpansion and jockie's LethalExpansionCore are the same mod at heart (Core is a slimmed-down fork of LethalExpansion that only loads LethalSDK modules), and both ship LethalSDK.dll. Mods depend on one or the other, so this folder builds **two packages (two zips) from one source**:
+### Settings (48, `BepInEx/config/LethalExpansion.cfg`)
+Defaults from the `ConfigItem` list in `src/LethalExpansion.cs` (`ConfigManager` binds each one). "Synced" = the host's value is sent to clients.
 
-| Package | Replaces | Plugin ID (same as the original) | Contains |
+| Section | Setting | Default | Range | Synced | What it does |
+|---|---|---|---|---|---|
+| Time | GlobalTimeSpeedMultiplier | 1.4 | 0.1 to 3 | yes | Global time speed |
+| Time | NumberOfHours | 18 | 6 to 20 | no | Length of a day in hours (starts at 6 AM; 18 = midnight) |
+| Expeditions | DeadlineDaysAmount | 3 | 1 to 9 | yes | Days per quota |
+| Expeditions | StartingCredits | 60 | 0 to 1000 | yes | Starting credits |
+| Expeditions | StartingQuota | 130 | 0 to 1000 | yes (optional) | Starting quota |
+| Expeditions | PreventScrapWipeWhenAllPlayersDie | false | | no | Keep the ship's scrap when everyone dies |
+| Expeditions | AutomaticDeadline | false | | no | Add deadline days as the quota grows |
+| Expeditions | AutomaticDeadlineStage | 300 | 100 to 3000 | no | One more day each time the quota passes this |
+| Expeditions | MaxItemsInShip | 45 | 10 to 500 | no | Ship item cap |
+| Expeditions | QuotaIncreaseSteepness | 16 | 0 to 32 | yes | Quota curve steepness |
+| Expeditions | QuotaBaseIncrease | 100 | 0 to 300 | yes | Quota base increase |
+| Expeditions | DisableSpaceLightInOrbit | false | | no | Turn off the planet light (automatic with SpaceSunShine) |
+| Moons | MoonsRoutePricesMultiplier | 1 | 0 to 5 | no | Route price multiplier |
+| Dungeons | ScrapAmountMultiplier | 1 | 0 to 10 | no | Scrap amount |
+| Dungeons | ScrapValueMultiplier | 0.4 | 0 to 10 | no | Scrap value |
+| Dungeons | MapSizeMultiplier | 1.5 | 0.8 to 10 | no | Interior size |
+| Dungeons | PreventMineToExplodeWithItems | false | | no | Light items dropped on a mine don't set it off |
+| Dungeons | MineActivationWeight | 0.15 | 0.01 to 5 | no | Weight that counts as "heavy" (0.15 = 16 lb, a player = 2.0) |
+| HUD | WeightUnit | 0 | 0 to 2 | no | 0 = lb, 1 = kg, 2 = both |
+| HUD | ConvertPoundsToKilograms | true | | no | Convert the number when WeightUnit = 1 |
+| HUD | 24HoursClock | false | | no | 24-hour clock |
+| HUD | ClockAlwaysVisible | false | | no | Clock visible inside the ship |
+| HUD | ShowMoonWeatherInCatalogue | true | | yes | Weather in the Moon Catalogue |
+| HUD | ShowMoonRankInCatalogue | false | | yes | Rank in the Moon Catalogue |
+| HUD | ShowMoonPriceInCatalogue | false | | yes | Route price in the Moon Catalogue |
+| HUD | HideModSettingsMenu | false | | no | Hide the main-menu button (O still opens it; restart) |
+| HUD | HideVersionNumberInMainMenu | false | | no | Hide "LEv81.0.0" in the main menu (restart) |
+| Modules | LoadModules | true | | no | Load LethalSDK modules (restart); off = play with vanilla players |
+| Modules | LegacyMoonLoading | false | | yes | Load moons synchronously (old behaviour) |
+| Lobby | KickPlayerWithoutMod | false | | yes | Kick players without LethalExpansion (always done when LoadModules is on) |
+| Compatibility | BrutalCompanyPlusCompatibility | false | | yes | Leave quota settings to Brutal Company Plus |
+| Compatibility | LethalAdjustmentsCompatibility | false | | yes | Leave interior settings to Lethal Adjustments |
+| Compatibility | CoomfyDungeonCompatibility | false | | yes | Leave interior size and scrap to CoomfyDungeon |
+| Compatibility | MoreMoneyStartCompatibility | false | | yes | Leave starting credits to MoreMoneyStart |
+| Compatibility | ExtraDaysToDeadline | false | | yes | Leave deadline days to ExtraDaysToDeadline |
+| Compatibility | AdvancedCompanyCompatibility | false | | yes | Leave some settings to AdvancedCompany |
+| Compatibility Advanced | PatchGlobalTimeSpeedMultiplier, PatchNumberOfHours, PatchDeadlineDaysAmount, PatchStartingQuota, PatchStartingCredits, PatchBaseIncrease, PatchIncreaseSteepness, PatchScrapValueMultiplier, PatchScrapAmountMultiplier, PatchMapSizeMultiplier, PatchMaxShipItemCapacity (11 settings) | false | | yes | Each one turns off LethalExpansion's change to that value, for other mods |
+| Debug | SettingsDebug | false | | no | Print every setting to the console (an original player feature, not test code) |
+
+Every setting is also registered with **LethalConfig** when it is installed (soft dependency, `src/Utils/LethalConfigSupport.cs`); `LoadModules`, `HideModSettingsMenu` and `HideVersionNumberInMainMenu` are marked as needing a restart.
+
+## What this fork changes for v81, and how
+Everything else is HolographicWings' 1.3.46 source as published (no decompiler). Changes are marked `v81 fork` in the source.
+
+| Change | Why v81 broke it | Fix | Code touched |
 |---|---|---|---|
-| **LethalExpansion v81 Fork** (this folder) | HolographicWings-LethalExpansion | `LethalExpansion` | LethalExpansion.dll, LethalSDK.dll, lethalexpansion.lem |
-| **LethalExpansionCore v81 Fork** ([`Core/`](Core/)) | jockie-LethalExpansionCore | `com.github.lethalmods.lethalexpansioncore` | LethalExpansionCore.dll, the same LethalSDK.dll, Core's lethalexpansion.lem |
+| Built against v81 | v80 moved DunGen out of `Assembly-CSharp` into `DunGen.dll`; the original failed with `TypeLoadException: DunGen.RuntimeDungeon` (about 17,600 exceptions per session) | References `DunGen.dll`; interiors through v81's `IndoorMapType` (`dungeonFlowTypes[i].dungeonFlow`); v81 constructors | whole plugin and LethalSDK (`LethalSDK/Component/ScriptImporter.cs`) |
+| LethalSDK without its editor tools | The game's SoftMask menu code scans every loaded assembly; LethalSDK's editor types need `UnityEditor`, which the game lacks (6,800+ `SoftMask.UpdateMaskParameters` exceptions, broken menus) | `LethalSDK/` is the runtime part only: same assembly name and version 1.0.0.0, every runtime class, field and method modules use, checked against both original LethalSDK builds; Core's `interfaceType` on `SI_NetworkPrefabInstancier` merged in | `LethalSDK/` |
+| Our LethalSDK.dll wins | The original packages also ship LethalSDK.dll and Thunderstore installs them next to the fork; BepInEx loaded whichever came first | The plugin's static constructor loads the LethalSDK.dll next to it before any LethalSDK type is touched; `IsForkSdk` logs a plain error and stops if an old one got in first | `shared/SdkCheck.cs`, `LethalExpansion..cctor`, `LethalExpansion.Awake` |
+| Moons can be landed on | v81 spawns indoor hazards from the new `SelectableLevel.indoorMapHazards`; LethalSDK moons only fill `spawnableMapObjects`, so `RoundManager.SpawnMapObjects` threw and the landing never finished | Each modded moon gets an `indoorMapHazards` list built from its old one, reusing the game's own `IndoorMapHazardType` wherever the prefab matches | `shared/MapHazards.cs`, `Terminal_Patch.AddMoons` / `GatherAssets`, `RoundManager.SpawnMapObjects` prefix |
+| End-of-round despawn | The original replaced `RoundManager.DespawnPropsAtEndOfRound` with its v45 copy (would skip v81's cruisers, belt bags and newer drop call) | The game's own method runs; with `PreventScrapWipeWhenAllPlayersDie` on, a prefix sets `allPlayersDead = false` for the call and a finalizer restores it | `RoundManager_Patch` |
+| Interior generation | The original replaced `RoundManager.GenerateNewFloor` with its v45 copy (skipped v81's interior type, tile bounds, culling depth, ambience) | The game's method runs; a prefix keeps only the random-seed check, and a `RuntimeDungeon.Generate` prefix sets the moon's fire exit count just before generation and puts the interior's own count back afterwards (the original left it changed for later moons) | `RoundManager_Patch`, `RuntimeDungeon_Patch` |
+| Clock | v81's `HUDManager.SetClock` no longer returns the text; the original's copy failed to patch | The game's clock runs unless `24HoursClock` is on; then the prefix writes the 24-hour text and skips the original | `HUDManager_Patch.SetClock_Prefix_Patch` |
+| Whoopie-cushion scrap | v81 turned `WhoopieCushionTrigger` into the general `GrabbableObjectPhysicsTrigger` | Scrap from modules uses the new component | `GameNetworkManager_Patch.Start_Prefix` |
+| Drop ships on LethalSDK moons | v81's `ItemDropship` reads `ropes[0]` every frame; modules made before v81 have none (an exception every frame) | The SDK drop ship gets one hidden, unused rope, a rope destination and a vehicle delivery point | `LethalSDK/Component/ScriptImporter.cs` (`SI_ItemDropship.Awake`) |
+| Duplicate routes | The original's route cleanup removed one of the game's own words for Dine | A route counts as a duplicate only if both the word and the result match | `Terminal_Patch.Hotfix_DoubleRoutes` |
+| Empty asset-bank entries | One empty entry (AllTheScrap has one) stopped the rest of a module's sounds and planet models from loading | Empty entries are skipped | `Terminal_Patch.GatherAssets` |
+| Other copies of `lethalexpansion.lem` | The original packages ship their own copy next to the fork | Skipped quietly instead of warning | `Utils/AssetBundlesManager.cs` |
+| Version and plugin ID | | Plugin GUID `LethalExpansion` and assembly name unchanged, version 81.0.0, so BepInEx loads the fork and skips the original; `CompatibleGameVersions = { 81 }` | `src/LethalExpansion.cs`, `LethalExpansion.csproj` |
+| LethalConfig | | Every setting registered (soft dependency) | `src/Utils/LethalConfigSupport.cs` |
+| Log polish | | One line per installed mod LethalExpansion has a compatibility note for (the original printed three, two blank, for every plugin); no "Item Grabbed." line on every pickup; no compiler warnings; safer null checks | `LethalExpansion.Awake` and others |
 
-Why two and not one: each package has to keep its original's plugin ID so BepInEx skips that original, and the two originals behave differently (LethalExpansion also changes time, quota, scrap value and dungeon size; Core changes nothing on its own). Players who picked Core to avoid those changes keep that choice. Both packages share one LethalSDK build, so modules see the same classes either way. If both forks are installed, Core takes over and switches LethalExpansion off, exactly as the originals did (Core's `UseOriginalLethalExpansion` setting still flips that).
+## How it works
+**Plugin:** `LethalExpansion.LethalExpansion` (`src/LethalExpansion.cs`), GUID `LethalExpansion`. Soft dependencies (load order only): MoreCompany, MoonOfTheDay, LandmineFix, SpaceSunShine, Nie_SpaceShipDoor, LethalConfig.
 
-## How to get it
-This fork is a **GitHub release only**; it is not on Thunderstore. Download `LethalExpansion_v81_Fork-81.0.0.zip` from this repository's releases and import it in r2modman / Thunderstore Mod Manager (Settings, "Import local mod"), or unzip its `BepInEx` folder into your game or profile folder. Keep installing the moon and scrap mods from Thunderstore as usual.
+**Start-up (`Awake`):** registers the 48 settings with `ConfigManager` and LethalConfig, checks the LethalSDK build (`SdkCheck.IsForkSdk`), loads every `.lem` bundle in the plugins folder (`Utils/AssetBundlesManager.cs`; checks each module's manifest and required bundles), hooks `SceneManager.sceneLoaded` / `sceneUnloaded`, applies the Harmony patch classes and the four manual monster patches, and turns on water support in the HDRP asset.
 
-## If you have the original installed too
-This fork keeps the original's plugin ID (`LethalExpansion`) and file names, with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working. The mod manager will still install the original as a dependency of those mods from Thunderstore; that's fine, it stays switched off.
+**Scenes (`OnSceneLoaded`):**
+- `MainMenu`: resets the session flags, builds the settings menu (`Utils/HUD/SettingsMenu.cs`), shows a kick reason or compatibility popups.
+- `SampleSceneRelay` (the ship): waits for the session (`waitForSession`). The host applies its settings and patches the terminal at once; a client first asks the host for its settings (`hostconfig`), then patches. `Terminal_Patch.MainPatch` gathers the game's assets (`Utils/AssetGather.cs`), adds module scrap (`AddScraps`, `AddScrapsRecursive`) and moons (`AddMoons`: a `SelectableLevel`, terminal keywords and nodes, route prices, the v81 hazard list), and updates the Moon Catalogue.
+- A modded moon's scene (`Assets/Mods/...`) is loaded additively by `StartOfRound.StartGame`; its LethalSDK components (`SI_*` in `LethalSDK/Component/ScriptImporter.cs`) turn into the game's own components (entrances, drop ship, water, interact triggers, audio reverb, network prefab spawners). `RoundManager.LoadNewLevel` is held back until the moon's dungeon generator is ready (unless `LegacyMoonLoading`).
 
-## Our automated checks
-**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LethalExpansion/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
+**Networking (host vs client):** LethalExpansion has no RPCs of its own for its sync. `Utils/NetworkPacketManager.cs` sends packets as chat messages through `HUDManager.AddTextToChatOnServer`, framed as `[sync]type|sender>destination|header=payload[sync]`; the `HUDManager.AddChatMessage` prefix hides them from the chat and hands them to `Utils/ChatMessageProcessor.cs`. Packets: `clientinfo` (the host asks each joining client for its LethalExpansion version and module list, and kicks it with a reason if they differ, or if it has no LethalExpansion while `LoadModules` or `KickPlayerWithoutMod` is on), `hostconfig` (synced settings), `hostweathers` (the host picks the weathers and sends them; clients skip `StartOfRound.SetPlanetsWeather` and ask for them), `networkobjectdata` (entrance ids and reverb presets of modded entrances, `EntranceTeleport_Extension`), `kickreason`. Players without LethalExpansion can join only with `LoadModules` off. A client joining a lobby that is orbiting a modded moon is first shown moon 0 (`StartOfRound.ChangeLevel` prefix) until the modded moons are added.
 
-**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_ModForks/tree/main/LethalExpansion/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+**Other files:** `src/Extenders/` (extra per-object data kept in `ConditionalWeakTable`s: fire exit overrides per level, landmine weight per item), `src/MonoBehaviours/` (settings menu UI, auto-scrolling level text, tooltips), `src/Utils/ComponentWhitelists.cs` (components a module's prefabs may keep; others are removed), `src/Utils/PopupManager.cs`.
 
-These are our automated checks only: a scripted single-player run in a clean test profile (main menu, new save, land, die, ship takes off, alive again in orbit), with the whole BepInEx log read afterwards. **Nobody has played this fork by hand or in multiplayer yet.** If you do, please report what happens.
+## Patched methods
+Source: the shipped DLL in `dist/LethalExpansion_v81_Fork-81.0.0.zip`, read with Mono.Cecil on 2026-12-02 (Harmony attributes and `AccessTools.Method` + `Harmony.Patch` calls), checked against the source. **42 patches on 38 game methods**: 38 from `[HarmonyPatch]` classes and 4 manual postfixes in `LethalExpansion.Awake`. No transpilers, no MonoMod hooks, no preloader patching.
 
-All on 2026-12-02, Lethal Company v81. The Springfield runs used the final 81.0.0 build; the alone and with-original runs used the build just before its last two fixes (Core switching off the right LethalExpansion, and the drop ship's rope), which those runs don't reach.
+"Can skip" = the prefix returns `bool` and returns `false` in some case (the game's method then doesn't run, and other mods' prefixes on it may be skipped too).
+
+| Type::Method | Patch kind | Can skip original? | Changed by our fork? | Why |
+|---|---|---|---|---|
+| AudioReverbTrigger::ChangeAudioReverbForPlayer | Postfix | | No | Hides a modded moon's water surface where the trigger disables weather |
+| EntranceTeleport::SetAudioPreset | Prefix | Yes: the moon has no `AudioReverbPresets`, or the preset index is out of range (plays the teleport audio itself) | No | Modded moons without reverb presets threw here |
+| EntranceTeleport::TeleportPlayer | Postfix | | No | Mutes the water surface's audio inside the building, unmutes it outside |
+| EntranceTeleport::Awake | Postfix | | No | Adds `EntranceTeleport_Extension` to modded entrances (entrance id and reverb preset from network data) |
+| GameNetworkManager::Start | Prefix | | Yes: `GrabbableObjectPhysicsTrigger` | Game-version warning; registers LethalExpansion's and every module's network prefabs and scrap items, strips non-whitelisted components |
+| GrabbableObject::GrabItem | Prefix | | No | Picking an item up off a landmine removes its weight from the mine |
+| HUDManager::AddChatMessage | Prefix | Yes: the message is a `[sync]` packet (hidden and processed) | No | LethalExpansion's chat-based sync |
+| HUDManager::Update | Postfix | | No | Weight in kg or both units (`WeightUnit`) |
+| HUDManager::SetClock | Prefix | Yes: `24HoursClock` on | **Yes**: was a full replacement that failed to patch on v81; now only the 24-hour option replaces it | 24-hour clock |
+| HUDManager::SetClockVisible | Postfix | | No | `ClockAlwaysVisible` |
+| InteractTrigger::Start | Postfix | | No | Adds `InteractTrigger_Extension` (fires `onStopInteract` when a player leaves a touch trigger), used by LethalSDK triggers |
+| Landmine::OnTriggerEnter | Prefix | Yes: `PreventMineToExplodeWithItems` on and the item is lighter than `MineActivationWeight` | No | Light items don't arm the mine |
+| Landmine::OnTriggerEnter | Postfix | | No | Adds the weight of a player, body or item to the mine |
+| Landmine::OnTriggerExit | Prefix | Yes: `PreventMineToExplodeWithItems` on and the weight still on the mine is at least `MineActivationWeight` | No | Removes weight; the mine only goes off when the weight is lifted |
+| MenuManager::StartHosting | Postfix | | No | Marks this game as host and the session as started |
+| MenuManager::StartAClient | Postfix | | No | Marks this game as a (LAN) client |
+| MenuManager::Awake | Postfix | | No | Adds "LEv81.0.0" to the version text (`HideVersionNumberInMainMenu`) |
+| MenuManager::ConfirmHostButton | Prefix | Yes: the Challenge Moon save (`saveFileNum == -1`) | No | Shows a popup instead; LethalExpansion can't run the Challenge Moon |
+| MenuManager::Update | Prefix (named `Update_Postfix`) | | No | **O** opens and closes the settings menu in the main menu |
+| RoundManager::DespawnPropsAtEndOfRound | Prefix | | **Yes**: was a full replacement (v45 copy) | `PreventScrapWipeWhenAllPlayersDie`: hides `allPlayersDead` from the game's cleanup |
+| RoundManager::DespawnPropsAtEndOfRound | Finalizer | | **Yes** (new) | Puts `allPlayersDead` back, even if the method threw |
+| RoundManager::SpawnMapObjects | Prefix | Yes: the level has no `spawnableMapObjects` or no `indoorMapHazards` | **Yes**: also checks v81's `indoorMapHazards` | Moons with missing data threw |
+| RoundManager::PlotOutEnemiesForNextHour | Prefix | Yes: no `enemySpawnChanceThroughoutDay` curve | No | Moons with missing data threw |
+| RoundManager::SpawnEnemiesOutside | Prefix | Yes: no `outsideEnemySpawnChanceThroughDay` curve | No | Same |
+| RoundManager::SpawnDaytimeEnemiesOutside | Prefix | Yes: no `daytimeEnemySpawnChanceThroughDay` curve | No | Same |
+| RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies | Prefix | No (returns `bool`, always `true`) | No | A quota of 0 is set to 1 for the call (the game divides by it) |
+| RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies | Postfix | | No | Puts the quota back to 0 |
+| RoundManager::LoadNewLevel | Prefix | Yes: the moon's dungeon generator isn't ready and `LegacyMoonLoading` is off (it waits up to 10 s, then calls `LoadNewLevel` again) | No | Asynchronous moon loading |
+| RoundManager::GenerateNewFloor | Prefix | | **Yes**: was a full replacement (v45 copy); now only the seed check | Makes sure the level's random seed is set up |
+| DunGen.RuntimeDungeon::Generate | Prefix | | **Yes** (new in the fork) | Per-moon fire exit count set just before the interior is generated, the interior's own count restored for other moons |
+| StartOfRound::StartGame | Postfix | | No | Loads a modded moon's scene additively |
+| StartOfRound::OnPlayerConnectedClientRpc | Postfix | | No | Client: marks the session as started. Host: asks the new client for its `clientinfo` |
+| StartOfRound::SetMapScreenInfoToCurrentLevel | Postfix | | No | Restarts the auto-scrolling moon description |
+| StartOfRound::SetPlanetsWeather | Prefix | Yes: on clients (they ask the host for its weathers) | No | Same weather on every player |
+| StartOfRound::SetPlanetsWeather | Postfix | | No | Host: sends the weathers to clients |
+| StartOfRound::ChangeLevel | Prefix | No (returns `bool`, always `true`; rewrites `levelID`) | No | A client joining a lobby on a modded moon starts on moon 0 until the moons are added |
+| Terminal::TextPostProcess | Postfix | | No | Removes lines starting with `[hidden]` (hidden moons) |
+| TimeOfDay::SyncNewProfitQuotaClientRpc | Postfix | | No | `AutomaticDeadline` |
+| BaboonBirdAI::GrabScrap | Postfix (manual `Harmony.Patch`) | | No | An item taken off a landmine by a Baboon Hawk lifts its weight |
+| HoarderBugAI::GrabItem | Postfix (manual) | | No | Same for Hoarding Bugs |
+| HoarderBugAI::DropItem | Postfix (manual) | | No | Logs only ("Item Dropped by monster.") |
+| HoarderBugAI::KillEnemy | Postfix (manual) | | No | Logs only ("Monster Killed.") |
+
+LethalSDK.dll itself patches nothing; its `SI_*` components build game objects at run time.
+
+## Building
+- `sh build.sh` (from this folder) builds `LethalSDK/`, `src/LethalExpansion.csproj` and `Core/src/LethalExpansionCore.csproj` in **Release**, then `tools/package_fork.py` makes `dist/LethalExpansion_v81_Fork-<version>.zip` (LethalExpansion.dll, LethalSDK.dll, lethalexpansion.lem, `thunderstore/manifest.json`, `icon.png`, `README.md`, CHANGELOG and licences) and `Core/dist/LethalExpansionCore_v81_Fork-<version>.zip`.
+- Needs .NET SDK, the game installed (`GameDir`, default the Steam folder; nothing from it is shipped) and LethalConfig.dll from any profile (`LethalConfigDll`, defaults to a test profile; not shipped). The Unity Netcode patcher (`Evaisa.NetcodePatcher.MSBuild` 4.5.0) runs as part of the build.
+- **Configurations:** Debug and Release compile the same code; the fork has no test code of its own in either (our game checks drive it from outside, with the Modpack Builder smoke-test plugin). Only Release builds are packaged.
+- **Test-code check:** `package_fork.py` decompiles each DLL with ilspycmd and refuses to package one whose type names or code look like test code (`Test`, `Harness`, `Smoke`, `Driver`, `--mb-`, `mb-smoke`, `GetCommandLineArgs`, `GetEnvironmentVariable` and similar). The original's own `SettingsDebug` option is a player feature, not test code. It also refuses a zip with a private word in it.
+
+## Testing
+All automated, all on 2026-12-02, Lethal Company v81. **Nobody has played this fork by hand or in multiplayer yet.** There is no `TESTING.md` for this fork; the record is the checks table below (single-player smoke runs, script `../tools/test_lethalexpansion_forks.sh`) and the two-client logs in [`test-logs/`](test-logs/). How a human two-player test should go: [HOW-TO-TEST.html](https://9-7-8.github.io/LC_ModForks/LethalExpansion/test-logs/HOW-TO-TEST.html).
+
+- **Single-player smoke run:** a test plugin plays by itself in a clean test profile (main menu, new save, land, die, ship takes off, alive again in orbit) and the whole BepInEx log is read afterwards. The Springfield runs used the final 81.0.0 build; the alone and with-original runs used the build just before its last two fixes (Core switching off the right LethalExpansion, and the drop ship's rope), which those runs don't reach.
+- **Automated two-client LAN check:** two copies of the game on one PC over LAN, driven by the Modpack Builder smoke-test plugin; the host lands, carries a scrap item to the ship and takes off, the client joins, dies and is alive again in orbit, and both compare what they saw. Not human play.
+- The one exception in every run is the game's own (`IngamePlayerSettings.waitToLoadSettings`, in vanilla too).
+
+<details><summary>Every test run</summary>
+
+Single-player smoke runs (the table as recorded on 2026-12-02):
 
 | Check | Result |
 |---|---|
@@ -63,7 +179,14 @@ All on 2026-12-02, Lethal Company v81. The Springfield runs used the final 81.0.
 | Fork with Springfield, AllTheScrap, Druggie and Trophy (originals installed too, as Thunderstore would) | All 4 modules load; 21 scrap items added; **landed on Springfield** with its interior, 7/7 steps |
 | Both forks and both originals, with Springfield and all the scrap mods above | Originals skipped; Core switches LethalExpansion off, as the original Core did, and loads every module itself; landed on Springfield, 7/7 steps, no exceptions from the mods |
 
-The one exception in every run is the game's own (`IngamePlayerSettings.waitToLoadSettings`, in vanilla too).
+Automated two-client LAN checks (from the `summary.md` in each [`test-logs/`](test-logs/) folder):
+
+| Date | Version | Mods | Result |
+|---|---|---|---|
+| 2026-12-02 | 81.0.0 | LethalExpansion v81 Fork 81.0.0, original LethalExpansion 1.3.45, Druggie 1.2.0, Trophy 2.5.0 ([log](test-logs/2026-12-02-automated-2client-lan/)) | PASS: client joined, landed on Experimentation, every step OK on both sides, host and client facts identical; 1 exception and 1 error on each side, both also seen in a session with only BepInEx and Collider Fix (most likely the game's own) |
+| 2026-12-02 | 81.0.0 | Combined pack: all our mods and forks, 37 packages ([log](test-logs/2026-12-02-automated-2client-lan-combined-pack/)) | Failed: the client could not join. Cause: the Diversity v81 Patch 81.1.0 (Diversity's never-spawned ship posters), not this fork; fixed in Diversity v81 Patch 81.1.1, the combined pack not run again yet |
+
+</details>
 
 <details><summary>Warnings still in the log, and why</summary>
 
@@ -73,13 +196,34 @@ The one exception in every run is the game's own (`IngamePlayerSettings.waitToLo
 - Game warnings that appear without any mods too (negative BoxCollider scale, audio spatializer, `damageTrigger is disabled`).
 </details>
 
-## Building
-`sh build.sh` builds LethalSDK, both loaders and both release zips (`dist/` and `Core/dist/`). Needs Lethal Company installed; set `GameDir` if it's not in the default Steam folder. LethalConfig is referenced from a test profile (set `LethalConfigDll` if yours is elsewhere); it isn't shipped.
+## Installing, and the original next to it
+Download `LethalExpansion_v81_Fork-81.0.0.zip` from this repository's releases and import it in r2modman / Thunderstore Mod Manager (Settings, "Import local mod"), or unzip its `BepInEx` folder into the game or profile folder. The fork keeps the original's plugin ID (`LethalExpansion`) and file names with a higher version (81.x), so BepInEx loads the fork and skips the original; mods that depend on the original keep working, and the mod manager may still install the original as their dependency (it stays switched off).
 
-## Licence
-LethalExpansion and LethalSDK are HolographicWings' (DENIEL-VALERO Ewan), under the **MIT licence** (`LICENSE`, kept as is); LethalExpansionCore is jockie's fork of it under the same licence. This fork's changes are **GPL-3.0** (`LICENSE-GPL-3.0`).
+**One fork, two packages.** LethalExpansion and jockie's LethalExpansionCore both ship LethalSDK.dll, and mods depend on one or the other, so this folder builds two zips from one source:
+
+| Package | Replaces | Plugin ID (same as the original) | Contains |
+|---|---|---|---|
+| **LethalExpansion v81 Fork** (this folder) | HolographicWings-LethalExpansion | `LethalExpansion` | LethalExpansion.dll, LethalSDK.dll, lethalexpansion.lem |
+| **LethalExpansionCore v81 Fork** ([`Core/`](Core/)) | jockie-LethalExpansionCore | `com.github.lethalmods.lethalexpansioncore` | LethalExpansionCore.dll, the same LethalSDK.dll, Core's lethalexpansion.lem |
+
+Each keeps its original's plugin ID so BepInEx skips that original, and the two behave differently (LethalExpansion also changes time, quota, scrap value and interior size; Core changes nothing on its own). If both forks are installed, Core switches LethalExpansion off, as the originals did (Core's `UseOriginalLethalExpansion` flips that).
+
+## Known limits
+- No human play and no human multiplayer yet; only the automated checks above.
+- LethalExpansion's default settings change the game (time speed 1.4, scrap value 0.4, interior size 1.5 and so on), as the original did; Core is the choice for modules without those changes.
+- With `LoadModules` on (the default) every player needs LethalExpansion with the same modules; others are kicked with a reason.
+- Not compatible with LethalLevelLoader moons in the same way as the original (its compatibility list marks LethalLevelLoader "bad").
+- Modules whose prefabs nest network objects log a Netcode warning; that's in the module's files.
+- Springfield asks for 5 scrap items no installed module provides; they're left out of its loot.
+
+## Licence and credits
+- **LethalExpansion and LethalSDK** are by HolographicWings (DENIEL-VALERO Ewan), under the **MIT licence** (`LICENSE`, kept as is). **LethalExpansionCore** is jockie's fork of it, under the same licence.
+- **This fork's changes** (`shared/`, the `v81 fork` edits, `build.sh`) are **GPL-3.0** (`LICENSE-GPL-3.0`).
+- Removed straight away if HolographicWings asks.
 
 ---
+
+<details><summary>The original README (as published by the original author)</summary>
 
 # LethalExpansion
 
@@ -641,3 +785,5 @@ Then send the "LogOutput.log" file from the "Lethal Company\BepInEx\" folder in 
 ## Contribution
 If you would like to contribute to the project, please take a look at [CONTRIBUTING.md](https://github.com/HolographicWings/LethalExpansion/blob/main/CONTRIBUTING.md) for details!
 Thank you to user [Panthr75](https://github.com/Panthr75) for writing most of this very helpful document.
+
+</details>

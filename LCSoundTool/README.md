@@ -6,156 +6,124 @@
 >
 > *What this fork changes:* rebuilt against v81's game code and the current NetcodePatcher, with a few crash and speed fixes. Same features and the same 4 settings.
 
-# LCSoundTool v81 Fork
+# LCSoundTool v81 Fork (developer notes)
 
-LCSoundTool 1.5.1, rebuilt for Lethal Company **v81**. The original is marked deprecated on Thunderstore, but many sound mods still need it (jester music, monster sound swaps and more). This keeps them working. Everything below the line is the original README.
+no00ob's **LCSoundTool 1.5.1**, rebuilt for Lethal Company **v81**. LCSoundTool is a sound API and debugger: other mods give it replacement clips by name, and it swaps them in as the game plays sounds. It does nothing on its own; sound mods (and [CustomSounds](../CustomSounds/)) call it. The original is deprecated on Thunderstore, but many sound mods still depend on it.
 
-## What this fork changes
-- **Built against v81's game code.** v80 moved the DunGen dungeon code out of the game's main assembly; the fork references it where it now lives.
-- **Network code patched with the current NetcodePatcher** (Unity 2022.3.62, Netcode 1.12) instead of the original's hand-run patcher: the same 9 network calls.
-- **The 1.5.1 release code** (tag `v.1.5.1`), so every public function sound mods call is still there, with the same features and the same **4 config options** with the same names.
-- **Polished in 81.1.0** (the original isn't maintained any more): crash fixes for missing sound files and debug logging, a faster replacement lookup on every sound played, file paths with special characters, language-independent text handling. Details in `CHANGELOG.md`.
+This page is for developers and modders: what the mod does, how it works, which game methods it patches, what our fork changed and how it was tested.
+
+| | |
+|---|---|
+| Store page README (what players see) | [`thunderstore/README.md`](thunderstore/README.md) (disclaimer box + the original README verbatim; the original alone: [`thunderstore/ORIGINAL-README.md`](thunderstore/ORIGINAL-README.md)) |
+| On Thunderstore | [9_7_8/LCSoundTool_v81_Fork](https://thunderstore.io/c/lethal-company/p/9_7_8/LCSoundTool_v81_Fork/) (81.1.0) |
+| Original mod | [no00ob/LCSoundTool](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/) 1.5.1 (deprecated) · [source](https://github.com/no00ob/LCSoundTool) (forked from tag `v.1.5.1`) · [usage wiki](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/wiki/828-audio-logging/) · [developer example](https://github.com/no00ob/LCSoundToolTest) |
+| Needs | BepInEx 5 |
+| Licence | no00ob's code: MIT (`LICENSE`, kept as is); our changes: GPL-3.0 (`LICENSE-GPL-3.0`) |
+| Changes, version by version | [`CHANGELOG.md`](CHANGELOG.md) |
+| Tests | [`TESTING.md`](TESTING.md), logs in [`test-logs/`](test-logs/) |
+
+## What the mod does
+- **Replaces audio clips at playback.** Mods call `SoundTool.ReplaceAudioClip(originalName or originalClip, newClip[, chance][, source or source[]])`. When the game plays a clip with that name, LCSoundTool swaps in the replacement just before Unity plays it. Several replacements for one name are picked at random by their chances. A `source` restricts the replacement to AudioSources whose GameObject has that name. `RemoveRandomAudioClip` and `RestoreAudioClip` undo replacements.
+- **Loads loose audio files**: `SoundTool.GetAudioClip(modFolder[, subFolder], fileName[, AudioType])` loads `.wav`, `.ogg` or `.mp3` from `BepInEx/plugins/<modFolder>[/<subFolder>]` (with fallbacks to the mod root and the old "legacy" location). Returns `null` if the file is missing or unreadable.
+- **playOnAwake sources:** Unity starts these without calling `Play()`, so they'd bypass the swap. On every scene load (and again 1 s after a scene whose name contains "level", then every `NewPlayOnAwakePatchRepeatDelay` seconds) LCSoundTool stops each playOnAwake AudioSource, turns playOnAwake off and adds an `AudioSourceExtension` component that calls `Play()` from `OnEnable`, so the swap runs.
+- **Optional networking** (off by default): send clips from the host to every client (`SendNetworkedAudioClip`, `RemoveNetworkedAudioClip`, `SyncNetworkedAudioClips`, events `ClientNetworkedAudioChanged`/`HostNetworkedAudioChanged`, dictionary `networkedClips`) and sync Unity's random seed.
+- **Debug logging keys:** F5 logs every sound played; Left Alt+F5 in-depth (with the object hierarchy); Left Ctrl+F5 informational logs; Left Shift+F5 lists every replaced sound; F6 lists every AudioSource in the loaded scenes with its clip, volume and priority.
+
+### Config (`BepInEx/config/LCSoundTool.cfg`, from the `Config.Bind` calls in `SoundTool.Awake`)
+| Section | Key | Type | Default | What it does |
+|---|---|---|---|---|
+| Experimental | `EnableNetworking` | bool | `false` | Use LCSoundTool's networking. When on, everyone in the lobby needs LCSoundTool with networking on. |
+| Experimental | `SyncUnityRandomSeed` | bool | `false` | Host sends `UnityEngine.Random` seed to all clients on each networked scene load (needs networking). |
+| Experimental | `NewPlayOnAwakePatchRepeatDelay` | float | `90` | Seconds between re-runs of the playOnAwake setup in "level" scenes; clamped to 10..600; `0` turns the re-runs off. |
+| Logging | `PrintInfoByDefault` | bool | `false` | Start with informational logs on (otherwise Left Ctrl+F5). |
+
+The same 4 settings, names and defaults as 1.5.1. (Not yet registered with LethalConfig; that is on the to-do list for our forks.)
+
+## What our v81 fork changes, and how
+| Change | Why | Where |
+|---|---|---|
+| **Built against v81.** References `DunGen.dll` from the game's `Managed` folder. | v80 moved the DunGen dungeon code out of `Assembly-CSharp` into its own assembly; 1.5.1 was compiled against the old layout. | `LCSoundToolMod.csproj` |
+| **Network code patched by NetcodePatcher 4.5.0** (Unity 2022.3.62, Netcode 1.12, MSBuild SDK) instead of the original's hand-run patcher: the same 9 RPCs. | The RPC plumbing must match v81's Netcode. | `LCSoundToolMod.csproj`, `NetworkHandler.cs` |
+| **Same plugin GUID and DLL name**, higher version. | `LCSoundTool`, `LC_SoundTool.dll`, version 81.x: BepInEx loads the fork and skips the original, and mods that depend on the original keep working. Every public method of 1.5.1 is kept. | `SoundTool.cs`, csproj |
+| **`GetAudioClip` returns `null`** for a missing or unreadable file instead of throwing. | Sound packs with a bad file crashed the caller's loading loop. | `SoundTool.GetAudioClip(string, string, string, AudioType)` |
+| **`PlayClipAtPoint` with no clip** goes to the game's own method instead of throwing inside the patch; the temporary GameObject lives for the length of the clip that actually plays (a longer replacement isn't cut off). | Exception in the prefix; replacements cut short. | `AudioSourcePatch.PlayClipAtPoint_Patch` |
+| **Informational-logging crashes fixed** (Ctrl+F5): two paths read a clip after removing it from the dictionary; one read the AudioSource's name before checking it existed. | `KeyNotFoundException`/`NullReferenceException` with logging on. | `AudioSourcePatch.RunDynamicClipReplacement`, `ReplaceClipWithNew` |
+| **Faster on every sound played.** The replacement lookup (`FindFinalName`) scans keys with `IndexOf` instead of copying and splitting every replaced sound's name, and looks each name up once (`TryGetValue`) instead of up to four times. Same matching rules (substring, ordinal). | This runs on every `Play`/`PlayOneShot` in the game. | `AudioSourcePatch.FindFinalName`, `SourceAllows`, `PickRandom` |
+| **File paths with `#`, `%` and other special characters** load: files are opened through a proper `file://` URI. | `UnityWebRequest` treated those characters as URL syntax. | `AudioUtility.LoadFromDiskToAudioClip` |
+| **Language-independent** file types and scene names (`ToLowerInvariant`). | On Turkish-language Windows, `"WAV".ToLower()` isn't `"wav"`. | `SoundTool`, `AudioUtility` |
+| **Network audio:** clip-to-bytes no longer allocates per sample, and loud samples are clamped instead of wrapping into noise; a WAV under 44 bytes warns instead of throwing; the networking helpers check the plugin has loaded before reading its settings. | Noise in networked clips; exceptions when called too early. | `AudioUtility.AudioClipToByteArray`, `SoundTool.SendNetworkedAudioClip` and siblings |
+| **Tidier debug code**: one `DebugPlay` method instead of four copies; the synchronous loading wait yields the CPU (`Thread.Yield`) instead of spinning. | Readability, CPU use. | `AudioSourcePatch.DebugPlay`, `AudioUtility.LoadFromDiskToAudioClip` |
+
+## How it works
+| File | Job |
+|---|---|
+| `SoundTool.cs` | The BepInEx plugin (`LCSoundTool`) and the public API. `Awake`: config, NetcodePatcher initialisers, keybinds. `Start`: loads the network asset bundle (only with networking on), applies `AudioSourcePatch` always and `GameNetworkManagerPatch` + `StartOfRoundPatch` only with networking on, subscribes to `SceneManager.sceneLoaded`. `Update`: tracks whether the `NetworkHandler` exists; reads the debug keys. Holds `replacedClips` (`Dictionary<string, ReplacementAudioClip>`, key `clipName` or `clipName#source1,source2`). |
+| `Patches/AudioSourcePatch.cs` | The playback hooks: before Unity plays, look up the clip name (plus the AudioSource's GameObject name for source-specific keys), pick a replacement by chance, swap `AudioSource.clip` (or the `PlayOneShot` clip argument), and restore the original once a replacement is removed. |
+| `ReplacementAudioClip.cs`, `RandomAudioClip.cs` | A name's list of (clip, chance) options, its source filter and `canPlay`. |
+| `AudioSourceExtension.cs` | Added to playOnAwake AudioSources: calls `Play()` from `OnEnable` (and handles looping) so the swap applies. |
+| `Utilities/AudioUtility.cs` | Loads files with `UnityWebRequestMultimedia.GetAudioClip`; converts clips to and from 16-bit PCM bytes for networking. |
+| `Utilities/InputHelper.cs`, `Extensions.cs` | Debug keybinds; `AudioClip.GetName()`. |
+| `NetworkHandler.cs`, `Patches/GameNetworkManagerPatch.cs`, `Patches/StartOfRoundPatch.cs`, `Assets.cs`, `Bundles/soundtool` | The optional networking: a `NetworkBehaviour` prefab from the embedded asset bundle, registered at `GameNetworkManager.Start`, spawned by the host in `StartOfRound.Awake`, destroyed on disconnect. |
+
+**Networking (host vs client).** With `EnableNetworking = false` (default) LCSoundTool is entirely client-side: every player swaps sounds locally, and players with and without it can play together. With it on, the host spawns `NetworkHandler`; clips go client/host → `SendAudioClipServerRpc` → `ReceiveAudioClipClientRpc` on everyone (as PCM bytes with channels and frequency); `SyncAudioClipsServerRpc` / `SendExistingAudioClipServerRpc` resend the host's clips to a late joiner; `SendSeedToClientsServerRpc` → `ReceiveSeedClientRpc` syncs the random seed. The helper methods refuse to send until `GameNetworkManagerPatch.networkHandlerHost` is set, which only happens on the host. Everyone must have it installed with networking on, or joining gives an error (upstream FAQ).
+
+**Integrations.** None (no soft dependencies). Used by CustomSounds and by many sound mods directly.
+
+## Patched game methods
+**9** Harmony patches in the shipped DLL, generated with Mono.Cecil on 2026-12-02 from `BepInEx/plugins/LCSoundTool_v81_Fork/LC_SoundTool.dll` in [`dist/LCSoundTool_v81_Fork-81.1.0.zip`](dist/), and checked against the source and the decompiled DLL (three `PatchAll(Type)` calls, no manual `Harmony.Patch`, no MonoMod hooks). Six are on Unity's `AudioSource`, not on game code.
+
+| Type::Method | Patch kind | Can skip original? | Changed by our fork? | Why |
+|---|---|---|---|---|
+| `UnityEngine.AudioSource::Play()` | Prefix (`Play_Patch`) | No | Yes: faster lookup, logging crash fixes | Swap `clip` for a registered replacement before playing. |
+| `UnityEngine.AudioSource::Play(ulong)` | Prefix (`Play_UlongPatch`) | No | Yes: as above | Same, delayed-by-samples overload. |
+| `UnityEngine.AudioSource::Play(double)` | Prefix (`Play_DoublePatch`) | No | Yes: as above | Same, scheduled overload. |
+| `UnityEngine.AudioSource::PlayDelayed(float)` | Prefix (`PlayDelayed_Patch`) | No | Yes: as above | Same, for delayed play. |
+| `UnityEngine.AudioSource::PlayClipAtPoint(AudioClip, Vector3, float)` | Prefix (`PlayClipAtPoint_Patch`) | **Yes**: always returns `false` when there is a clip, and does the work itself (creates `ClipAtPoint_<clip>` with an AudioSource, calls the patched `Play()`, destroys it after the playing clip's length). With no clip it returns `true` (fork change). | Yes: no-clip guard, lifetime from the playing clip | Static method that otherwise bypasses `Play()`. |
+| `UnityEngine.AudioSource::PlayOneShotHelper(AudioSource, AudioClip, float)` | Prefix (`PlayOneShotHelper_Patch`, `ref clip`) | No | Yes: null-safe source name, faster lookup | Swap the one-shot clip argument (every `PlayOneShot` goes through this). |
+| `GameNetworkManager::Start` | Prefix (`GameNetworkManagerPatch.Start_Patch`) | No | No | Load and register the `NetworkHandler` prefab. Only applied with `EnableNetworking = true`. |
+| `GameNetworkManager::StartDisconnect` | Postfix (`GameNetworkManagerPatch.StartDisconnect_Patch`) | No | No | Host destroys the handler. Only with networking on. |
+| `StartOfRound::Awake` | Postfix (`StartOfRoundPatch.SpawnNetworkHandler`) | No | No | Host spawns the handler. Only with networking on. |
+
+## Building
+`sh build.sh` (from Git Bash):
+1. `dotnet build LCSoundToolMod.csproj -c Release` against the game's `Managed` folder (`GameDir` defaults to the Steam folder; `GameDir=<Lethal Company folder> sh build.sh` otherwise). NuGet: BepInEx.Core 5, UnityEngine.Modules 2022.3.62, BepInEx.PluginInfoProps; NetcodePatcher 4.5.0 runs as an MSBuild SDK step.
+2. `python -I ../tools/package_fork.py` makes `dist/LCSoundTool_v81_Fork-<version>.zip`: the DLL in `BepInEx/plugins/LCSoundTool_v81_Fork/`, `manifest.json`, `icon.png` and the store README from `thunderstore/`, `CHANGELOG.md`, `LICENSE` and `LICENSE-GPL-3.0`.
+
+**Configurations.** Only **Release** is built and shipped. There is no test code of ours in this fork in any configuration: our game checks drive it from outside (the Modpack Builder smoke-test plugin, only in test profiles). The F5 debug keys are the original's player/developer features, not test code. `package_fork.py` refuses to package a DLL whose type names or decompiled code (read with `ilspycmd`) look like test code (`Test`, `Harness`, `Smoke`, `Driver` types; `--mb-`, `SelfTest`, `GetCommandLineArgs`, `GetEnvironmentVariable` and similar), and refuses any file containing a private word from the pre-push word list.
+
+## Testing
+All runs so far are **our own automated checks** with **one player** (the host of a LAN game), on v81, together with the CustomSounds fork and three sound packs (DIO_Thumper, AAAAAGHH, JesterFree): 15 sound files load and 13 sounds are replaced, the same as with the originals; a scripted round on Experimentation (land, die, ship leaves, back in orbit) passes; with the originals also installed, BepInEx skips them and loads the forks. **Nobody has played or listened to it by hand, the optional networking hasn't been tried, and there has been no human multiplayer session yet.** How the runs work and what isn't tested: [`TESTING.md`](TESTING.md).
+
+**Automated two-client LAN checks** (two game copies on one PC, driven by the test plugin; not human play): [`test-logs/2026-12-02-automated-2client-lan/`](test-logs/2026-12-02-automated-2client-lan/) with the fork and JesterFree: PASS, host and client agree, and the only exception and error on each side are the game's own (also in a run with no mods). [`test-logs/2026-12-02-automated-2client-lan-combined-pack/`](test-logs/2026-12-02-automated-2client-lan-combined-pack/) with all our mods and forks: the client couldn't join, caused by the Diversity v81 Patch 81.1.0, not this fork (see its summary).
+
+**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LCSoundTool/test-logs/HOW-TO-TEST.html).
+
+<details><summary>Every test run (9, from TESTING.md)</summary>
+
+| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | None: originals only (for comparison) | v81 | 1 | LCSoundTool 1.5.1, CustomSounds 2.3.2, DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 sound files loaded, 13 sounds replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | The originals and DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | Both originals skipped, forks loaded; 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced; 197 errors from a Manticoil "not on nav mesh" in the game's own AI |
+| 2026-12-01 | 81.0.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | The same run again (its step file wasn't kept) | 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.0.0 | v81 | 1 | None | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; both forks load, 0 errors |
+| 2026-12-01 | None: originals only (for comparison) | v81 | 1 | LCSoundTool 1.5.1, CustomSounds 2.3.2, DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | The originals and DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | Both originals skipped, 81.1.0 loaded; 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced, 0 errors |
+| 2026-12-01 | 81.1.0 | v81 | 1 | None | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; no errors from these mods; 1 NullReferenceException from the game's own settings loader (also seen in runs without them) |
+
+</details>
+
+## Known limits
+- Replacement is by clip **name**: a modded sound with the same name as a vanilla one gets the same replacement (see the original FAQ).
+- Unity plays at most 32 voices at once; past that, sounds cut out with or without LCSoundTool.
+- Every `AudioSource.Play`/`PlayOneShot` in the game runs the lookup; it's cheap but not free.
+- Networking is experimental (upstream) and untested in this fork; with it on, everyone needs it on.
+- Not yet registered with LethalConfig.
+- Not tested: multiplayer, networking, listening by ear, packs other than the three in the runs, Linux/Mac/Steam Deck.
 
 ## If you have the original installed too
 This fork keeps the original's plugin ID (`LCSoundTool`) and file name (`LC_SoundTool.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every mod that depends on the original keeps working.
 
-## Testing
-**Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/LCSoundTool/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
-
-**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_ModForks/tree/main/LCSoundTool/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
-
-Checked on Lethal Company **v81** by our own automated runs with **one player** (the host of a LAN game), together with the CustomSounds fork and three sound packs: the same sounds load and get replaced as with the originals (13 of 13), a scripted round on Experimentation (land, die, take off) works, and BepInEx loads the forks instead of the originals when both are installed. Nobody has played it or listened to it by hand yet, and **multiplayer (including LCSoundTool's optional networking) hasn't been tested yet**.
-
-The runs, how they work and what hasn't been checked: [TESTING.md on GitHub](https://github.com/9-7-8/LC_ModForks/blob/main/LCSoundTool/TESTING.md).
-
-## Building
-`sh build.sh` builds the DLL and the Thunderstore zip into `dist/` (needs Lethal Company installed; set `GameDir` if it's not in the default Steam folder).
-
-## Licence
-LCSoundTool is no00ob's, under the **MIT licence** (`LICENSE`, kept as is). This fork's changes are **GPL-3.0** (`LICENSE-GPL-3.0`).
-
----
-
-# LC Sound Tool
-This mod is by default **FULLY CLIENT SIDE**, but if you enable the networking feature in the config it requires everyone to have it installed and for everyone to have the networking feature on.
-
-Simplistic Lethal Company sound tool/API and debugger. Patches all native Unity AudioSource components allowing you to dynamically replace any sound in the game at the final stages of playback depending on what is making it (audio source names) with one or multiple random options with specified chances by simply supplying new audio clip(s) and the original clip's name to this mod. 
-
-Let's you easily load your own custom .wav, .ogg or .mp3 sound files for use with your own mods. Experimental networking for sending and syncing audio clips across all of the connected players and syncing the Unity randomization seed for consistant random clips. 
-
-Lastly, optionally allows logging all AudioSources playback, including PlayOneShot, PlayClipAtPoint etc. and the names of each audio clip playing into the BepInEx console and log when you press the F5 key. More in depth logging can be toggled with LeftAlt + F5 and more informational logs with LeftControl + F5. All sounds replaced by this mod with LeftShift + F5.
-
-## ATTENTION
-This mod won't work without a mod of your own that does the replacing. This mod is just purely a tool/API for replacing, loading and networking sound files. To be able to replace sound without creating a mod of your own you can try the following seperate mod utilizing this tool: https://thunderstore.io/c/lethal-company/p/Clementinise/CustomSounds/
-
-## Features
-
-- Press F5 to log all audio playback to BepInEx console. + Various other logging possibilities.
-- Load your own custom loose .wav, .ogg or .mp3 audio files for use within your mod.
-- Replace any audio clip with another one or multiple random ones with specified chances for playback.
-- (Optional) Send audio clips over the network and sync the hosts clips with all clients.
-- (Optional) Sync the Unity randomization seed with all players.
-
-## Installation
-
-Install like any other BepInEx mod, either manually or with mod manager of your choice. I recommend r2modman.
-
-When installing manually, install the mod to the following directory: `\GAME_LOCATION\Lethal Company\BepInEx\plugins`
-
-## Usage/Examples
-
-Check the [mod wiki](https://thunderstore.io/c/lethal-company/p/no00ob/LCSoundTool/wiki/828-audio-logging/) for detailed instructions on how to use this mod as mod developer or user.
-
-And for more in-depth developer example see the following github repo: https://github.com/no00ob/LCSoundToolTest
-
-## FAQ
-
-#### Why are none of the logs showing up?
-
-Make sure you have at least the following BepInEx.cfg settings:
-- [Chainloader] HideManagerGameObject = true
-- [Logging.Console] Enabled = true
-- [Logging.Console] LogLevels = Fatal, Error, Info, Debug, Warning
-- Possibly [Logging.Disk] WriteUnityLog = false
-
-If nothing else works you can try my BepInEx.cfg from here: https://pastebin.com/LdsPhH5U
-
-If they're still not showing up just shoot me a msg in Discord (@no00ob) and we can try to figure it out.
-
-#### Why does this one sound not show up in log and I cannot replace it?
-
-This should not be happening. If you are sure you found a sound that does not work, please take note of the name and where it plays and send it over to me in Discord as either a DM or on the Lethal Company Modding Server in the LC Sound Tool forum as a post.
-
-#### Why are some of my sounds cutting out or some sounds are not playing all of a sudden randomly?
-
-This seems to be Unity's built in virtual audio limit. The engine by default for some reason can only apparently play up to 32 sounds at the same time and if you exceed that it starts cutting them out and playing them based on the priority in the audio source of each sound. If you're using bunch of mods and have lot of sounds playing you seem to be able to hit it relatively consistently no matter do you have my mod installed or not, as it does not effect this at all, it just plays different sounds, but not more of them just the same amount like the vanilla game. If you want this fixed go ask Zeekerss to increase the limit or try to figure out something yourself, I will not look further into this issue.
-
-#### Why are some sounds seemingly playing incorrectly? Like I have the wrong 'Scream' sound replacing one of the vanilla 'scream' sounds?
-
-This is caused by other mods. If a fellow mod developer uses the same name for their custom sound as the vanilla game, it kinda breaks my mod. I have tried multiple solutions to this, but there does not seem to be anything I could automatically do to fix this, as either I add a requirement to each replacement sound where you have to specify is it from vanilla or a mod or then mod developers just start using unique names for their custom sounds. If you have a mod that seemingly is struggling with randomly playing incorrect sounds and think it might be caused by a conflict with my mod, please drop the mod developer a suggestion to switch their sound names to unique ones that don't clash with the basegame.
-
-#### Why is the networking not working?
-
-Make sure you turn the feature on in the mod config. When networking is turned on everyone needs LCSoundTool installed to join a lobby or else you will get an error.
-
-#### Can you use this tool to record sounds or interact with the voice chat?
-
-No, not at the moment. I might look into this later. If you want enemies to use player voices check out SkinWalkers mod.
-
-#### What is the performance impact of this tool compared to just manual replacement?
-
-I have not done any major testing. In theory this should add very tiny slight delay and overhead to any audio playback, but no major delays or issues have been encountered. The programming in this game is so messy sometimes that finding certain audio clips was painful enough where I just decided that a tool like this might come in handy.
-
-#### Can you add this or that?
-
-Depends totally on what you're asking. If you want a new feature that has something to do with this mods original scope and improves it in a meaningful way, feel free to shoot me a message on Discord as a DM or on the Lethal Company Modding Server in the LC Sound Tool forum as a post or in Github as an issue and I'll take a look. Otherwise no.
-
-#### Does this mod work with other Unity games?
-
-Any version prior to 1.2.0 should and versions past that will not work. I tried the pre 1.2.0 version with my Unity 2022.3.x game and it did work for it too. The mods replacing the audio do not however, as different games use different sounds obviously.
-
-#### Can I contribute somehow?
-
-Yes. If you find any bugs or errors let me know and feel free to send pull requests my way if you feel like you can provide better programming, bug fixes or more features.
-
-## Config
-
-The config can be found from: `\GAME_LOCATION\Lethal Company\BepInEx\config\LCSoundTool.cfg`
-
-or if you're using mod managers you can find the config from here: [Example](https://i.imgur.com/OZAgeNL.png)
-
-```
-## Settings file was created by plugin LC Sound Tool v1.5.1
-## Plugin GUID: LCSoundTool
-
-[Experimental]
-
-## Whether or not to use the networking built into this plugin. If set to true everyone in the lobby needs LCSoundTool installed and networking enabled to join.
-# Setting type: Boolean
-# Default value: false
-EnableNetworking = true
-
-## Whether or not to sync the default Unity randomization seed with all clients. For this feature, networking has to be set to true. Will send the UnityEngine.Random.seed from the host to all clients automatically upon loading a networked scene.
-# Setting type: Boolean
-# Default value: false
-SyncUnityRandomSeed = true
-
-## How long to wait between checks for new playOnAwake AudioSources. Runs the same patching that is done when each scene is loaded with this delay between each run. DO NOT set too low or high. Anything below 10 or above 600 can cause issues. This time is in seconds. Set to 0 to disable rerunning the patch, but be warned that this might break runtime initialized playOnAwake AudioSources.
-# Setting type: Single
-# Default value: 90
-NewPlayOnAwakePatchRepeatDelay = 90
-
-[Logging]
-
-## Whether or not to print additional information logs created by this mod by default. If set to false, informational logs may be toggled on any time with LeftAlt + F5.
-# Setting type: Boolean
-# Default value: false
-PrintInfoByDefault = true
-```
-
-## Known Issues
-
-- Wrong sounds. Check FAQ for details.
-- Sounds cutting out. Check FAQ for details.
-- Currently should be mostly none :)
-- Some small bugs and edge cases can be found here and there, just let me know when you find one!
+## Licence and credits
+LCSoundTool is by **no00ob**, under the **MIT licence** (`LICENSE`, kept as is). This fork's changes are **GPL-3.0** (`LICENSE-GPL-3.0`). The original README (features, FAQ, config) is kept verbatim in [`thunderstore/ORIGINAL-README.md`](thunderstore/ORIGINAL-README.md).
