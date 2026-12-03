@@ -59,7 +59,7 @@ The patch has **no settings of its own**. All **37 of Diversity's config options
 | Cache | | The cache key is a SHA-256 of Diversity's DLL, the patch's cache version (`81.1.0-fpts`; 81.1.1 didn't change the copy) and the game's `Assembly-CSharp.dll` size and time, so an update to any of them builds a fresh copy. A copy only counts once its `complete` marker is written (a crash mid-write rebuilds it); old copies are deleted. If a future Diversity needs none of the fixes, the marker says `original` and Diversity loads untouched | `Patcher.PatchedCopy`, `Patcher.CleanOldCopies` |
 
 ## How it works
-`patch/DiversityV81Patch.cs` is the whole patch (`DiversityV81Patch.dll`, shipped in `BepInEx/patchers/DiversityV81Patch/`).
+The patch is `patch/` (`DiversityV81Patch.dll`, shipped in `BepInEx/patchers/DiversityV81Patch/`): `Patcher.cs` (the preloader entry point, the load redirect and the FPTS list), `Patcher.Cache.cs` (building and finding the fixed copy), `Fixes.Il.cs` (the call swaps made in the copy) and `Fixes.Runtime.cs` (the Harmony fixes added once the copy has loaded).
 
 - **`Patcher`** follows the BepInEx 5 preloader-patcher contract: `TargetDLLs` is empty and `Patch` does nothing (nothing in the game folder is patched). The work happens in `Initialize`, which BepInEx calls before the chainloader loads any plugin:
   1. Harmony prefixes on `Assembly.LoadFile(string)` and `Assembly.LoadFrom(string)` (priority First), and an `AppDomain.AssemblyLoad` handler.
@@ -72,7 +72,7 @@ The patch has **no settings of its own**. All **37 of Diversity's config options
 - **`patcher/`** (`ilpatch`) is a separate command-line tool, not shipped: `ilpatch check <dll> <dirs>` lists every game member a DLL uses that the current game lacks (use it after the next game update); `ilpatch patch` is the old offline rewrite used by the rejected full fork.
 
 ## Patched and rewritten methods
-Sources: the patch's source (`patch/DiversityV81Patch.cs`, the version shipped in `dist/Diversity_v81_Patch-81.1.1.zip`); the Harmony inventory of the shipped DLL (Mono.Cecil, 2026-12-02) finds no `[HarmonyPatch]` attributes, because every patch is applied with `Harmony.Patch` on methods looked up at run time. The list of rewritten Diversity methods comes from running the same rewrite rules (`patcher/`'s `ilpatch patch`, which logs each change) on Diversity 3.1.0's DLL on 2026-12-02, written to a scratch file only.
+Sources: the patch's source (`patch/`, the version shipped in `dist/Diversity_v81_Patch-81.1.1.zip`); the Harmony inventory of the shipped DLL (Mono.Cecil, 2026-12-02) finds no `[HarmonyPatch]` attributes, because every patch is applied with `Harmony.Patch` on methods looked up at run time. The list of rewritten Diversity methods comes from running the same rewrite rules (`patcher/`'s `ilpatch patch`, which logs each change) on Diversity 3.1.0's DLL on 2026-12-02, written to a scratch file only.
 
 **15 in total: 4 Harmony patches at run time and 11 Diversity methods rewritten (15 call sites).** No transpilers, no MonoMod hooks.
 
