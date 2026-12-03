@@ -9,6 +9,8 @@
     <!-- BepInEx core DLLs from any mod-manager profile (not shipped) -->
     <GameManaged Condition="'$(GameManaged)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
     <Core Condition="'$(Core)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-Solo-Diversity\BepInEx\core</Core>
+    <!-- that test profile is gone on Perdix: then HomeBase-dev's (only read from, never written to) -->
+    <Core Condition="!Exists('$(Core)\BepInEx.dll')">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev\BepInEx\core</Core>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BepInEx"><HintPath>$(Core)\BepInEx.dll</HintPath><Private>false</Private></Reference>
