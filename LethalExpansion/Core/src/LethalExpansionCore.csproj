@@ -50,6 +50,7 @@
     <ItemGroup>
         <Compile Include="..\..\shared\SdkCheck.cs" Link="SdkCheck.cs" />
         <Compile Include="..\..\shared\MapHazards.cs" Link="MapHazards.cs" />
+        <Compile Include="..\..\shared\LethalConfigSupport.cs" Link="LethalConfigSupport.cs" />
     </ItemGroup>
 
     <!-- Unity Netcode: process any [ClientRpc]/[ServerRpc] methods -->

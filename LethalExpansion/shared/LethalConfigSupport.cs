@@ -1,3 +1,4 @@
+// v81 fork (GPL-3.0): shared by the LethalExpansion and LethalExpansionCore forks.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +7,7 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 
-namespace LethalExpansionCore.Utils
+namespace LethalExpansionV81Fork
 {
     /// <summary>LethalConfig support (soft dependency): every setting shows in LethalConfig's in-game menu with the right
     /// control. Ranged numbers become sliders, enums and value lists dropdowns, true/false a checkbox, everything else an
