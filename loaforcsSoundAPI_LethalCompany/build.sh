@@ -8,6 +8,7 @@ OUT="$HERE/dist/pkg"; rm -rf "$HERE/dist"; mkdir -p "$OUT/BepInEx/plugins/loafor
 cp "$HERE/loaforcsSoundAPI.LethalCompany/bin/Release/netstandard2.1/me.loaforc.soundapi.lethalcompany.dll" "$OUT/BepInEx/plugins/loaforcsSoundAPI_LethalCompany_v81_Fork/"
 cp "$HERE/thunderstore/manifest.json" "$HERE/thunderstore/icon.png" "$HERE/README.md" "$HERE/CHANGELOG.md" "$HERE/LICENSE" "$OUT/"
 W() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
+python -I "$(W "$HERE/../tools/package_fork.py")" --check "$(W "$HERE/loaforcsSoundAPI.LethalCompany/bin/Release/netstandard2.1/me.loaforc.soundapi.lethalcompany.dll")"   # no test code in a release
 VER=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['version_number'])" "$(W "$HERE/thunderstore/manifest.json")")
 python -c "
 import os, sys, zipfile

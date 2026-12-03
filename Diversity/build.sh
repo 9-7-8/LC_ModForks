@@ -9,6 +9,7 @@ cp "$HERE/patch/bin/Release/netstandard2.1/DiversityV81Patch.dll" "$OUT/BepInEx/
 cp "$HERE/thunderstore/manifest.json" "$HERE/thunderstore/icon.png" "$HERE/README.md" "$HERE/CHANGELOG.md" "$OUT/"
 cp "$HERE/../LICENSE" "$OUT/LICENSE"
 W() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
+python -I "$(W "$HERE/../tools/package_fork.py")" --check "$(W "$HERE/patch/bin/Release/netstandard2.1/DiversityV81Patch.dll")"   # no test code in a release
 VER=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['version_number'])" "$(W "$HERE/thunderstore/manifest.json")")
 python -c "
 import os, sys, zipfile
