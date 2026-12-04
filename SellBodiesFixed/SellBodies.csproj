@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Sdk Name="Evaisa.NetcodePatcher.MSBuild" Version="4.5.0" />
+
+    <!-- Sell Bodies v81 Fork. Entity378's SellBodiesFixed 1.14.1, from the MIT source at commit 3b5ad8f ("Update 1.14.1"),
+         rebuilt for Lethal Company v81 with a lighter asset bundle and less work per frame. Same assembly name (SellBodies:
+         the asset bundle's scripts are bound to it) and plugin GUID (Entity378.sellbodies) as the original, so BepInEx
+         loads this (81.x) and skips the original (1.14.1) when both are installed. -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>SellBodies</AssemblyName>
+        <RootNamespace>SellBodies</RootNamespace>
+        <Product>SellBodies</Product>
+        <Description>Entity378's Sell Bodies (SellBodiesFixed), rebuilt lighter for Lethal Company v81.</Description>
+        <Version>81.0.0</Version>
+        <Company>Entity378</Company>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <DebugType>embedded</DebugType>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
+        <RepositoryUrl>https://github.com/9-7-8/LC_ModForks</RepositoryUrl>
+        <!-- Where the game is; change if yours is elsewhere. Nothing from it is shipped. -->
+        <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+        <GameManaged>$(GameDir)\Lethal Company_Data\Managed</GameManaged>
+        <!-- A mod-manager profile that has LethalLib, InputUtils and LethalConfig (only read from, never written to). -->
+        <Profile Condition="'$(Profile)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01</Profile>
+        <Plugins>$(Profile)\BepInEx\plugins</Plugins>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="original/**;tools/**;test-logs/**" />
+        <None Remove="original/**;tools/**;test-logs/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.Core" Version="5.*" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.Netcode.Runtime"><HintPath>$(GameManaged)\Unity.Netcode.Runtime.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.InputSystem"><HintPath>$(GameManaged)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.Collections"><HintPath>$(GameManaged)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="LethalLib"><HintPath>$(Plugins)\Evaisa-LethalLib\LethalLib\LethalLib.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="LethalCompanyInputUtils"><HintPath>$(Plugins)\Rune580-LethalCompany_InputUtils\LethalCompanyInputUtils\LethalCompanyInputUtils.dll</HintPath><Private>false</Private></Reference>
+        <!-- soft dependency: only touched when installed -->
+        <Reference Include="LethalConfig"><HintPath>$(Plugins)\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</HintPath><Private>false</Private></Reference>
+    </ItemGroup>
+
+    <!-- Unity Netcode: the Gameboy's and the sync scripts' RPCs, prepared for v81's Netcode 1.12 (as the original). -->
+    <PropertyGroup>
+        <NetcodePatcherUnityVersion>2022.3.62</NetcodePatcherUnityVersion>
+        <NetcodePatcherNetcodeVersion>1.12.0</NetcodePatcherNetcodeVersion>
+        <NetcodePatcherTransportVersion>1.0.0</NetcodePatcherTransportVersion>
+    </PropertyGroup>
+    <ItemGroup>
+        <NetcodePatch Include="$(TargetPath)" />
+    </ItemGroup>
+</Project>
