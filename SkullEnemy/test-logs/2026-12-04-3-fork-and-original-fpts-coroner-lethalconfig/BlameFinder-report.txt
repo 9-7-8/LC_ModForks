@@ -1,0 +1,45 @@
+Blame Finder 0.1.1 report
+Written 2026-12-04 14:30:08, 2 min 57 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 7.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  SkullEnemy.dll (Mikusch-SkullEnemy 1.2.0): 2 distinct errors, 1,010 times
+  In total: 1,010 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 8 DLLs in 0.1 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): SkullEnemy.dll (loaded from BepInEx/plugins/Mikusch-SkullEnemy/SkullEnemy.dll).
+  SkullEnemy.dll (Mikusch-SkullEnemy 1.2.0):
+    calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int), which this game version doesn't have (used in SkullEnemyAI.OnCollideWithPlayer)
+  SkullEnemy (9_7_8-SkullEnemy_v81_Fork 81.0.0):
+    calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int), which this game version doesn't have (used in SkullEnemyAI.OnCollideWithPlayer)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== SkullEnemy.dll (Mikusch-SkullEnemy 1.2.0): 2 distinct errors, 1,010 times
+[1] MissingMethodException in EnemyAICollisionDetect.OnTriggerStay: 1,009 times, first seen on the moon (41 Experimentation) at 14:28:47
+    Exception from Unity's log: MissingMethodException: Method not found: void GameNetcodeStuff.PlayerControllerB.KillPlayer(UnityEngine.Vector3,bool,CauseOfDeath,int)
+    Why: most likely Mikusch-SkullEnemy: it calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int), which this game version doesn't have (startup scan)
+    Also in the stack: SkullEnemy (9_7_8-SkullEnemy_v81_Fork 81.0.0)
+    Stack:
+      EnemyAICollisionDetect.OnTriggerStay (UnityEngine.Collider other) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0041)
+[2] NullReferenceException: 1 time, first seen on the moon (41 Experimentation) at 14:28:47
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Mikusch-SkullEnemy: first mod code in the stack
+    Stack:
+      SkullEnemy.SkullEnemyAI.Start () (at D:/Development/projects/Mikusch/LC-Skull/Plugin/src/SkullEnemyAI.cs:17)
+
+PLUGINS (7)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  SkullEnemy 81.0.0 (SkullEnemy) from 9_7_8-SkullEnemy_v81_Fork 81.0.0
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0

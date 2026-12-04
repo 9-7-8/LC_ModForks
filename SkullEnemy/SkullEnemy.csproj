@@ -27,6 +27,12 @@
         <Plugins>$(Profile)\BepInEx\plugins</Plugins>
     </PropertyGroup>
 
+    <!-- preloader/ is its own project (the small patcher shipped next to the plugin) -->
+    <ItemGroup>
+        <Compile Remove="preloader/**" />
+        <None Remove="preloader/**" />
+    </ItemGroup>
+
     <ItemGroup>
         <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
         <PackageReference Include="BepInEx.Core" Version="5.*" PrivateAssets="all" />
