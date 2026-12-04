@@ -105,6 +105,8 @@ Found in the decompile; not changed by the patch because they aren't v81 problem
 - Icon: MemeSoundboard's own icon with a "v81 PATCH" band (`python -I ../tools/fork_icon.py <icon> thunderstore/icon.png "v81 PATCH"`).
 
 ## Testing
-**Not tested in game yet.** So far (2026-12-04): the bug was seen in game (the NullReferenceException in `AssignTerminalPriorites` on every host, with `info` -> `soundboard` having no `displayText`), the cause was confirmed in MemeSoundboard's and LethalLib's decompiled code and MemeSoundboard's asset bundle, the patch builds with 0 warnings, `package_fork.py --check` finds no test code, and `ilpatch check` finds nothing MemeSoundboard uses missing from v81.
+**One automated one-player run (2026-12-04)**, the Modpack Builder smoke test on the friends pack (125 mods, DawnLib 0.9.27 and LethalLib 1.2.0 among them): the patch loaded, logged "Gave the Soundboard its terminal info page", LethalConfig registered both settings, and DawnLib's NullReferenceException in `AssignTerminalPriorites` was gone (it was there in every earlier run of the same pack without the patch). Nobody has bought or used the soundboard with the patch yet.
 
-Still to do: one player on v81 with MemeSoundboard + DawnLib, with and without the patch (no NullReferenceException with it; `info soundboard` shows the page; buying and using the soundboard works), LethalConfig showing the two settings, and a two-client multiplayer test before it counts as tested. The GitHub release stays a pre-release until then.
+Before that: the bug was seen in game (the NullReferenceException in `AssignTerminalPriorites` on every host, with `info` -> `soundboard` having no `displayText`), the cause was confirmed in MemeSoundboard's and LethalLib's decompiled code and MemeSoundboard's asset bundle, the patch builds with 0 warnings, `package_fork.py --check` finds no test code, and `ilpatch check` finds nothing MemeSoundboard uses missing from v81.
+
+Still to do: `info soundboard` shown on the terminal, buying and using the soundboard by hand, and a two-client multiplayer test before it counts as tested. The GitHub release stays a pre-release until then.
