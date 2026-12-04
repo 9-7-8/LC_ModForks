@@ -1,0 +1,20 @@
+DONE
+0 exceptions, 0 errors
+
+   14.8 s  OK   reached the main menu
+   38.5 s  OK   new save, in the ship
+   81.2 s  OK   landed on 41 Experimentation (interior built: True)
+  152.0 s  OK   kill tests: 1 kills, 0 didn't die
+  155.0 s  OK   died
+  186.5 s  OK   ship took off, back in orbit
+  206.5 s  OK   alive again in orbit
+
+--- kill tests ---
+ENEMIES Baboon hawk (outside) hp=4 ; Blob hp=3 ; Bunker Spider hp=5 ; Bush Wolf (outside) hp=7 ; Butler Bees [can't die] hp=3 ; Butler hp=8 ; Cadaver Bloom hp=4 ; Cadaver Growths [can't die] hp=3 ; Centipede hp=3 ; Clay Surgeon [can't die] hp=3 ; Crawler hp=4 ; Docile Locust Bees (outside) hp=3 ; Earth Leviathan (outside) [can't die] hp=3 ; Feiopar (outside) hp=4 ; Flowerman hp=5 ; ForestGiant (outside) hp=38 ; GiantKiwi (outside) hp=28 ; Girl [can't die] hp=3 ; Hoarding bug hp=3 ; Jester [can't die] hp=3 ; Lasso hp=3 ; Maneater hp=5 ; Manticoil (outside) hp=2 ; Masked hp=4 ; MouthDog (outside) hp=12 ; Nutcracker hp=5 ; Puffer [can't die] hp=3 ; RadMech (outside) [can't die] hp=3 ; Red Locust Bees (outside) [can't die] hp=3 ; Red pill hp=3 ; Spring [can't die] hp=3 ; Stingray hp=4 ; Tulip Snake (outside) hp=3 ; VileVendingMachine [can't die] hp=69
+ALIVE vending machine spawns and places itself: VileVendingMachine for 45 s: moved 252.5 m, from (-16.3, -219.2, 56.4) to (-113.4, 2.9, -14.1); behaviour states 0; targeted a player: False
+KILL vending machine spawns and places itself: VileVendingMachine by destroy: died at (-113.4, 2.9, -14.1)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+
+--- errors and exceptions ---

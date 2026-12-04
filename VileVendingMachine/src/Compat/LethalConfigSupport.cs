@@ -56,15 +56,16 @@ internal static class LethalConfigSupport
         foreach (ConfigEntryBase entry in file.Select(kv => kv.Value).ToList())
         {
             bool restart = !LiveSections.Contains(entry.Definition.Section) && !LiveKeys.Contains(entry.Definition.Key);
-            LethalConfig.ConfigItems.BaseConfigItem item = Make(entry, restart);
-            if (item == null) continue; // a kind LethalConfig has no control for: left to its automatic list
+            if (Make(entry, restart) is not LethalConfig.ConfigItems.BaseConfigItem item) continue; // no control for this kind: left to LethalConfig's automatic list
             LethalConfig.LethalConfigManager.AddConfigItem(item);
             LethalConfig.LethalConfigManager.SkipAutoGenFor(entry);
         }
     }
 
+    // Returns object, not LethalConfig's type: the original's InitializeNetworkStuff reads every method's signature, and a
+    // LethalConfig type in one would throw when LethalConfig isn't installed.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static LethalConfig.ConfigItems.BaseConfigItem Make(ConfigEntryBase entry, bool restart)
+    private static object Make(ConfigEntryBase entry, bool restart)
     {
         switch (entry)
         {
@@ -86,6 +87,6 @@ internal static class LethalConfigSupport
         if (!t.IsEnum) return null;
         Type itemType = typeof(LethalConfig.ConfigItems.EnumDropDownConfigItem<>).MakeGenericType(t);
         var options = new LethalConfig.ConfigItems.Options.EnumDropDownOptions { RequiresRestart = restart };
-        return (LethalConfig.ConfigItems.BaseConfigItem)Activator.CreateInstance(itemType, entry, options);
+        return Activator.CreateInstance(itemType, entry, options);
     }
 }

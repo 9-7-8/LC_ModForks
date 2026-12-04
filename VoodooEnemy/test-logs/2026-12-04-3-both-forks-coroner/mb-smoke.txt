@@ -1,0 +1,29 @@
+DONE
+0 exceptions, 0 errors
+
+   15.0 s  OK   reached the main menu
+   38.7 s  OK   new save, in the ship
+   84.7 s  OK   landed on 41 Experimentation (interior built: True)
+  202.7 s  OK   kill tests: 2 kills, 0 didn't die
+  205.7 s  OK   died
+  237.3 s  OK   ship took off, back in orbit
+  257.3 s  OK   alive again in orbit
+
+--- kill tests ---
+ENEMIES Baboon hawk (outside) hp=4 ; Blob hp=3 ; Bunker Spider hp=5 ; Bush Wolf (outside) hp=7 ; Butler Bees [can't die] hp=3 ; Butler hp=8 ; Cadaver Bloom hp=4 ; Cadaver Growths [can't die] hp=3 ; Centipede hp=3 ; Clay Surgeon [can't die] hp=3 ; Crawler hp=4 ; Docile Locust Bees (outside) hp=3 ; Earth Leviathan (outside) [can't die] hp=3 ; Feiopar (outside) hp=4 ; Flowerman hp=5 ; ForestGiant (outside) hp=38 ; GiantKiwi (outside) hp=28 ; Girl [can't die] hp=3 ; Hoarding bug hp=3 ; Jester [can't die] hp=3 ; Lasso hp=3 ; Maneater hp=5 ; Manticoil (outside) hp=2 ; Masked hp=4 ; MouthDog (outside) hp=12 ; Nutcracker hp=5 ; Puffer [can't die] hp=3 ; RadMech (outside) [can't die] hp=3 ; Red Locust Bees (outside) [can't die] hp=3 ; Red pill hp=3 ; Spring [can't die] hp=3 ; Stingray hp=4 ; Tulip Snake (outside) hp=3 ; VileVendingMachine [can't die] hp=69 ; VoodooEnemy [can't die] hp=50
+ALIVE vending machine spawns and places itself: VileVendingMachine for 45 s: moved 265.1 m, from (-6.8, -225.6, 67.8) to (-113.4, 2.9, -14.1); behaviour states 0; targeted a player: False
+KILL vending machine spawns and places itself: VileVendingMachine by destroy: died at (-113.4, 2.9, -14.1)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+PLAYER health set to 15
+PLAYER near: on
+PLAYER put inside at (16.6, -219.2, 69.8), 5.9 m from the enemy, in sight of it
+ALIVE voodoo touches a player at 15 health: VoodooEnemy for 40 s: moved 57.2 m, from (12.0, -219.2, 65.9) to (34.2, -219.6, 83.2); behaviour states 1,2,0; targeted a player: True
+KILL voodoo touches a player at 15 health: VoodooEnemy by destroy: died at (34.2, -219.6, 83.2)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+PLAYER at (47.5, -219.6, 47.8), inside: True, health: 20, dead: False, cause of death: Unknown, Coroner: AdvancedCauseOfDeath(DeathUnknown)
+
+--- errors and exceptions ---
