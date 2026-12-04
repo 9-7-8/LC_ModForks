@@ -1,7 +1,8 @@
 """python -I tools/package_fork.py <fork folder> <built dll> [<plugin subfolder name> [<extra file> ...]]
 Makes <fork folder>/dist/<Name>-<version>.zip for Thunderstore: the DLL (and any extra files) in BepInEx/plugins/<subfolder>/, plus manifest.json and
 icon.png and the store README.md (disclaimer box, ---, the original README) from <fork folder>/thunderstore/, CHANGELOG.md and the licence file(s). Refuses if a private word is inside, or if a DLL in it
-has test code (Thunderstore's rule, 2026-12-02: none in release builds).
+has test code (Thunderstore's rule, 2026-12-02: none in release builds). The DLL or any extra file may be given as
+'<path in zip>=<file>' to put it somewhere other than BepInEx/plugins/<subfolder>/ (a preloader patcher, Coroner's lines).
 
 python -I tools/package_fork.py --check <dll> [<dll> ...]
 Only the test-code check, for the build scripts that make their own zip (Diversity, SoundAPI add-on)."""
@@ -39,16 +40,27 @@ if sys.argv[1] == "--check":
     check(sys.argv[2:])
     sys.exit(0)
 
+def placed(arg, default_dir):
+    """'<path in zip>=<file>' puts a file at an exact place (a preloader patcher in BepInEx/patchers, Coroner's lines in
+    BepInEx/config); a plain <file> goes in the plugin's own folder."""
+    if "=" in arg:
+        dest, src = arg.split("=", 1)
+        return dest.replace("\\", "/"), src
+    return f"{default_dir}/{os.path.basename(arg)}", arg
+
+
 folder, dll = sys.argv[1], sys.argv[2]
 man = json.load(open(os.path.join(folder, "thunderstore", "manifest.json"), encoding="utf-8"))
 sub = sys.argv[3] if len(sys.argv) > 3 else man["name"]
-files = {f"BepInEx/plugins/{sub}/{os.path.basename(dll)}": dll,
+dll_dest, dll = placed(dll, f"BepInEx/plugins/{sub}")
+files = {dll_dest: dll,
          "manifest.json": os.path.join(folder, "thunderstore", "manifest.json"),
          "icon.png": os.path.join(folder, "thunderstore", "icon.png"),
          "README.md": os.path.join(folder, "thunderstore", "README.md"),
          "CHANGELOG.md": os.path.join(folder, "CHANGELOG.md")}
 for extra in sys.argv[4:]:
-    files[f"BepInEx/plugins/{sub}/{os.path.basename(extra)}"] = extra
+    dest, src = placed(extra, f"BepInEx/plugins/{sub}")
+    files[dest] = src
 for lic in os.listdir(folder):
     if lic.upper().startswith("LICENSE"): files[lic] = os.path.join(folder, lic)
 # private words to keep out of packages: the same list the pre-push hook uses (kept outside every repo)
