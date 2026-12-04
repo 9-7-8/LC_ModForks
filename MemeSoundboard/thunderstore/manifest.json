@@ -1,0 +1,10 @@
+{
+    "name": "MemeSoundboard_v81_Patch",
+    "version_number": "81.0.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/MemeSoundboard",
+    "description": "Fixes Flof's MemeSoundboard 1.1.2 on v81: its empty terminal info page no longer throws on every host. A small patch on top of the original; needs it installed.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100",
+        "Flof-MemeSoundboard-1.1.2"
+    ]
+}

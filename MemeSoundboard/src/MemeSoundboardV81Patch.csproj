@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- MemeSoundboard v81 Patch: a small plugin on top of Flof's MemeSoundboard 1.1.2 (which must be installed).
+         Ships none of MemeSoundboard's code. Every reference below is compile-only: nothing from the game or other mods is shipped. -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>MemeSoundboardV81Patch</AssemblyName>
+        <RootNamespace>MemeSoundboardV81Patch</RootNamespace>
+        <Product>MemeSoundboard v81 Patch</Product>
+        <Description>Gives MemeSoundboard's shop item the terminal info page it was registered without, so the terminal setup no longer throws on v81.</Description>
+        <Version>81.0.0</Version>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <DebugType>embedded</DebugType>
+        <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
+        <RepositoryUrl>https://github.com/9-7-8/LC_ModForks</RepositoryUrl>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <!-- where the game is; change if yours is elsewhere -->
+        <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+        <GameManaged>$(GameDir)\Lethal Company_Data\Managed</GameManaged>
+        <!-- a mod-manager profile that has BepInEx, LethalLib, LethalConfig and MemeSoundboard 1.1.2 -->
+        <Profile Condition="'$(Profile)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-FriendsPack</Profile>
+        <Plugins>$(Profile)\BepInEx\plugins</Plugins>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="$(Profile)\BepInEx\core\BepInEx.dll" Private="false" />
+        <Reference Include="$(GameManaged)\Assembly-CSharp.dll" Private="false" />
+        <Reference Include="$(GameManaged)\UnityEngine.dll" Private="false" />
+        <Reference Include="$(GameManaged)\UnityEngine.CoreModule.dll" Private="false" />
+        <Reference Include="$(Plugins)\Flof-MemeSoundboard\MemeSoundboard.dll" Private="false" />
+        <Reference Include="$(Plugins)\Evaisa-LethalLib\LethalLib\LethalLib.dll" Private="false" />
+        <Reference Include="$(Plugins)\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll" Private="false" />
+    </ItemGroup>
+</Project>
