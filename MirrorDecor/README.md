@@ -87,11 +87,11 @@ No game (Assembly-CSharp) methods are patched. No transpilers, no MonoMod hooks,
 The zip holds only: `BepInEx/plugins/MirrorDecorV81Patch/MirrorDecorV81Patch.dll`, `manifest.json`, `icon.png`, `README.md` (the store README), `CHANGELOG.md` and `LICENSE-GPL-3.0`.
 
 ## Testing
-**Not tested in game yet with the current build** (fix 1 added 2026-12-04). It is built (0 warnings) and its DLL passes the test-code check; the bug was traced by decompiling MirrorDecor 1.3.3's DLL and reading its asset bundle.
+The bug was traced by decompiling MirrorDecor 1.3.3's DLL and reading its asset bundle; the build has 0 warnings and its DLL passes the test-code check.
 
 - 2026-12-04, v81, one player, 125-mod pack, with the first build (fix 2 only): the patch loaded ("Patched MirrorDecor.Plugin:Resize"), but the error still showed once after going back to the main menu, with no mirror bought. It reproduces with only MirrorDecor + MoreCompany (+ SimpleHats); MirrorDecor alone and MoreCompany + cosmetics alone are clean. This led to fix 1.
+- 2026-12-04, v81, one player, the same 125-mod pack with the current build: the patch logged "Mirror prefab: 1 camera(s) now take the mirror texture only while a mirror is in the ship", and the whole run (menu, new save, land, die, ship leaves, orbit, quit) had 0 errors and 0 exceptions. No mirror was bought in this run.
 
-To do (one player on v81, then the two-client multiplayer test before any release):
-1. MirrorDecor + MoreCompany + SimpleHats + this patch: back to the menu and quit; no error.
-2. New save, buy and place the mirror: it still shows a picture; the LethalSettings slider still changes its sharpness; land, die, ship leaves, back in orbit; back to the menu with the mirror placed: no error.
-3. A second player (with and without the patch) sees the mirror work.
+To do (the GitHub release stays a pre-release until the two-client test):
+1. New save, buy and place the mirror: it still shows a picture; the LethalSettings slider still changes its sharpness; land, die, ship leaves, back in orbit; back to the menu with the mirror placed: no error.
+2. A second player (with and without the patch) sees the mirror work.
