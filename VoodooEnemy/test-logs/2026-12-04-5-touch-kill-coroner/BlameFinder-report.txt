@@ -1,0 +1,42 @@
+Blame Finder 0.1.0 report
+Written 2026-12-04 12:15:47, 1 min 49 s after the game started. Now: while the ship was leaving 41 Experimentation.
+Game version: v81. BepInEx plugins loaded: 8.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+  In total: 1 error (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 8 DLLs in 0.1 s.
+  VoodooEnemy (Cantan-VoodooEnemy 2.1.0):
+    calls EnemyAI.TargetClosestPlayer(float, bool, float), which this game version doesn't have (used in VoodooEnemyAI.DoAIInterval)
+    calls PlayerControllerB.HasLineOfSightToPosition(Vector3, float, int, float), which this game version doesn't have (used in VoodooEnemyAI.DoAIInterval)
+    calls PlayerControllerB.DropAllHeldItemsAndSync(), which this game version doesn't have (used in VoodooEnemyAI.TeleportPlayerToRandomPos)
+    calls RoundManager.PlayRandomClip(AudioSource, AudioClip[], bool, float, int), which this game version doesn't have (used in VoodooEnemyAI.TeleportPlayerToRandomPos)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+[1] NullReferenceException: 1 time, first seen while the ship was leaving 41 Experimentation at 12:15:47
+    Exception from Unity's log: NullReferenceException
+    Why: most likely Modpack Builder smoke test: first mod code in the stack
+    Stack:
+      UnityEngine.Component.GetComponent[T] () (at <c39a522eee05469b8171a6cfeb646c59>:IL_0021)
+      ModpackBuilderSmokeTest.SmokeTest+Driver+<KillOne>d__16.MoveNext () (at <524bd55f017c4ca39e39c2b90d5f0b73>:IL_03D4)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+PLUGINS (8)
+  Blame Finder 0.1.0 (nine78.blamefinder) from BlameFinderTest
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  Vile Vending Machine v81 Fork 81.0.0 (LethalCompanyVileVendingMachine) from 9_7_8-VileVendingMachine_v81_Fork 81.0.0
+  VoodooEnemy 2.1.0 (VoodooEnemy) from Cantan-VoodooEnemy 2.1.0

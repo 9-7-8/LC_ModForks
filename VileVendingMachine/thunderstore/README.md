@@ -4,7 +4,7 @@
 >
 > **Original mod:** [Vile Vending Machine on Thunderstore](https://thunderstore.io/c/lethal-company/p/MeatBallDemon/VileVendingMachine/) · [source code](https://github.com/LouisSilva/LethalCompanyVileVendingMachine)
 >
-> *What this fork changes:* rebuilt from the original's source against v81's game code and the current NetcodePatcher (on v81 the original threw errors and its network calls never arrived). Same features and the same 21 settings, now also in [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/); with [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) installed, being ground into a cola gets its own line on the performance report. Install this instead of the original: if both are installed, this one loads and the original is skipped. How it was made and tested: [on GitHub](https://github.com/9-7-8/LC_ModForks/tree/main/VileVendingMachine).
+> *What this fork changes:* rebuilt from the original's source against v81's game code and the current NetcodePatcher (on v81 the original threw errors and its network calls never arrived). Same features and the same 22 settings, now also in [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/); with [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) installed, being ground into a cola gets its own line on the performance report. Install this instead of the original: if both are installed, this one loads and the original is skipped. How it was made and tested: [on GitHub](https://github.com/9-7-8/LC_ModForks/tree/main/VileVendingMachine).
 
 ---
 

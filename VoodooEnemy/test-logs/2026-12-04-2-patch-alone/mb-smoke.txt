@@ -1,0 +1,28 @@
+DONE
+0 exceptions, 0 errors
+
+   14.8 s  OK   reached the main menu
+   38.5 s  OK   new save, in the ship
+   81.7 s  OK   landed on 41 Experimentation (interior built: True)
+  174.2 s  OK   kill tests: 2 kills, 0 didn't die
+  177.2 s  OK   died
+  208.7 s  OK   ship took off, back in orbit
+  228.7 s  OK   alive again in orbit
+
+--- kill tests ---
+ENEMIES Baboon hawk (outside) hp=4 ; Blob hp=3 ; Bunker Spider hp=5 ; Bush Wolf (outside) hp=7 ; Butler Bees [can't die] hp=3 ; Butler hp=8 ; Cadaver Bloom hp=4 ; Cadaver Growths [can't die] hp=3 ; Centipede hp=3 ; Clay Surgeon [can't die] hp=3 ; Crawler hp=4 ; Docile Locust Bees (outside) hp=3 ; Earth Leviathan (outside) [can't die] hp=3 ; Feiopar (outside) hp=4 ; Flowerman hp=5 ; ForestGiant (outside) hp=38 ; GiantKiwi (outside) hp=28 ; Girl [can't die] hp=3 ; Hoarding bug hp=3 ; Jester [can't die] hp=3 ; Lasso hp=3 ; Maneater hp=5 ; Manticoil (outside) hp=2 ; Masked hp=4 ; MouthDog (outside) hp=12 ; Nutcracker hp=5 ; Puffer [can't die] hp=3 ; RadMech (outside) [can't die] hp=3 ; Red Locust Bees (outside) [can't die] hp=3 ; Red pill hp=3 ; Spring [can't die] hp=3 ; Stingray hp=4 ; Tulip Snake (outside) hp=3 ; VoodooEnemy [can't die] hp=50
+ALIVE voodoo alone, no player inside: VoodooEnemy for 20 s: moved 0.2 m, from (-6.8, -225.6, 67.8) to (-6.8, -225.8, 67.8); behaviour states 0; targeted a player: False
+KILL voodoo alone, no player inside: VoodooEnemy by destroy: died at (-6.8, -225.8, 67.8)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+PLAYER near: on
+PLAYER put inside at (-0.2, -219.4, 68.6), 4.2 m from the enemy
+ALIVE voodoo with the player 3-20 m away: VoodooEnemy for 40 s: moved 24.4 m, from (3.0, -219.2, 65.9) to (24.2, -219.3, 77.1); behaviour states 0; targeted a player: True
+KILL voodoo with the player 3-20 m away: VoodooEnemy by destroy: died at (24.2, -219.3, 77.1)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+PLAYER at (-0.2, -219.5, 68.6), inside: True, health: 100, dead: False, cause of death: Unknown, Coroner: (Coroner not installed)
+
+--- errors and exceptions ---

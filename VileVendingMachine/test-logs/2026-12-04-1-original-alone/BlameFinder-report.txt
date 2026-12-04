@@ -1,0 +1,46 @@
+Blame Finder 0.1.0 report
+Written 2026-12-04 11:47:36, 2 min 20 s after the game started. Now: on the moon (41 Experimentation).
+Game version: v81. BepInEx plugins loaded: 4.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  LethalCompanyVileVendingMachine (MeatBallDemon-VileVendingMachine 1.1.2): 1 distinct error, 1 time
+  Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+  In total: 2 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 4 DLLs in 0.1 s.
+  LethalCompanyVileVendingMachine (MeatBallDemon-VileVendingMachine 1.1.2):
+    calls PlayerControllerB.HasLineOfSightToPosition(Vector3, float, int, float), which this game version doesn't have (used in <IncreaseFearLevelForArmGrab>d__51.MoveNext)
+    calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int, Vector3), which this game version doesn't have (used in <KillTargetPlayer>d__52.MoveNext)
+    calls EnemyAI.EnableEnemyMesh(bool, bool), which this game version doesn't have (used in VileVendingMachineServer.Start, <PlacementSuccess>d__27.MoveNext)
+    uses EntranceTeleport.exitPoint (field), which this game version doesn't have (used in <>c.<GetDoorTeleports>b__28_0, <PlaceVendingMachine>d__26.MoveNext)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== LethalCompanyVileVendingMachine (MeatBallDemon-VileVendingMachine 1.1.2): 1 distinct error, 1 time
+[1] MissingMethodException: 1 time, first seen on the moon (41 Experimentation) at 11:46:51
+    Exception from Unity's log: MissingMethodException: Method not found: void .EnemyAI.EnableEnemyMesh(bool,bool)
+    Why: most likely LethalCompanyVileVendingMachine: it calls EnemyAI.EnableEnemyMesh(bool, bool), which this game version doesn't have (startup scan)
+    Stack: none
+
+=== Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+[2] NullReferenceException in EnemyAI.KillEnemy: 1 time, first seen on the moon (41 Experimentation) at 11:47:36
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Modpack Builder smoke test: first mod code in the stack
+    Stack:
+      EnemyAI.KillEnemy (System.Boolean destroy) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0018)
+      EnemyAI.KillEnemyOnOwnerClient (System.Boolean overrideDestroy) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_005E)
+      ModpackBuilderSmokeTest.SmokeTest+Driver+<Watch>d__13.MoveNext () (at <e4bd3d6ab4fe4690a51d07eba7470273>:IL_019A)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+PLUGINS (4)
+  Blame Finder 0.1.0 (nine78.blamefinder) from BlameFinderTest
+  LethalCompanyVileVendingMachine 1.1.2 (LethalCompanyVileVendingMachine) from MeatBallDemon-VileVendingMachine 1.1.2
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
