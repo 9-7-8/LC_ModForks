@@ -1,3 +1,5 @@
+> **Deprecated (2026-12-04).** This fix is moving into [Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer) 0.1.2. Use that instead once it is released; this patch gets no more updates. If both are installed, the harmonizer skips its copy of the fix.
+
 > **This isn't our mod.** All credit goes to **quackandcheese**, who made [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/). Please support the creator there.
 >
 > We only made this patch so MirrorDecor works cleanly on Lethal Company **v81**, because the original hasn't been updated for v81. It exists only so the mod keeps working. **We'll take this patch down straight away if quackandcheese asks.**

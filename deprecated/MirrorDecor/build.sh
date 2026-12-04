@@ -8,5 +8,5 @@ EXTRA=""
 dotnet build "$HERE/MirrorDecorV81Patch.csproj" -c Release -v q $EXTRA
 W() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
 DLL="$HERE/bin/Release/netstandard2.1/MirrorDecorV81Patch.dll"
-python -I "$(W "$HERE/../tools/package_fork.py")" --check "$(W "$DLL")"   # no test code in a release
-python -I "$(W "$HERE/../tools/package_fork.py")" "$(W "$HERE")" "$(W "$DLL")" MirrorDecorV81Patch
+python -I "$(W "$HERE/../../tools/package_fork.py")" --check "$(W "$DLL")"   # no test code in a release
+python -I "$(W "$HERE/../../tools/package_fork.py")" "$(W "$HERE")" "$(W "$DLL")" MirrorDecorV81Patch
