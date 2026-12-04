@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Sdk Name="Evaisa.NetcodePatcher.MSBuild" Version="4.5.0" />
+
+    <!-- SkullEnemy v81 Fork. Mikusch's Skull Enemy 1.2.0, from the GPL-3.0 source at commit 766ce17 (the 1.2.0 release),
+         rebuilt for Lethal Company v81. Same assembly name and plugin GUID (SkullEnemy) as the original, so the asset
+         bundle's SkullEnemyAI script binds to it and BepInEx loads this (81.x) and skips the original (1.2.0) when both
+         are installed. -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>SkullEnemy</AssemblyName>
+        <RootNamespace>SkullEnemy</RootNamespace>
+        <Product>SkullEnemy</Product>
+        <Description>Mikusch's Skull Enemy, rebuilt for Lethal Company v81.</Description>
+        <Version>81.0.0</Version>
+        <Company>Mikusch</Company>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <DebugType>embedded</DebugType>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
+        <RepositoryUrl>https://github.com/9-7-8/LC_ModForks</RepositoryUrl>
+        <!-- Where the game is; change if yours is elsewhere. Nothing from it is shipped. -->
+        <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Lethal Company</GameDir>
+        <GameManaged>$(GameDir)\Lethal Company_Data\Managed</GameManaged>
+        <!-- A mod-manager profile that has LethalLib, LethalConfig and Coroner (only read from, never written to). -->
+        <Profile Condition="'$(Profile)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01</Profile>
+        <Plugins>$(Profile)\BepInEx\plugins</Plugins>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.Core" Version="5.*" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Unity.Netcode.Runtime"><HintPath>$(GameManaged)\Unity.Netcode.Runtime.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="LethalLib"><HintPath>$(Plugins)\Evaisa-LethalLib\LethalLib\LethalLib.dll</HintPath><Private>false</Private></Reference>
+        <!-- soft dependencies: only touched when installed -->
+        <Reference Include="LethalConfig"><HintPath>$(Plugins)\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Coroner"><HintPath>$(Plugins)\EliteMasterEric-Coroner\Coroner.dll</HintPath><Private>false</Private></Reference>
+    </ItemGroup>
+
+    <!-- Unity Netcode: prepare the enemy's NetworkBehaviour the way v81's Netcode 1.12 expects (the original used
+         NetcodePatcher 3). -->
+    <PropertyGroup>
+        <NetcodePatcherUnityVersion>2022.3.62</NetcodePatcherUnityVersion>
+        <NetcodePatcherNetcodeVersion>1.12.0</NetcodePatcherNetcodeVersion>
+        <NetcodePatcherTransportVersion>1.0.0</NetcodePatcherTransportVersion>
+    </PropertyGroup>
+    <ItemGroup>
+        <NetcodePatch Include="$(TargetPath)" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+    "name": "SkullEnemy_v81_Fork",
+    "version_number": "81.0.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/SkullEnemy",
+    "description": "Mikusch's Skull Enemy, rebuilt for v81 so the floating skull can catch players again. Removed at once if the creator asks.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100",
+        "Evaisa-LethalLib-1.2.0"
+    ]
+}
