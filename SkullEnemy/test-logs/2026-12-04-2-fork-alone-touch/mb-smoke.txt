@@ -1,0 +1,19 @@
+DONE
+0 exceptions, 0 errors
+
+   14.9 s  OK   reached the main menu
+   38.9 s  OK   new save, in the ship
+   83.2 s  OK   landed on 41 Experimentation (interior built: True)
+  118.9 s  FAIL kill tests: 1 kills, 1 didn't die
+  121.9 s  OK   died
+  138.4 s  OK   ship took off, back in orbit
+  158.4 s  OK   alive again in orbit
+
+--- kill tests ---
+PLAYER near: touch
+PLAYER put inside at (9.7, -219.5, 56.1), where the enemy spawned
+ALIVE skull touch: Skull for 20 s: moved 0.3 m, from (9.7, -219.5, 56.1) to (9.7, -219.3, 56.1); behaviour states 0; targeted a player: False
+KILL skull touch: Skull was gone before the kill (round over: True)
+PLAYER at (9.3, 5.2, 1021.0), inside: False, health: 100, dead: True, cause of death: Unknown, Coroner: (Coroner not installed)
+
+--- errors and exceptions ---

@@ -18,7 +18,7 @@ using Mono.Cecil;
 namespace HoarderBugUseItemsV81Patch
 {
     /// <summary>The preloader entry point: points every load of HoarderBugUseItems at the fixed copy (Patcher.Cache.cs makes it),
-    /// keeps FixPluginTypesSerialization's list in step, and adds the Coroner support (Coroner.cs) once the copy has loaded.</summary>
+    /// keeps FixPluginTypesSerialization's list in step, and adds the shotgun guard (ShotgunGuard.cs) and the Coroner support (Coroner.cs) once the copy has loaded.</summary>
     public static partial class Patcher
     {
         // BepInEx 5 preloader patcher contract: nothing in the game folder is patched.
@@ -62,7 +62,7 @@ namespace HoarderBugUseItemsV81Patch
         {
             string name = e.LoadedAssembly.GetName().Name;
             if (name == "FixPluginTypesSerialization") PointFixPluginTypesSerialization();
-            else if (name == "HoarderBugUseItems") Coroner.Hook(e.LoadedAssembly, harmony, Log);
+            else if (name == "HoarderBugUseItems") { ShotgunGuard.Hook(e.LoadedAssembly, harmony, Log); Coroner.Hook(e.LoadedAssembly, harmony, Log); }
         }
 
         /// <summary>FixPluginTypesSerialization (FPTS) hands Unity a list of every plugin DLL path, and Unity then loads those
