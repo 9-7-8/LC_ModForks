@@ -1,0 +1,33 @@
+Blame Finder 0.1.0 report
+Written 2026-12-04 13:38:53, 3 min 19 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 4.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  SkullEnemy (Mikusch-SkullEnemy 1.2.0): 1 distinct error, 1,905 times
+  In total: 1,905 errors (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 4 DLLs in 0.1 s.
+  SkullEnemy (Mikusch-SkullEnemy 1.2.0):
+    calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int), which this game version doesn't have (used in SkullEnemyAI.OnCollideWithPlayer)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== SkullEnemy (Mikusch-SkullEnemy 1.2.0): 1 distinct error, 1,905 times
+[1] MissingMethodException in EnemyAICollisionDetect.OnTriggerStay: 1,905 times, first seen on the moon (41 Experimentation) at 13:37:13
+    Exception from Unity's log: MissingMethodException: Method not found: void GameNetcodeStuff.PlayerControllerB.KillPlayer(UnityEngine.Vector3,bool,CauseOfDeath,int)
+    Why: most likely SkullEnemy: it calls PlayerControllerB.KillPlayer(Vector3, bool, CauseOfDeath, int), which this game version doesn't have (startup scan)
+    Stack:
+      EnemyAICollisionDetect.OnTriggerStay (UnityEngine.Collider other) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0041)
+
+PLUGINS (4)
+  Blame Finder 0.1.0 (nine78.blamefinder) from BlameFinderTest
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  SkullEnemy 1.2.0 (SkullEnemy) from Mikusch-SkullEnemy 1.2.0

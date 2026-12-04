@@ -1,0 +1,10 @@
+{
+    "name": "HoarderBugUseItems_v81_Patch",
+    "version_number": "81.0.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/HoarderBugUseItems",
+    "description": "Makes mattplays' HoarderBugUseItems work on v81 (a hoarding bug holding a walkie-talkie threw errors). Needs the original. Removed at once if the creator asks.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100",
+        "mattplays-HoarderBugUseItems-1.0.3"
+    ]
+}
