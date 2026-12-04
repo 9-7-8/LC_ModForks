@@ -4,7 +4,7 @@
 >
 > **Original mod:** [HoarderBugUseItems on Thunderstore](https://thunderstore.io/c/lethal-company/p/mattplays/HoarderBugUseItems/)
 >
-> *What this patch changes:* a small patch on top of the original, which you need installed: it contains none of HoarderBugUseItems' files, and only fixes what v81 broke (a hoarding bug holding a walkie-talkie threw an error every 5 seconds instead of chittering into every walkie), in a copy of the mod it makes as the game starts. With [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) installed, being shot by a hoarding bug gets its own line on the performance report. How it was made and tested: [on GitHub](https://github.com/9-7-8/LC_ModForks/tree/main/HoarderBugUseItems).
+> *What this patch changes:* a small patch on top of the original, which you need installed: it contains none of HoarderBugUseItems' files, and only fixes what v81 broke (a hoarding bug holding a walkie-talkie threw an error on every frame instead of chittering into every walkie), in a copy of the mod it makes as the game starts. With [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) installed, being shot by a hoarding bug gets its own line on the performance report. How it was made and tested: [on GitHub](https://github.com/9-7-8/LC_ModForks/tree/main/HoarderBugUseItems).
 
 ---
 

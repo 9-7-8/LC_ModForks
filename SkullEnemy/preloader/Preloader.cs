@@ -15,8 +15,8 @@ namespace SkullEnemyV81Fork.Preloader
     /// higher version) and skips the original's. But FixPluginTypesSerialization (FPTS, in many packs) hands Unity every
     /// DLL in BepInEx/plugins, so Unity also loads the original SkullEnemy.dll, and the Skull's asset bundle then binds
     /// its SkullEnemyAI script to the original's class: the old code runs (it throws on v81) and finds no settings (its
-    /// plugin never started). Seen in a test run on 2026-12-04. This BepInEx preloader patcher removes every SkullEnemy.dll
-    /// older than the fork from FPTS's list, so Unity only knows the fork's. It changes no file, and does nothing when
+    /// plugin never started). Seen in a test run on 2026-12-04. This BepInEx preloader patcher replaces every SkullEnemy.dll
+    /// older than the fork in FPTS's list with the fork's, so Unity only knows the fork's. It changes no file, and does nothing when
     /// FPTS or the original isn't installed.</summary>
     public static class Patcher
     {
@@ -28,6 +28,7 @@ namespace SkullEnemyV81Fork.Preloader
         const int ForkMajor = 81;
         static readonly ManualLogSource Log = Logger.CreateLogSource("SkullEnemy v81 Fork preloader");
         static List<string> stale = new List<string>();
+        static string fork;   // the fork's own SkullEnemy.dll
 
         public static void Initialize()
         {
@@ -35,7 +36,8 @@ namespace SkullEnemyV81Fork.Preloader
             {
                 var found = Directory.GetFiles(Paths.PluginPath, DllName, SearchOption.AllDirectories)
                     .Select(p => (path: Path.GetFullPath(p), version: VersionOf(p))).Where(x => x.version != null).ToList();
-                if (!found.Any(x => x.version.Major >= ForkMajor)) return;   // the fork isn't installed (only its patcher is)
+                fork = found.Where(x => x.version.Major >= ForkMajor).OrderByDescending(x => x.version).Select(x => x.path).FirstOrDefault();
+                if (fork == null) return;   // the fork isn't installed (only its patcher is)
                 stale = found.Where(x => x.version.Major < ForkMajor).Select(x => x.path).ToList();
             }
             catch (Exception e) { Log.LogWarning("Couldn't look for other copies of SkullEnemy.dll: " + e.Message); return; }
@@ -60,8 +62,16 @@ namespace SkullEnemyV81Fork.Preloader
             var field = fpts?.GetType("FixPluginTypesSerialization.FixPluginTypesSerializationPatcher")
                 ?.GetField("PluginPaths", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
             if (!(field?.GetValue(null) is List<string> paths)) return;   // FPTS not installed (or not loaded yet)
-            int removed = paths.RemoveAll(p => { try { return stale.Contains(Path.GetFullPath(p), StringComparer.OrdinalIgnoreCase); } catch (Exception) { return false; } });
-            if (removed > 0) Log.LogInfo($"The original SkullEnemy.dll is installed too: kept it out of FixPluginTypesSerialization's list ({removed}), so only the v81 fork's Skull loads.");
+            // Swapped, not removed: FPTS keeps its own count of this list's entries, and a shorter list made it throw and
+            // the game close (tried 2026-12-04). The fork's path twice is harmless: that file is already loaded.
+            int swapped = 0;
+            for (int i = 0; i < paths.Count; i++)
+            {
+                string full;
+                try { full = Path.GetFullPath(paths[i]); } catch (Exception) { continue; }
+                if (stale.Contains(full, StringComparer.OrdinalIgnoreCase)) { paths[i] = fork; swapped++; }
+            }
+            if (swapped > 0) Log.LogInfo($"The original SkullEnemy.dll is installed too: pointed FixPluginTypesSerialization at the v81 fork's instead ({swapped}), so only the fork's Skull loads.");
         }
     }
 }
