@@ -14,13 +14,21 @@ Other creators' Lethal Company mods, fixed to run on the current game version (v
 | [`CustomSounds/`](CustomSounds/) | [CustomSounds](https://thunderstore.io/c/lethal-company/p/Clementinise/CustomSounds/) 2.3.2 (deprecated) | Clementinise | CustomSounds v81 Fork 81.1.0 | The 2.3.2 code rebuilt from its released DLL (public source stops at 2.2.0) against v81 and the LCSoundTool v81 Fork; fixes a folder-listing bug; one bad sound file no longer stops the reload; cleaner logging; null-safe | 5 (only 2 are ever applied, as in 2.3.2) | [store](CustomSounds/thunderstore/README.md) | GPL-3.0 |
 | [`LethalExpansion/`](LethalExpansion/) | [LethalExpansion](https://thunderstore.io/c/lethal-company/p/HolographicWings/LethalExpansion/) 1.3.45 (deprecated) | HolographicWings | LethalExpansion v81 Fork 81.0.0 (GitHub release only) | Rebuilt from the 1.3.46 source against v81's DunGen and interior types, with a LethalSDK that has no editor tools and loads ahead of the original's; LethalSDK moons get v81's indoor hazard list so they can be landed on; patches that replaced whole game methods now let the game's own code run; drop ships get the rope v81 expects; all 48 settings kept, plus LethalConfig | 42 patches on 38 game methods | [store](LethalExpansion/thunderstore/README.md) | MIT |
 | [`LethalExpansion/Core/`](LethalExpansion/Core/) | [LethalExpansionCore](https://thunderstore.io/c/lethal-company/p/jockie/LethalExpansionCore/) 1.3.15 (deprecated) | jockie | LethalExpansionCore v81 Fork 81.0.0 (GitHub release only) | The 1.3.15 source rebuilt for v81 the same way, sharing that LethalSDK; switches off the newest LethalExpansion.dll; null-safe fire-exit fix | 19 patches on 18 methods | [store](LethalExpansion/Core/thunderstore/README.md) | MIT |
-| [`MirrorDecor/`](MirrorDecor/) | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 | quackandcheese | MirrorDecor v81 Patch 81.0.0 (a patch on top of the original; not tested yet) | Stops "Releasing render texture that is set as Camera.targetTexture!": the mirror prefab's camera no longer holds the mirror texture (only placed mirrors do), and a size change from the settings slider takes the texture off its cameras before releasing it | 1 (prefix on `MirrorDecor.Plugin.Resize`) plus a changed prefab camera | [store](MirrorDecor/thunderstore/README.md) | none given (patch ships only our code) |
-| [`MemeSoundboard/`](MemeSoundboard/) | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Flof | MemeSoundboard v81 Patch 81.0.0 (a patch on top of the original) | Gives the soundboard's empty terminal info page its text, which stopped DawnLib's `AssignTerminalPriorites` from throwing on every host; its two settings in LethalConfig | 0 (fixes LethalLib's shop entry at load) | [store](MemeSoundboard/thunderstore/README.md) | none given (patch ships only our code) |
 
 The patched-method counts were generated on 2026-12-02 from the DLL inside each folder's latest `dist/` zip, using a Mono.Cecil scan for Harmony attributes, manual `Harmony.Patch` calls and MonoMod hooks, then cross-checked against the source. Each folder's README has the full table.
 
 ## How they work with the originals
 A full fork keeps the original's BepInEx plugin ID with a higher version (81.x): if someone has both installed, BepInEx loads the fork and skips the original. Where a full re-upload isn't welcome on Thunderstore (Diversity), the fix is a patch that needs the original installed and changes nothing in its files: a BepInEx preloader patcher writes a fixed copy into the BepInEx cache and loads that instead.
+
+
+## Deprecated
+
+Moving into [Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer) 0.1.2 (not released yet), which carries both fixes; use that once it is out. The folders are kept in [`deprecated/`](deprecated/) for reference, and their releases stay up but get no updates.
+
+| Folder | Original | What it fixed |
+|---|---|---|
+| [`deprecated/MirrorDecor/`](deprecated/MirrorDecor/) | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 | "Releasing render texture that is set as Camera.targetTexture!" after going back to the main menu |
+| [`deprecated/MemeSoundboard/`](deprecated/MemeSoundboard/) | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Its empty terminal info page made DawnLib throw on every host |
 
 ## Repository layout
 

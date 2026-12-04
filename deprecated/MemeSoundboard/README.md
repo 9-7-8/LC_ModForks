@@ -1,3 +1,5 @@
+> **Deprecated (2026-12-04).** This fix is moving into [Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer) 0.1.2. Use that instead once it is released; this patch gets no more updates. If both are installed, the harmonizer skips its copy of the fix.
+
 > **This isn't our mod.** All credit goes to **Flof**, who made [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/). Please support the creator there.
 >
 > We only made this patch so MemeSoundboard works cleanly on Lethal Company **v81**, because the original hasn't been updated since 2023. It exists only so the mod keeps working. **We'll take this patch down straight away if Flof asks.**
