@@ -23,7 +23,7 @@ A full fork keeps the original's BepInEx plugin ID with a higher version (81.x):
 
 ## Deprecated
 
-Moving into [Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer) 0.1.2 (not released yet), which carries both fixes; use that once it is out. The folders are kept in [`deprecated/`](deprecated/) for reference, and their releases stay up but get no updates.
+Moved into [Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer/releases/tag/v0.1.2) 0.1.2, which carries both fixes; use that instead. The folders are kept in [`deprecated/`](deprecated/) for reference, and their releases stay up but get no updates.
 
 | Folder | Original | What it fixed |
 |---|---|---|
