@@ -1,0 +1,13 @@
+<base>
+    <tags>
+        <tag language="en-us" />
+    </tags>
+
+    <strings>
+        <!-- Vile Vending Machine v81 Fork. The first line is the plain one (shown when Coroner's SeriousDeathNotes is on). -->
+        <DeathEnemyVileVendingMachine text="Was grabbed and crushed by the Vile Vending Machine." />
+        <DeathEnemyVileVendingMachine text="Risked their life for a Company Cola. Lost." />
+        <DeathEnemyVileVendingMachine text="Is now available in cans." />
+        <DeathEnemyVileVendingMachine text="Fed the vending machine one item too many." />
+    </strings>
+</base>
