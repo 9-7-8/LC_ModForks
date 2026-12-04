@@ -1,0 +1,41 @@
+Blame Finder 0.1.1 report
+Written 2026-12-04 14:56:50, 4 min 23 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 6.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 1 distinct error, 1 time
+  In total: 1 error (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 6 DLLs in 0.1 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): HoarderBugUseItems.dll (loaded from BepInEx/cache/HoarderBugUseItemsV81Patch/D68473461DBC2F84/HoarderBugUseItems.dll).
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== No mod named: 1 distinct error, 1 time
+[1] [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectI…: 1 time, first seen while the ship was leaving 41 Experimentation at 14:56:17
+    Error from Unity's log: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:92] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      Unity.Netcode.NetworkLog.LogErrorServerLocal (captured)
+      Unity.Netcode.ServerLogMessage.Handle (captured)
+      Unity.Netcode.NetworkMessageManager.ReceiveMessage (captured)
+      Unity.Netcode.NetworkMessageManager.HandleMessage (captured)
+      Unity.Netcode.NetworkMessageManager.ProcessIncomingMessageQueue (captured)
+      Unity.Netcode.NetworkManager.NetworkUpdate (captured)
+      Unity.Netcode.NetworkUpdateLoop.RunNetworkUpdateStage (captured)
+      Unity.Netcode.NetworkUpdateLoop+NetworkEarlyUpdate+<>c.<CreateLoopSystem>b__0_0 (captured)
+
+PLUGINS (6)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  HoarderBugUseItems 1.0.0 (mattplays-HoarderBugUseItems) from mattplays-HoarderBugUseItems 1.0.3
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0

@@ -1,0 +1,62 @@
+DONE
+1 exceptions, 0 errors
+
+   14.3 s  OK   reached the main menu (LAN mode)
+   14.3 s  OK   Steam is off (LAN mode)
+   32.6 s  OK   joined the host at 127.0.0.1:7777 (attempts: 1)
+   32.6 s  OK   in the ship as player #1
+   82.1 s  OK   saw the ship land on 41 Experimentation
+  140.2 s  OK   client died on the moon
+  145.2 s  FAIL host still alive while the client spectates
+  172.4 s  OK   ship took off, back in orbit
+  187.4 s  OK   client alive again in orbit
+
+--- facts ---
+FACT game_version = 81
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 7419465
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 15150777
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 12
+FACT landed.scrap_on_moon_value = 377
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 19
+FACT landed.item_names = Apparatus x1, Cash register x1, clipboard x1, Cookie pan x1, Dust pan x2, Egg beater x1, Gift x1, Homemade flashbang x1, Key x5, Metal sheet x2, Sticky note x1, V-type engine x2
+FACT landed.enemies = 2
+FACT landed.credits = 60
+FACT collect.scrap_in_ship_seen_by_client = 
+FACT client_dead.spectating = nobody
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 15150777
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 12
+FACT before_leaving.scrap_on_moon_value = 369
+FACT before_leaving.scrap_in_ship = 0
+FACT before_leaving.items_total = 19
+FACT before_leaving.item_names = Apparatus x1, Body x1, Cash register x1, clipboard x1, Cookie pan x1, Dust pan x1, Egg beater x1, Gift x1, Homemade flashbang x1, Key x5, Metal sheet x2, Sticky note x1, V-type engine x2
+FACT before_leaving.enemies = 5
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 15150777
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 0
+FACT orbit_end.items_total = 2
+FACT orbit_end.item_names = clipboard x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)

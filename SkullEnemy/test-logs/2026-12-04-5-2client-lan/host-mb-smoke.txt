@@ -1,0 +1,80 @@
+DONE
+2 exceptions, 0 errors
+
+   13.6 s  OK   reached the main menu (LAN mode)
+   13.6 s  OK   Steam is off (LAN mode)
+   31.9 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   59.1 s  OK   the client joined (players connected: 2)
+  106.5 s  OK   landed on 41 Experimentation (interior built: True)
+  158.7 s  OK   kill tests: 1 kills, 0 didn't die
+  158.7 s  OK   found a scrap item to collect: Dust pan
+  163.7 s  OK   picked up Dust pan
+  170.7 s  FAIL dropped Dust pan in the ship (in ship: False)
+  197.8 s  OK   pulled the lever: ship took off, back in orbit
+  212.9 s  OK   both players alive in orbit (host's view)
+  214.9 s  OK   the client left
+
+--- facts ---
+FACT game_version = 81
+FACT orbit.unspawned_nested_network_objects = 
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 7419465
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 15150777
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 12
+FACT landed.scrap_on_moon_value = 377
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 19
+FACT landed.item_names = Apparatus x1, Cash register x1, clipboard x1, Cookie pan x1, Dust pan x2, Egg beater x1, Gift x1, Homemade flashbang x1, Key x5, Metal sheet x2, Sticky note x1, V-type engine x2
+FACT landed.enemies = 2
+FACT landed.credits = 60
+FACT collect.item = Dust pan
+FACT collect.value = 13
+FACT collect.held_by_host = True
+FACT collect.in_ship = False
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 15150777
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 0
+FACT before_leaving.scrap_on_moon_value = 0
+FACT before_leaving.scrap_in_ship = 0
+FACT before_leaving.items_total = 2
+FACT before_leaving.item_names = clipboard x1, Sticky note x1
+FACT before_leaving.enemies = 0
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 15150777
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 0
+FACT orbit_end.items_total = 2
+FACT orbit_end.item_names = clipboard x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- kill tests ---
+PLAYER near: on
+PLAYER put inside at (-7.5, -219.6, 56.4), 14.5 m from the enemy, in sight of it
+ALIVE skull: Skull for 6 s: moved 12.4 m, from (-15.9, -219.6, 44.6) to (-8.8, -217.9, 54.6); behaviour states 0; targeted a player: True
+KILL skull: Skull by destroy: died at (-8.8, -217.9, 54.6)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    no items
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[collecting] Exception: NullReferenceException: Object reference not set to an instance of an object
+    GameNetcodeStuff.PlayerControllerB+<GrabObject>d__427.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_00F1)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
