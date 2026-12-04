@@ -1,0 +1,28 @@
+Blame Finder 0.1.0 report
+Written 2026-12-04 14:21:09, 2 min 51 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 6.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No errors so far.
+  In total: 0 errors (0 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 6 DLLs in 0.1 s.
+  HoarderBugUseItems (mattplays-HoarderBugUseItems 1.0.3):
+    calls RoundManager.PlayRandomClip(AudioSource, AudioClip[], bool, float, int), which this game version doesn't have (used in HoarderBugUseItemPatch.ActivateWalkieTalkie)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+PLUGINS (6)
+  Blame Finder 0.1.0 (nine78.blamefinder) from BlameFinder
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  HoarderBugUseItems 1.0.0 (mattplays-HoarderBugUseItems) from mattplays-HoarderBugUseItems 1.0.3
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
