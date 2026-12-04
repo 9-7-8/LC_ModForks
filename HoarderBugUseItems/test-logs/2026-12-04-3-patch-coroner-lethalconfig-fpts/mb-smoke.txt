@@ -1,0 +1,26 @@
+DONE
+0 exceptions, 0 errors
+
+   14.8 s  OK   reached the main menu
+   38.4 s  OK   new save, in the ship
+   82.2 s  OK   landed on 41 Experimentation (interior built: True)
+  126.9 s  OK   kill tests: 0 kills, 0 didn't die
+  129.9 s  OK   died
+  157.7 s  OK   ship took off, back in orbit
+  177.7 s  OK   alive again in orbit
+
+--- kill tests ---
+PLAYER near: off
+HOLD walkie: Hoarding bug spawned at (-12.8, -219.5, 72.2) with Walkie-talkie: grabbed it
+    after 16 s: Hoarding bug alive, holds Walkie-talkie; player health 100, dead: False
+PLAYER near: on
+HOLD shotgun: Hoarding bug spawned at (-5.8, -219.5, 72.2) with Shotgun: grabbed it
+PLAYER put inside at (-9.4, -219.5, 74.6), 4.2 m from the enemy, in sight of it
+    after 20 s: Hoarding bug alive, holds Shotgun; player health 0, dead: True
+PLAYER at (9.3, 5.2, 1021.0), inside: False, health: 0, dead: True, cause of death: Gunshots, Coroner: AdvancedCauseOfDeath(DeathEnemyHoarderBugShotgun)
+HOLD shotgun 2: Hoarding bug spawned at (-31.2, -219.5, 78.6) with Shotgun: grabbed it
+PLAYER put inside at (-34.6, -219.5, 76.2), 4.2 m from the enemy, in sight of it
+    after 20 s: Hoarding bug alive, holds Shotgun; player health 0, dead: True
+PLAYER at (9.3, 5.2, 1021.0), inside: True, health: 0, dead: True, cause of death: Gunshots, Coroner: AdvancedCauseOfDeath(DeathEnemyHoarderBugShotgun)
+
+--- errors and exceptions ---
