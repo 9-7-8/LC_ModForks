@@ -79,5 +79,5 @@ Automated runs on v81, 2026-12-04, one PC (details and every run in [`TESTING.md
 - **Original alone:** its `Start` threw a `MissingMethodException` (`EnableEnemyMesh`), so the machine never placed itself.
 - **Fork alone:** 0 errors; it spawned inside and placed itself at the main entrance.
 - **With VoodooEnemy's patch, Coroner, LethalConfig and FixPluginTypesSerialization:** 0 errors; all 22 settings in LethalConfig.
-- **Two clients over LAN** (one PC): both sides load the fork with no error from it.
+- **Two clients over LAN** (one PC): both sides load the fork, and the host's machine places itself at the main entrance, with no error from the fork on either side.
 - Not yet: trading and the grab (the automated test can't hand it an item), so Coroner's line for the grab hasn't been seen; any human play, or two real players.
