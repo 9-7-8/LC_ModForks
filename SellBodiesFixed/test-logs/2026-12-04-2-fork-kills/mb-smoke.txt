@@ -1,0 +1,213 @@
+DONE
+0 exceptions, 90 errors
+
+   15.1 s  OK   reached the main menu
+   38.5 s  OK   new save, in the ship
+   81.9 s  OK   landed on 41 Experimentation (interior built: True)
+  151.4 s  OK   kill tests: 4 kills, 0 didn't die
+  154.4 s  OK   died
+  185.8 s  OK   ship took off, back in orbit
+  205.9 s  OK   alive again in orbit
+
+--- kill tests ---
+KILL hoarder: Hoarding bug by player: died at (-10.6, -219.6, 79.2)
+    enemy: hidden at -10000 after 3.7 s; still there at the end, at (-10000.0, -10000.0, -10000.0)
+    credits: 60 -> 60
+    item Dead Hoarder Bug (66) appeared after 3.7 s, now at (-10.6, -219.6, 79.2): 0.0 m from where it died
+KILL thumper: Crawler by player: died at (-12.5, -213.3, 81.8)
+    enemy: hidden at -10000 after 3.7 s; still there at the end, at (-10000.0, -10000.0, -10000.0)
+    credits: 60 -> 60
+    item Dead Thumper (135) appeared after 3.7 s, now at (-12.5, -213.4, 81.8): 0.0 m from where it died
+KILL spider: Bunker Spider by player: died at (-7.0, -213.3, 84.9)
+    enemy: hidden at -10000 after 3.7 s; still there at the end, at (-10000.0, -10000.0, -10000.0)
+    credits: 60 -> 60
+    item Dead Bunker Spider (76) appeared after 3.7 s, now at (-7.0, -213.4, 84.9): 0.0 m from where it died
+KILL nutcracker: Nutcracker by player: died at (19.5, -213.3, 84.9)
+    enemy: hidden at -10000 after 3.7 s; still there at the end, at (-10000.0, -10000.0, -10000.0)
+    credits: 60 -> 60
+    item Shotgun (61) appeared after 0.0 s, now at (19.5, -213.2, 84.9): 0.1 m from where it died
+    item Ammo (0) appeared after 0.9 s, now at (20.2, -213.2, 85.2): 0.8 m from where it died
+    item Ammo (0) appeared after 0.9 s, now at (19.4, -213.2, 84.7): 0.2 m from where it died
+    item Dead Nutcracker (132) appeared after 3.7 s, now at (19.5, -213.4, 84.9): 0.1 m from where it died
+
+--- errors and exceptions ---
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: "CalculatePolygonPath" can only be called on an active agent that has been placed on a NavMesh.
+    
+[landing] Error: "CalculatePolygonPath" can only be called on an active agent that has been placed on a NavMesh.
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[landing] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    
+[on the moon] Error: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    

@@ -37,7 +37,7 @@ Killed enemies leave a body (or a mask for Masked, a shotgun plus a body for Nut
 **Checked and left as they are:**
 - *Unused assets:* none. Every object in the bundle is reachable from the 33 assets the code loads by path (confetti prefab and its two sounds, Gameboy, 3 cartridges, 26 bodies), counting any reference from one object to another.
 - *Sounds:* 4 short clips (0.3 to 3.9 s, 0.1 MB in all), Vorbis, "decompress on load": the right setting for short sounds that play often. Changing it would save almost nothing.
-- *Videos:* the two cartridge videos (1280x720, 21.8 and 9.9 MB) are streamed by the video player; LZ4 can't shrink compressed video, so those chunks are stored as they are.
+- *Videos:* the two cartridge videos (1280x720, 21.8 and 9.9 MB) are streamed by the video player; LZ4 can't shrink compressed video, so those chunks stay about the same size (still LZ4 chunks: Unity refused a bundle with chunks stored uncompressed).
 - *Shaders:* 3 (3.2 MB), needed by the materials.
 
 Unchanged: every setting's name, section, default and value; the GUID, plugin name and assembly name; every mesh, material, prefab, Item, sound and video in the bundle (`tools/verify_bundle.py` checks every non-texture object is byte for byte the original's); all gameplay code.
