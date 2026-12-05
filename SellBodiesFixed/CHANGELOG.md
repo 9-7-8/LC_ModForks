@@ -1,7 +1,7 @@
 # Changelog
 
 ## 81.0.1 (2026-12-04)
-- **Fix: big flat black planes on screen near a Strange Device (the Gameboy).** Its materials, and its cartridges', are the only ones in the mod with HDRP clear coat; with one in the ship, both players saw black planes over the scrap. Clear coat is now turned off on those materials when the mod loads (the second, glossy reflection layer goes; colours, textures and the glow stay). Same in the original 1.14.1 bundle, so not caused by the lighter textures.
+- **Fix: big flat black planes on screen near a Strange Device (the Gameboy) and possibly some bodies.** 81.0.0's lighter bundle broke 26 meshes: Unity keeps their vertex data in the same data file as the textures, and the rebuild of that file kept only the textures, so those meshes read texture bytes as vertices (the Gameboy's body had 4,251 of 6,673 normals broken). Each mesh's vertex data is now copied over unchanged, and the bundle check compares every mesh's vertices with the original's.
 
 ## 81.0.0 (2026-12-04, GitHub pre-release)
 First fork of Entity378's SellBodiesFixed 1.14.1, rebuilt from its MIT source (commit 3b5ad8f), to make it lighter. Same gameplay, items and settings.

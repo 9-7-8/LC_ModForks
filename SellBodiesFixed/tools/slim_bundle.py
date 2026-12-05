@@ -7,7 +7,7 @@ Makes the Sell Bodies v81 Fork's lighter copy of SellBodiesFixed 1.14.1's asset 
   (BaboonHawkBodyBase) is resized and re-encoded in its own format (DXT5).
 - the one uncompressed texture (StingrayBodyNormal, RGBA32 874x893, 4.2 MB) becomes DXT5 512x512 with a full mip
   chain, like the other bodies' normal maps.
-- the texture data file inside the bundle (.resS) is rebuilt with only the data the textures use.
+- the texture data file inside the bundle (.resS) is rebuilt with only the data the textures use, plus every mesh's vertex data, copied unchanged.
 - the bundle is written with LZ4HC chunk compression (128 KB chunks, as Unity writes them) instead of LZMA, so Unity reads it from disk in small chunks
   instead of unpacking all of it into memory.
 Every other object (meshes, materials, prefabs, Items, sounds, videos, shaders) is copied unchanged.
@@ -122,6 +122,27 @@ def main(src, dst):
             report.append(f"{tex.m_Name}: {before[0]}x{before[1]} {before[2]} mips {before[3]} {before[4]/1e6:.2f} MB"
                           f" -> {after[0]}x{after[1]} {after[2]} mips {after[3]} {after[4]/1e6:.2f} MB")
     old = bundle.files[ress_name]
+    # Meshes keep their vertex data in the same .resS (26 in this bundle). Copy each one's bytes unchanged into the
+    # rebuilt file and point it at the new offset; without this they read texture bytes as vertices (81.0.0 bug:
+    # broken normals on the Gameboy's body drew big black planes on screen, 2026-12-04).
+    old_bytes = bytes(old.bytes)
+    meshes = 0
+    for obj in env.objects:
+        if obj.type.name != "Mesh":
+            continue
+        mesh = obj.read()
+        sd = mesh.m_StreamData
+        if not sd.size:
+            continue
+        assert sd.path.endswith(ress_name), (mesh.m_Name, sd.path)
+        data = old_bytes[sd.offset:sd.offset + sd.size]
+        assert len(data) == sd.size, mesh.m_Name
+        new_ress += b"\0" * (-len(new_ress) % 16)
+        sd.offset = len(new_ress)
+        new_ress += data
+        mesh.save()
+        meshes += 1
+    report.append(f"{meshes} meshes' vertex data copied unchanged")
     reader = EndianBinaryReader(bytes(new_ress))
     reader.flags = old.flags
     bundle.files[ress_name] = reader
