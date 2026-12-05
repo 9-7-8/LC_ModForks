@@ -103,7 +103,7 @@ public class Plugin : BaseUnityPlugin
 
     private const string PLUGIN_GUID = "CustomSounds";
     private const string PLUGIN_NAME = "Custom Sounds v81 Fork";
-    private const string PLUGIN_VERSION = "81.1.0";
+    private const string PLUGIN_VERSION = "81.2.0";
 
     public static Plugin Instance;
 

@@ -8,7 +8,7 @@
         <TargetFramework>netstandard2.1</TargetFramework>
         <AssemblyName>CustomSounds</AssemblyName>
         <RootNamespace>CustomSounds</RootNamespace>
-        <Version>81.1.0</Version>
+        <Version>81.2.0</Version>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
         <LangVersion>latest</LangVersion>
         <DebugType>embedded</DebugType>

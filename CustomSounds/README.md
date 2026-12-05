@@ -44,6 +44,7 @@ This page is for developers and modders: what the mod does, how it works, which 
 | **Cleaner log.** Messages go through a BepInEx log source named `CustomSounds` instead of Unity's `Debug.Log`; the per-file path lines are gone. | Log spam and unlabelled lines. | `Plugin`, `MenuPatcher` |
 | **Null-safe and language-independent.** Null checks on the network prefab, the main-menu Host button text and the terminal text; `ToLowerInvariant`, ordinal comparisons and invariant number parsing. | Exceptions when a menu object is missing; culture-dependent text handling (for example Turkish `I`). | `MenuPatcher.ChangeHostButtonFromMainMenu`, `NetworkObjectManager.Init`, `TerminalParsePlayerSentencePatch.Prefix`, `Plugin.ParseSoundFileName` |
 | **`AudioNetworkHandler.Instance` is set** on spawn and cleared on despawn. | 2.3.2 declared it but never set it. | `AudioNetworkHandler.OnNetworkSpawn/OnNetworkDespawn` |
+| **(81.2.0) A small preloader keeps old bundled copies out.** Some 2024 sound packs (for example SCP-087-B Death Music Replacement) ship their own old `CustomSounds.dll` next to their sounds. Before any plugin loads, the preloader points FixPluginTypesSerialization's DLL list at the fork's file instead of each old copy and loads the fork's `CustomSounds.dll` first, then logs each copy it ignores. | All copies share the assembly name `CustomSounds`, and .NET keeps only one assembly by that name: whichever file loads first wins, so an old copy could run instead of the fork. Same trap as the SkullEnemy fork's. | `preloader/Preloader.cs` (shipped in `BepInEx/patchers/CustomSoundsV81Fork/`) |
 
 Same features, same terminal commands, same folder and file-name rules as 2.3.2.
 
@@ -116,7 +117,7 @@ All runs so far are **our own automated checks** with **one player** (the host o
 - Not tested: multiplayer, listening by ear, the terminal commands, packs other than the three in the runs, Linux/Mac/Steam Deck.
 
 ## If you have the original installed too
-This fork keeps the original's plugin ID (`CustomSounds`) and file name (`CustomSounds.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every sound pack that depends on the original keeps working.
+This fork keeps the original's plugin ID (`CustomSounds`) and file name (`CustomSounds.dll`), with a higher version (81.x). BepInEx loads the fork and skips the original, and every sound pack that depends on the original keeps working. The same goes for sound packs that bundle their own old copy of `CustomSounds.dll`: from 81.2.0 the fork's preloader makes sure the fork's file is the one the game uses (look for "Ignoring an old copy of CustomSounds.dll" in the log).
 
 ## Licence and credits
 CustomSounds is by **Clementinise** (tester credited in the original: Luukex), under **GPL-3.0** (`LICENSE`); this fork's changes are GPL-3.0 too. The original README, with the sound-pack folder layout for pack creators, is kept verbatim in [`thunderstore/ORIGINAL-README.md`](thunderstore/ORIGINAL-README.md). LCSoundTool is by no00ob (MIT).
