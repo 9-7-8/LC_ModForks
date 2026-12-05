@@ -161,6 +161,9 @@ namespace CleaningCompany.Misc
         // blacklist
         public string BLACKLISTED { get; set; }
 
+        // v81 fork: a way to turn the Gameboy Easter egg off (on by default; the user's call, 2026-12-05)
+        public bool EASTER_EGG { get; set; }
+
         public PluginConfig(ConfigFile cfg)
         {
             configFile = cfg;
@@ -317,6 +320,11 @@ namespace CleaningCompany.Misc
             BODY_SPAWN_DELAY = ConfigEntry("Misc", "Body Spawn Delay", 4.0f, "Indicates the time it takes for the enemy's body/drop to become collectible");
 
             BLACKLISTED = ConfigEntry("Blacklist", "Blacklist", "", "");
+
+            EASTER_EGG = ConfigEntry("Easter Egg", "Enable Gameboy Easter Egg", true,
+                "On (the default, as Entity378 made it): the Strange Device (a Gameboy) is sold in the store, and about 1 kill in 150 drops a video cartridge instead of a body. " +
+                "Off: the Strange Device isn't sold and every kill drops its body; Gameboys and cartridges already in a save stay and still work. " +
+                "Entity378 asked for the Easter egg not to be made optional; this setting is only in the v81 fork, and it stays on unless you turn it off. Needs a restart.");
         }
     }
 }
