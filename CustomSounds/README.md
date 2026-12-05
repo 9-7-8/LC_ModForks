@@ -93,7 +93,7 @@ All runs so far are **our own automated checks** with **one player** (the host o
 
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_ModForks/CustomSounds/test-logs/HOW-TO-TEST.html).
 
-<details><summary>Every test run (10, from TESTING.md)</summary>
+<details><summary>Every test run (11, from TESTING.md)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -107,6 +107,7 @@ All runs so far are **our own automated checks** with **one player** (the host o
 | 2026-12-01 | 81.1.0 | v81 | 1 | DIO_Thumper, AAAAAGHH, JesterFree | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; 15 loaded, 13 replaced, 0 errors |
 | 2026-12-01 | 81.1.0 | v81 | 1 | None | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | 6/6; no errors from these mods; 1 NullReferenceException from the game's own settings loader (also seen in runs without them) |
 | 2026-12-05 | 81.2.0 | v81 | 1 | SCP-087-B Death Music Replacement 1.1.0 (bundles an old CustomSounds.dll) | Smoke test (menu, new save, land on Experimentation, die, ship leaves, back in orbit), log read | The preloader ignored the bundled old CustomSounds.dll and the fork loaded; its 3 death-music sounds replaced; 6/6; 0 errors ([log](test-logs/2026-12-05-81.2.0-with-scp087b/)) |
+| 2026-12-05 | 81.2.0 | v81 | 1 | LCSoundTool v81 Fork 81.1.0, SCP-087-B Death Music Replacement 1.1.0 (bundles an old CustomSounds.dll), CreepyGirl, the Modpack Builder core set, Haunted Harpist, The Rolling Chair, SCP-999, EverythingCanDieAlternative | Smoke test with kill steps (menu, new save, land on Experimentation, 5 enemy kills, die, ship leaves, back in orbit), Blame Finder, log read | 7/7; the old bundled copy ignored; 8 sounds replaced (3 + 5), 0 errors |
 
 </details>
 
