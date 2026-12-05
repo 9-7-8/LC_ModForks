@@ -1,0 +1,25 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 07:30:14, 2 min 30 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 4.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No errors so far.
+  In total: 0 errors (0 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 5 DLLs in 0.0 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): CustomSounds.dll (loaded from BepInEx/plugins/9_7_8-CustomSounds_v81_Fork/CustomSounds_v81_Fork/CustomSounds.dll).
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+PLUGINS (4)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Custom Sounds v81 Fork 81.2.0 (CustomSounds) from 9_7_8-CustomSounds_v81_Fork 81.2.0
+  LC Sound Tool v81 Fork 81.1.0 (LCSoundTool) from 9_7_8-LCSoundTool_v81_Fork 81.1.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
