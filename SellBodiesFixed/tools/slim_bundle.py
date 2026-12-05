@@ -8,13 +8,15 @@ Makes the Sell Bodies v81 Fork's lighter copy of SellBodiesFixed 1.14.1's asset 
 - the one uncompressed texture (StingrayBodyNormal, RGBA32 874x893, 4.2 MB) becomes DXT5 512x512 with a full mip
   chain, like the other bodies' normal maps.
 - the texture data file inside the bundle (.resS) is rebuilt with only the data the textures use.
-- the bundle is written with LZ4HC chunk compression instead of LZMA, so Unity reads it from disk in small chunks
+- the bundle is written with LZ4HC chunk compression (128 KB chunks, as Unity writes them) instead of LZMA, so Unity reads it from disk in small chunks
   instead of unpacking all of it into memory.
 Every other object (meshes, materials, prefabs, Items, sounds, videos, shaders) is copied unchanged.
 Needs UnityPy (1.25.x), Pillow and etcpak.
 """
-import io, sys
+import sys
+import lz4.block
 import UnityPy
+from UnityPy.helpers import CompressionHelper
 from PIL import Image
 from UnityPy.enums import TextureFormat as TF
 from UnityPy.export import Texture2DConverter
@@ -22,6 +24,7 @@ from UnityPy.streams import EndianBinaryReader
 
 BLOCK_BYTES = {TF.DXT1: 8, TF.DXT5: 16, TF.BC7: 16}
 TARGET = 1024          # largest texture side kept
+CHUNK = 128 * 1024    # Unity's LZ4 chunk size
 NORMAL_TARGET = 512    # the uncompressed normal map's new size (the other bodies' normal maps are 256-1024)
 
 
@@ -49,6 +52,19 @@ def encode_chain(img, fmt, mips):
         out += data
         w, h = max(1, w // 2), max(1, h // 2)
     return out
+
+
+def unity_style_chunks(data, block_info_flag):
+    """LZ4HC in 128 KB chunks, every chunk compressed (even when that makes it a little bigger), flag 3, like Unity."""
+    assert block_info_flag == 3
+    out, info = bytearray(), []
+    for p in range(0, len(data), CHUNK):
+        part = bytes(data[p:p + CHUNK])
+        packed = lz4.block.compress(part, mode="high_compression", compression=9, store_size=False)
+        assert lz4.block.decompress(packed, uncompressed_size=len(part)) == part
+        out += packed
+        info.append((len(part), len(packed), 3))
+    return bytes(out), info
 
 
 def full_mips(w, h):
@@ -110,9 +126,11 @@ def main(src, dst):
     reader.flags = old.flags
     bundle.files[ress_name] = reader
     # 0x243 = LZ4HC directory + combined block/directory info + 16-byte padding (the original's layout flags);
-    # 0x43 = LZ4HC data chunks of 128 KB, marked streamed as Unity marks them (a chunk LZ4 cannot shrink, such as most
-    # of the video data, is stored as is); Unity decompresses LZ4 and LZ4HC the same way, chunk by chunk
-    out = bundle.save(packer=(0x243, 0x43))
+    # data in LZ4HC chunks of 128 KB, every one compressed and flagged 3, exactly as Unity's own LZ4HC bundles are
+    # (checked against several in a real pack). UnityPy would store a chunk LZ4 can't shrink as is, flagged 0 (or 0x40):
+    # Unity 2022 refused such a bundle ("Failed to decompress data for the AssetBundle", game run 2026-12-04).
+    CompressionHelper.chunk_based_compress = unity_style_chunks
+    out = bundle.save(packer=(0x243, 3))
     open(dst, "wb").write(out)
     print("\n".join(report))
     print(f"changed {len(report)} textures; texture data {old.Length/1e6:.1f} MB -> {len(new_ress)/1e6:.1f} MB;"
