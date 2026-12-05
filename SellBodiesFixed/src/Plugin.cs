@@ -18,7 +18,7 @@ namespace SellBodies
         readonly Harmony harmony = new Harmony(GUID);
         const string GUID = "Entity378.sellbodies";
         const string NAME = "Sell Bodies";
-        const string VERSION = "81.1.0";
+        const string VERSION = "81.1.1";
 
         static string bodiesRoot = "Assets/LethalCompany/SellBodies/Items/";
         static string mainRoot = "Assets/LethalCompany/SellBodies/";

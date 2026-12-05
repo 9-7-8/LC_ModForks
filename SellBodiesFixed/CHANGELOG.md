@@ -1,5 +1,8 @@
 # Changelog
 
+## 81.1.1 (2026-12-05)
+- **The Glitched cartridge's "Insert URL" box in the game's terminal style.** The original drew it with Unity's default box and font; it's now a near-black panel with an orange border, in the ship terminal's own font, with `PASTE : [CTRL+V]  SAVE : [ENTER]  CANCEL : [ESC]` hints. Same behaviour: type or paste a URL, Enter saves it (only if something was typed), Esc cancels. If the cartridge goes away while the box is open, the box now closes and you get your controls back (before, you were left unable to look around).
+
 ## 81.1.0 (2026-12-05)
 - **New setting: Easter Egg > Enable Gameboy Easter Egg (on by default).** Off: the Strange Device (Gameboy) isn't sold and every kill drops its body (no cartridge instead, 1 kill in 150). Gameboys and cartridges already in a save stay and still work; the Gameboy stays registered, so every mod's items keep their place in the item list that saves use. Entity378 asked for the Easter egg not to be made optional; this setting is only in the fork, and it stays on unless you turn it off.
 - **Fix: cartridge names with square brackets.** "Cartridge [Glitched]" and the other two are now "Cartridge (Glitched)" and so on: square brackets can't be in a BepInEx config key, so mods that make a setting per scrap item (Mirage) failed on all three, with a warning at every start.

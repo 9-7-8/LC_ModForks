@@ -1,6 +1,6 @@
 {
     "name": "SellBodiesFixed_v81_Fork",
-    "version_number": "81.1.0",
+    "version_number": "81.1.1",
     "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/SellBodiesFixed",
     "description": "Entity378's Sell Bodies, with a much lighter asset bundle: less memory and a faster start, same gameplay. Removed at once if the creator asks.",
     "dependencies": [
