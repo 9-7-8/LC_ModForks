@@ -1,6 +1,6 @@
 # Changelog
 
-## 81.0.0 (2026-12-04, not released yet)
+## 81.0.0 (2026-12-04, GitHub pre-release)
 First fork of Entity378's SellBodiesFixed 1.14.1, rebuilt from its MIT source (commit 3b5ad8f), to make it lighter. Same gameplay, items and settings.
 - **Asset bundle in LZ4 instead of LZMA.** Unity can't read part of an LZMA bundle, so the original's was unpacked whole (about 200 MB) into memory at startup; the fork's is read from disk in 128 KB pieces, only when something is needed.
 - **Textures above 1024x1024 brought down to 1024x1024** (29 of them: the top mip level dropped, the rest copied byte for byte; one without mips re-encoded). The one uncompressed texture (the Backwater Gunkfish body's normal map, 4.2 MB) is now DXT5 512x512, like the other bodies' normal maps. Texture data: 167.6 MB → 67.2 MB.
