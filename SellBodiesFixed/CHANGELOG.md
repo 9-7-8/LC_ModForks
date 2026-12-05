@@ -1,5 +1,8 @@
 # Changelog
 
+## 81.0.1 (2026-12-04)
+- **Fix: big flat black planes on screen near a Strange Device (the Gameboy).** Its materials, and its cartridges', are the only ones in the mod with HDRP clear coat; with one in the ship, both players saw black planes over the scrap. Clear coat is now turned off on those materials when the mod loads (the second, glossy reflection layer goes; colours, textures and the glow stay). Same in the original 1.14.1 bundle, so not caused by the lighter textures.
+
 ## 81.0.0 (2026-12-04, GitHub pre-release)
 First fork of Entity378's SellBodiesFixed 1.14.1, rebuilt from its MIT source (commit 3b5ad8f), to make it lighter. Same gameplay, items and settings.
 - **Asset bundle in LZ4 instead of LZMA.** Unity can't read part of an LZMA bundle, so the original's was unpacked whole (about 200 MB) into memory at startup; the fork's is read from disk in 128 KB pieces, only when something is needed.
