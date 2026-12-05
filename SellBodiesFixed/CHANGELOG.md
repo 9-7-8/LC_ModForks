@@ -1,5 +1,9 @@
 # Changelog
 
+## 81.1.0 (2026-12-05)
+- **New setting: Easter Egg > Enable Gameboy Easter Egg (on by default).** Off: the Strange Device (Gameboy) isn't sold and every kill drops its body (no cartridge instead, 1 kill in 150). Gameboys and cartridges already in a save stay and still work; the Gameboy stays registered, so every mod's items keep their place in the item list that saves use. Entity378 asked for the Easter egg not to be made optional; this setting is only in the fork, and it stays on unless you turn it off.
+- **Fix: cartridge names with square brackets.** "Cartridge [Glitched]" and the other two are now "Cartridge (Glitched)" and so on: square brackets can't be in a BepInEx config key, so mods that make a setting per scrap item (Mirage) failed on all three, with a warning at every start.
+
 ## 81.0.1 (2026-12-04)
 - **Fix: big flat black planes on screen near a Strange Device (the Gameboy) and possibly some bodies.** 81.0.0's lighter bundle broke 26 meshes: Unity keeps their vertex data in the same data file as the textures, and the rebuild of that file kept only the textures, so those meshes read texture bytes as vertices (the Gameboy's body had 4,251 of 6,673 normals broken). Each mesh's vertex data is now copied over unchanged, and the bundle check compares every mesh's vertices with the original's.
 

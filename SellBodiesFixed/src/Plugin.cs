@@ -18,7 +18,7 @@ namespace SellBodies
         readonly Harmony harmony = new Harmony(GUID);
         const string GUID = "Entity378.sellbodies";
         const string NAME = "Sell Bodies";
-        const string VERSION = "81.0.1";
+        const string VERSION = "81.1.0";
 
         static string bodiesRoot = "Assets/LethalCompany/SellBodies/Items/";
         static string mainRoot = "Assets/LethalCompany/SellBodies/";
@@ -116,6 +116,8 @@ namespace SellBodies
             Gameboy = bundle.LoadAsset<Item>(mainRoot + "Gameboy/Gameboy.asset");
             Utilities.FixMixerGroups(Gameboy.spawnPrefab);
             NetworkPrefabs.RegisterNetworkPrefab(Gameboy.spawnPrefab);
+            // Registered as a shop item even with the Easter egg off, so every mod's items keep their place in the game's
+            // item list (saves store items by that place); with it off, TerminalPatch takes it out of the store.
             Items.RegisterShopItem(Gameboy, 20);
 
             GameboyCartridges = new Item[]
@@ -127,6 +129,9 @@ namespace SellBodies
 
             foreach (Item cartridge in GameboyCartridges)
             {
+                // v81 fork: "Cartridge [Glitched]" -> "Cartridge (Glitched)". Square brackets can't be in a BepInEx config
+                // key, so mods that make a setting per scrap item (Mirage) failed on all three with a warning.
+                cartridge.itemName = cartridge.itemName.Replace('[', '(').Replace(']', ')');
                 Utilities.FixMixerGroups(cartridge.spawnPrefab);
                 NetworkPrefabs.RegisterNetworkPrefab(cartridge.spawnPrefab);
                 Items.RegisterItem(cartridge);

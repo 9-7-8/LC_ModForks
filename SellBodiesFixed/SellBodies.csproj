@@ -11,7 +11,7 @@
         <RootNamespace>SellBodies</RootNamespace>
         <Product>SellBodies</Product>
         <Description>Entity378's Sell Bodies (SellBodiesFixed), rebuilt lighter for Lethal Company v81.</Description>
-        <Version>81.0.1</Version>
+        <Version>81.1.0</Version>
         <Company>Entity378</Company>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>

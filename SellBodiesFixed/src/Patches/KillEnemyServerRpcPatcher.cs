@@ -25,7 +25,7 @@ namespace SellBodies.Patches
             Vector3 propBodyPos = __instance.transform.position;
             Quaternion propBodyRot = __instance.transform.rotation;
 
-            if (Random.Range(0, 150) == 78)
+            if (Plugin.cfg.EASTER_EGG && Random.Range(0, 150) == 78)   // v81 fork: the Easter egg setting
             {
                 __instance.StartCoroutine(SpawnEE(__instance, name, propBodyPos, propBodyRot));
                 return;
