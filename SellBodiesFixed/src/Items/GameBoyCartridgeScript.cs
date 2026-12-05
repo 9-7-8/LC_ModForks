@@ -9,7 +9,6 @@ public class GameBoyCartridgeScript : GrabbableObject
     public bool isURLCartridge = false;
 
     private bool isEnteringURL = false;
-    private string urlInput = "";
 
     public override void Start()
     {
@@ -26,35 +25,12 @@ public class GameBoyCartridgeScript : GrabbableObject
         }
     }
 
-    private void OnGUI()
-    {
-        if (!isEnteringURL) return;
-
-        float width = 500f;
-        float height = 30f;
-        float x = (Screen.width - width) / 2f;
-        float y = (Screen.height - height) / 2f;
-
-        GUI.Box(new Rect(x - 10, y - 40, width + 20, height + 60), "Insert URL");
-        GUI.SetNextControlName("URLField");
-        urlInput = GUI.TextField(new Rect(x, y, width, height), urlInput);
-        GUI.FocusControl("URLField");
-
-        if (Event.current.isKey && Event.current.keyCode == KeyCode.Return && urlInput.Length > 0)
-        {
-            URL = urlInput;
-            CloseURLInput();
-        }
-        else if (Event.current.isKey && Event.current.keyCode == KeyCode.Escape)
-        {
-            CloseURLInput();
-        }
-    }
-
+    // v81 fork: the box is drawn by UrlInputPanel in the game's terminal style; the original drew it with IMGUI
+    // (OnGUI), in Unity's default skin and font. Same keys and the same result.
     private void OpenURLInput()
     {
         isEnteringURL = true;
-        urlInput = URL ?? "";
+        UrlInputPanel.Open(URL ?? "", text => URL = text, CloseURLInput);
         playerHeldBy.isTypingChat = true;
         playerHeldBy.disableLookInput = true;
         Cursor.visible = true;
@@ -63,8 +39,9 @@ public class GameBoyCartridgeScript : GrabbableObject
 
     private void CloseURLInput()
     {
+        if (!isEnteringURL) return;
         isEnteringURL = false;
-        urlInput = "";
+        UrlInputPanel.Close();
         if (playerHeldBy != null)
         {
             playerHeldBy.isTypingChat = false;
@@ -72,5 +49,12 @@ public class GameBoyCartridgeScript : GrabbableObject
         }
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    // v81 fork: if the cartridge goes away with the box open, close it and give the player back their controls
+    public override void OnDestroy()
+    {
+        CloseURLInput();
+        base.OnDestroy();
     }
 }
