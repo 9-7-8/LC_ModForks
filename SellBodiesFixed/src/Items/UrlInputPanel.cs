@@ -100,7 +100,8 @@ internal class UrlInputPanel : MonoBehaviour
         var p = go.AddComponent<UrlInputPanel>();
         // the black panel over the 3D view, then a 2 px orange frame drawn as four edges (a filled orange panel under a
         // see-through black one would tint the whole box orange)
-        var inner = Panel(go.transform, "Inner", new Color(0, 0, 0, 0.88f), new Vector2(1000, 220));
+        // opaque: at 0.88 the game drew it almost see-through (screenshot 2026-12-05), not the stylebook's near-black panel
+        var inner = Panel(go.transform, "Inner", new Color(0, 0, 0, 1f), new Vector2(1000, 220));
         Edge(inner.transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 2));   // top
         Edge(inner.transform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 2));   // bottom
         Edge(inner.transform, new Vector2(0, 0), new Vector2(0, 1), new Vector2(2, 0));   // left
