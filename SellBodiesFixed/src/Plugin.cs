@@ -125,10 +125,8 @@ namespace SellBodies
                 bundle.LoadAsset<Item>(mainRoot + "Gameboy/CartridgeURL/CartridgeURL.asset")
             };
 
-            RemoveClearCoat(Gameboy.spawnPrefab);
             foreach (Item cartridge in GameboyCartridges)
             {
-                RemoveClearCoat(cartridge.spawnPrefab);
                 Utilities.FixMixerGroups(cartridge.spawnPrefab);
                 NetworkPrefabs.RegisterNetworkPrefab(cartridge.spawnPrefab);
                 Items.RegisterItem(cartridge);
@@ -140,29 +138,6 @@ namespace SellBodies
 
             harmony.PatchAll();
             Logger.LogInfo($"Sell Bodies is patched! {BodySpawns.Count} enemies drop a body.");
-        }
-
-        // The Gameboy (Strange Device) and its cartridges are the only HDRP/Lit materials in the bundle with clear coat
-        // (_CoatMask 0.55-0.7; the glass screen is transparent, smoothness 0.95). With one of them in the ship, both
-        // players saw large flat black planes over the screen near scrap (2026-12-04, friends pack; hiding the
-        // Strange Device's renderers cleared it). Clear coat adds a second reflection layer to HDRP's screen-space
-        // passes; turning it off removes that layer and leaves the rest of the material as it was.
-        void RemoveClearCoat(GameObject prefab)
-        {
-            if (prefab == null) return;
-            var done = new HashSet<Material>();
-            foreach (Renderer r in prefab.GetComponentsInChildren<Renderer>(true))
-            {
-                foreach (Material m in r.sharedMaterials)
-                {
-                    if (m == null || !done.Add(m)) continue;
-                    bool coat = m.IsKeywordEnabled("_MATERIAL_FEATURE_CLEAR_COAT") || (m.HasProperty("_CoatMask") && m.GetFloat("_CoatMask") > 0f);
-                    if (!coat) continue;
-                    if (m.HasProperty("_CoatMask")) m.SetFloat("_CoatMask", 0f);
-                    m.DisableKeyword("_MATERIAL_FEATURE_CLEAR_COAT");
-                    Logger.LogDebug($"Clear coat turned off on {m.name} ({prefab.name})");
-                }
-            }
         }
 
         void ApplyConfig()

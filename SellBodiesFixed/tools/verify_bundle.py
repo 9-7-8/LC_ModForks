@@ -61,10 +61,17 @@ for pid, o in oa.items():
             pic.paste(img.resize((side, side)), (side + 16, 0))
             os.makedirs(sys.argv[3], exist_ok=True)
             pic.convert("RGB").resize((1040, 512)).save(os.path.join(sys.argv[3], f"{t.m_Name}.png"))
+    elif o.type.name == "Mesh":
+        # a mesh's vertex data may sit in the .resS (its offset there changes): compare the mesh itself
+        ma, mb = o.read(), n.read()
+        if ma.export() != mb.export():
+            problems.append(f"Mesh {ma.m_Name} ({pid}): vertex data differs")
+        else:
+            same += 1
     elif o.get_raw_data() == n.get_raw_data():
         same += 1
     else:
         problems.append(f"{o.type.name} {pid} changed")
-print(f"{same} non-texture objects byte-identical, {textures} textures checked")
+print(f"{same} non-texture objects the same (meshes compared by their vertex data), {textures} textures checked")
 print("PROBLEMS:\n  " + "\n  ".join(problems) if problems else "OK: no problems")
 sys.exit(1 if problems else 0)
