@@ -1,5 +1,8 @@
 # Changelog (v81 fork)
 
+## 81.2.0
+- **Old bundled copies can't take over any more.** Some sound packs (for example SCP-087-B Death Music Replacement) ship their own old CustomSounds.dll. A small preloader now makes sure the fork's CustomSounds.dll is the one the game uses, whatever the load order, also with FixPluginTypesSerialization installed. It logs each old copy it ignores. No change to sounds, commands or folders.
+
 ## 81.1.0
 A polish pass, since the original is no longer maintained. Same features, terminal commands, file naming rules and plugin ID (still no config options, like 2.3.2).
 - **Readable source:** the code recovered from 2.3.2 is now written out by hand with real names and comments; no decompiler leftovers.
