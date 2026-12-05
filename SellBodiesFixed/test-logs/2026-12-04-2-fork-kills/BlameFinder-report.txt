@@ -1,0 +1,47 @@
+Blame Finder 0.1.1 report
+Written 2026-12-04 16:41:25, 3 min 19 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 6.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 2 distinct errors, 90 times
+  In total: 90 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 6 DLLs in 0.1 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== No mod named: 2 distinct errors, 90 times
+[1] Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination in EnemyAI.DoAIInterval: 88 times, first seen landing on 41 Experimentation at 16:39:01
+    Error from Unity's log: Agent 'Manticoil' #0: Agent not on nav mesh when trying to set destination
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      EnemyAI.DoAIInterval (captured)
+      DoublewingAI.DoAIInterval (captured)
+      EnemyAI.Update (captured)
+      DoublewingAI.Update (captured)
+[2] "CalculatePolygonPath" can only be called on an active agent that has been placed on a Na… in EnemyAI.SetDestinationToPosition: 2 times, first seen landing on 41 Experimentation at 16:39:16
+    Error from Unity's log: "CalculatePolygonPath" can only be called on an active agent that has been placed on a NavMesh.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      UnityEngine.AI.NavMeshAgent.CalculatePathInternal_Injected (captured)
+      UnityEngine.AI.NavMeshAgent.CalculatePathInternal (captured)
+      UnityEngine.AI.NavMeshAgent.CalculatePath (captured)
+      EnemyAI.SetDestinationToPosition (captured)
+      DoublewingAI.DoAIInterval (captured)
+      EnemyAI.Update (captured)
+      DoublewingAI.Update (captured)
+
+PLUGINS (6)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Sell Bodies 81.0.0 (Entity378.sellbodies) from 9_7_8-SellBodiesFixed_v81_Fork 81.0.0
