@@ -21,4 +21,4 @@ BUNDLE="$HERE/bin/bundle/sellbodies"
 python -I "$(W "$HERE/tools/slim_bundle.py")" "$(W "$ORIG")" "$(W "$BUNDLE")"
 python -I "$(W "$HERE/tools/verify_bundle.py")" "$(W "$ORIG")" "$(W "$BUNDLE")"
 dotnet build "$HERE/SellBodies.csproj" -c Release -v q $EXTRA
-python -I "$(W "$HERE/../tools/package_fork.py")" "$(W "$HERE")" "$(W "$HERE/bin/Release/netstandard2.1/SellBodies.dll")" SellBodies "$(W "$BUNDLE")"
+python -I "$(W "$HERE/../../tools/package_fork.py")" "$(W "$HERE")" "$(W "$HERE/bin/Release/netstandard2.1/SellBodies.dll")" SellBodies "$(W "$BUNDLE")"
