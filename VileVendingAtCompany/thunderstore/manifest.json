@@ -1,0 +1,9 @@
+{
+    "name": "VileVendingAtCompany",
+    "version_number": "0.1.0",
+    "website_url": "https://github.com/9-7-8/LC_ModForks/tree/main/VileVendingAtCompany",
+    "description": "Add-on for the Vile Vending Machine v81 Fork: it never spawns on moons; the host places exactly one at the Company (Gordion) each landing.",
+    "dependencies": [
+        "BepInEx-BepInExPack-5.4.2100"
+    ]
+}
