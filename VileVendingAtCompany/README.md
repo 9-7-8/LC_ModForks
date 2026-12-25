@@ -1,46 +1,52 @@
+> **This is our own add-on, not a fork.** It changes where the [Vile Vending Machine](https://thunderstore.io/c/lethal-company/p/MeatBallDemon/VileVendingMachine/) (by **MeatBallDemon** and **Louis Silva**) appears; the machine itself is theirs and is unchanged. It needs the [Vile Vending Machine v81 Fork](https://github.com/9-7-8/LC_ModForks/tree/main/VileVendingMachine) installed.
+
+---
+
 # Vile Vending At The Company
 
-**This is our own add-on, not a fork.** It's the only folder in this repo that isn't a fork or patch of someone else's mod; it lives
-here because it only makes sense next to the [Vile Vending Machine v81 Fork](../VileVendingMachine/). None of the original's code or files
-are in it. The machine (MeatBallDemon's art, Louis Silva's code) is unchanged; this only decides where it appears.
+Nobody feeds the Vile Vending Machine during a run, because dying on a moon costs the crew. Dying at the Company is
+funny. This add-on moves the machine to the one place where the crew can afford to play with it.
 
-- **What:** the Vile Vending Machine never spawns on moons; the host places exactly one at the Company (Gordion) each time the ship lands
-  there, and removes it when the ship leaves. The owner's words (2026-12-23): "None of my players engage with it during runs because dying
-  on a run sucks, but dying on gordion is funny".
-- **Plugin:** GUID `nine78.vilevendingatcompany`, version 0.1.0. Hard dependency: `LethalCompanyVileVendingMachine` (the v81 Fork, 81.x).
-  The machine's code is reached by reflection, so the build needs only the game and BepInEx.
-- **Store page:** [`thunderstore/README.md`](thunderstore/README.md). **Changelog:** [`CHANGELOG.md`](CHANGELOG.md). **Licence:** GPL-3.0.
-- **Status:** GitHub pre-release only (never Thunderstore). Builds; **not run in the game yet.**
+## What you get
 
-## How it works (`Plugin.cs`)
+- **Never on moons.** The machine does not spawn on any moon.
+- **One at the Company.** Each time the ship lands at the Company (Gordion), one machine is placed near the selling
+  desk, against a wall, out of the way of the counter, the doors and the ship.
+- **It works as usual.** Feed it and get a cola, or get ground into one.
+- **Gone when you leave.** The machine is removed when the ship takes off.
 
-| Hook | What it does |
-|---|---|
-| `RoundManager.LoadNewLevel` (prefix) | On every moon but the Company: each `Enemies` / `OutsideEnemies` / `DaytimeEnemies` entry for the machine's `EnemyType` (`VileVendingMachinePlugin._vileVendingMachineEnemyType`) gets rarity 0. The old rarities are kept and put back when `Enabled` is off at the next level load. |
-| `VileVendingMachineServer.PlaceVendingMachine` (prefix, host: the machine's `Start` runs it only on the server) | Our machine at the Company: replaced by our placement (below). Any other machine (another mod's spawn on a moon, or a second one at the Company): replaced by a coroutine that despawns it one frame later through `RoundManager.DespawnEnemyOnServer` (spawn power given back). It is still invisible then (the machine hides its mesh until placed). |
-| A runner's `Update` (host) | When `shipHasLanded`, not `inShipPhase`, not leaving, and `currentLevel.sceneName == "CompanyBuilding"`: once per landing, 2 s later, one machine through `RoundManager.SpawnEnemyGameObject(pos, 0, -1, type)` (the game's normal network spawn; `destroyWithScene`). |
-| `StartOfRound.ShipLeave` (postfix, host) | Despawns our machine. |
+## What it needs
 
-**Placement at the Company.** `General/Position` if set (`x, y, z, facing`). Otherwise: points on rings 5-20 m round the selling desk's
-trigger (`DepositItemsDesk.triggerCollider`), 24 per ring; each needs a floor below (normal up, within 4 m of the desk's height), at least
-15 m from the ship (`elevatorTransform`, and outside `shipBounds`), 5 m from the desk's trigger box, 3.5 m from every `InteractTrigger`,
-`DoorLock` and `EntranceTeleport`, and a wall within 2 m (16 rays at 1 m height). The machine is turned to face away from the wall and moved
-out from it 2 cm at a time until the machine's own placement test passes (its `backCollider` touches, `frontCollider` and `centreCollider`
-don't, through its own `IsColliderColliding` on `collidersAndRoomMaskAndDefault`), as it does beside a door. Best: closest to 9 m from the
-desk, at the desk's floor height, seen from the desk. Then the machine's own `PlacementSuccess` (registry entry with door id -1, the
-materialize effect at that spot for everyone, mesh on, arm animation). No spot: a warning, and none that landing. The spot found is
-logged in the `Position` form.
+- Lethal Company v81 and BepInEx 5.
+- The [Vile Vending Machine v81 Fork](https://github.com/9-7-8/LC_ModForks/tree/main/VileVendingMachine), which every
+  player needs. **Only the host needs this add-on.**
+- Works with [No Unfair Traps](https://github.com/9-7-8/LC_NoUnfairTraps) 0.4.6 or later: the Company's machine is left
+  alone even after its Shut-Off is researched.
 
-**No Unfair Traps** counts the machine as a trap (through Extermination Crew) and, in `CompanyRnD` mode once researched, removes it after it
-spawns. 0.4.6 leaves trap mobs alone at the Company, so the two don't fight. On moons it doesn't matter: nothing spawns there.
+## Settings
 
-## Building
+In `BepInEx/config/nine78.vilevendingatcompany.cfg`.
 
-`sh VileVendingAtCompany/build.sh` (optional `GameDir=...`, `Profile=...` for a profile with BepInEx core). It makes
-`dist/VileVendingAtCompany-<version>.zip` through `tools/package_fork.py` (private-word and test-code checks).
+- `General/Enabled` (on): off = the machine spawns as its own settings say.
+- `General/Position` (empty): a fixed spot at the Company, `x, y, z, facing`, if you don't like the one it finds. The
+  log prints the spot it found in this form.
+
+## Install
+
+Unzip the release into the game folder, or import it in a mod manager, next to the Vile Vending Machine v81 Fork.
+
+## Known limits
+
+If it finds no good spot near the desk, it logs a warning and places no machine that landing. Set `General/Position`
+to choose the spot yourself.
 
 ## Testing
 
-Not run in the game yet. To check: land at the Company as host (one machine appears near the desk, against a wall, not in front of the
-counter or the doors; feeding it works; the log shows "placed at the Company"); leave (it's gone); land on a moon (none, and no "Removed"
-lines unless another mod spawned one); with No Unfair Traps and the Shut-Off researched, the Company's machine stays.
+It builds and was checked against the game's code. It has not been run in the game yet.
+
+## Licence and credits
+
+This add-on is GPL-3.0 ([LICENSE-GPL-3.0](https://github.com/9-7-8/LC_ModForks/blob/main/VileVendingAtCompany/LICENSE-GPL-3.0)).
+The Vile Vending Machine is by MeatBallDemon (art) and Louis Silva (code); none of its code or files are in this add-on.
+
+Developer notes: [DEVELOPERS.md](https://github.com/9-7-8/LC_ModForks/blob/main/VileVendingAtCompany/DEVELOPERS.md).
